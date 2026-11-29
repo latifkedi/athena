@@ -48,7 +48,33 @@ positions:
     tr: İyi ve kötü (hüsün-kubuh) akılla değil şeriatla belirlenir; Allah'ın fiilleri hikmet veya illetle kayıtlanamaz.
     en: Good and evil (ḥusn and qubḥ) are determined by revelation rather than reason; God's acts are not bound by external wisdom or purpose.
     src: [tdv-maturidiyye]
+  - who:
+      tr: "Kerim ve çalışma arkadaşları (2026)"
+      en: "Kerim and colleagues (2026)"
+    tr: "Mâtürîdî, Kitâbü't-Tevhîd ve Te'vîlâtü'l-Kur'ân'da Kur'an tefsirini, hadise dayalı akıl yürütmeyi ve aklî tartışmayı birleştirerek Ehl-i Sünnet inancını Muʿtezile, Hâricîler, Bâtınîler ve Karmatîlere karşı savunur; çalışma bunu Mâtürîdî'nin aklî yönteminin göstergesi sayar."
+    en: "In the Kitāb al-Tawḥīd and Taʾwīlāt al-Qurʾān, al-Māturīdī combines Qurʾānic exegesis, hadith-based reasoning and rational argument to defend the Ahl al-Sunna creed against the Muʿtazila, Kharijites, Bāṭinīs and Qarāmiṭa; the study takes this as evidence of his rational method."
+    src: [kerim2026]
+  - who:
+      tr: "Turan (2026), Lâmişî üzerine"
+      en: "Turan (2026), on al-Lāmishī"
+    tr: "Mâtürîdî kelâmcı Lâmişî, ahiret ahvâlinde (rü'yetullah, ecel, kabir hayatı, şefaat) büyük ölçüde Mâtürîdî–Nesefî çizgiyi sürdürür; bu alanda nassı merkeze alır, aklı ise haberlerin imkânını temellendiren ikincil bir araç sayar."
+    en: "In matters of the afterlife (vision of God, appointed term, life in the grave, intercession), the Māturīdī theologian al-Lāmishī largely continues the Māturīdī–Nasafī line; he puts the scriptural text at the centre and treats reason as a secondary tool that establishes the possibility of reports."
+    src: [turan2026]
 sources:
+  turan2026:
+    type: article
+    authors: "Turan, H. S."
+    title: "Mâtürîdî Kelâmcı Lâmişî'nin Ahiret Ahvâline Dair Görüşleri Üzerine Bir Değerlendirme"
+    year: 2026
+    in: "Rize İlahiyat Dergisi 32, 177–190"
+    doi: 10.32950/rid.1839830
+  kerim2026:
+    type: article
+    authors: "Kerim, S.; Onggar, Y.; Tajibayev, S.; Shadekuly, N."
+    title: "Maturidi school's scientific and polemical methodology against religious sects"
+    year: 2026
+    in: "Cogent Arts & Humanities 13(1), 2646779"
+    doi: 10.1080/23311983.2026.2646779
   maturidi-tevhid:
     type: book
     authors: el-Mâtürîdî, Ebû Mansûr

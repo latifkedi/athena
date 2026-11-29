@@ -33,6 +33,13 @@ claims:
     en: The tenets of Islamic belief can be grounded and defended with rational proofs.
     src: [tdv-kelam]
 sources:
+  saputra2026:
+    type: article
+    authors: "Saputra, A.; Nasution, F. A."
+    title: "Assimilation and Reaction: The Influence of Greek Philosophy on the Formation of Early Islamic Theology"
+    year: 2026
+    in: "Pharos Journal of Theology 107(2)"
+    doi: 10.46222/pharosjot.107.222
   tdv-kelam:
     type: encyclopedia
     title: Kelâm
@@ -51,4 +58,10 @@ positions:
     tr: Kelam, Yunan felsefesiyle etkileşim içinde gelişmiş ve kendine özgü bir sistem kurmuştur.
     en: Kalām developed in interaction with Greek philosophy and built a distinctive system of its own.
     src: [wolfson1976]
+  - who:
+      tr: "Saputra ve Nasution (2026)"
+      en: "Saputra and Nasution (2026)"
+    tr: "Yunan mirası kelama pasif biçimde devralınmadı; özümseme, reddetme ve yaratıcı bütünleştirme arasında gidip gelen bir tartışma doğurdu. Muʿtezile Aristocu mantık şemalarını benimsedi; Eşʿarîlik ve Mâtürîdîlik ise vahyi katı mantıksal sınırlar içinde yerleştiren bir dil kurdu. Gazzâlî'nin eleştirileri bu sürecin dönüm noktası olarak sunulur."
+    en: "The Greek legacy was not passively inherited by kalām; it provoked a dialogue oscillating between assimilation, rejection and creative integration. The Muʿtazila adopted Aristotelian logical schemata, while the Ashʿarīs and Māturīdīs built an idiom that places revelation within strict logical limits. Al-Ghazālī's refutations are presented as a historical turning point."
+    src: [saputra2026]
 related: [islam-felsefesi, islam]

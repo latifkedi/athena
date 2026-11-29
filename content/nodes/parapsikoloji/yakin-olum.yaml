@@ -56,7 +56,21 @@ evidence:
     tr: AWARE çalışmasında, yalnızca tavandan görülebilecek şekilde yerleştirilen hedef görselleri tanıyan hiçbir hasta olmadı.
     en: In the AWARE study no patient recognised the target images placed so as to be visible only from the ceiling.
     src: [parnia2014]
+positions:
+  - who:
+      tr: "Greyson ve çalışma arkadaşları (2025)"
+      en: "Greyson and colleagues (2025)"
+    tr: "Yakın ölüm deneyimleri sırasında algılandığı bildirilen olayların kanıt gücünü değerlendirmek için sekiz ölçütlü, yapılandırılmış bir ölçek (vNDE) geliştirildi. Ölçek 13 uzmanla Delphi yöntemiyle oluşturuldu; 17 olguda insan ve yapay zekâ değerlendiriciler arasındaki uyum 14 olguda %75'in üzerindeydi. Ölçek olguları derecelendirmeye yarayan bir araçtır; olgular hakkında hüküm vermez."
+    en: "A structured eight-criterion scale (vNDE) was developed to rate the evidential strength of perceptions reported during near-death experiences. It was built with 13 experts using the Delphi method; across 17 cases, agreement between human and AI raters exceeded 75% in 14 cases. The scale is a tool for rating cases; it does not itself rule on the cases."
+    src: [greyson2025vnde]
 sources:
+  greyson2025vnde:
+    type: article
+    authors: "Greyson, B.; Long, J. D.; Holden, J. M. et al."
+    title: "The veridical Near-Death Experience Scale: construction and a first validation with human and artificial raters"
+    year: 2025
+    in: "Frontiers in Psychology 16, 1661390"
+    doi: 10.3389/fpsyg.2025.1661390
   vanlommel2001:
     type: article
     authors: van Lommel, P.; van Wees, R.; Meyers, V.; Elfferich, I.

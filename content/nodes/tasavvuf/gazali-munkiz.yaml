@@ -37,6 +37,13 @@ evidence:
     en: Al-Ghazālī gives a first-hand account of a six-month crisis and the period of retreat that followed.
     src: [watt1953]
 sources:
+  maghribi2025:
+    type: article
+    authors: "Maghribi, H.; Hidayah, A."
+    title: "Reason, Revelation, and Sufism: The Epistemic Paradigm of al-Ghazali and Ibnu Taimiyyah"
+    year: 2025
+    in: "Journal of Islamic and Occidental Studies 3(2), 171–188"
+    doi: 10.21111/jios.v3i2.79
   watt1953:
     type: book
     authors: Gazzâlî / al-Ghazālī; Watt, W. M. (trans.)
@@ -55,4 +62,10 @@ positions:
     tr: Gazzâlî'nin şüphe dönemi ve tasavvufa yönelişi, onun düşünce hayatının dönüm noktasıdır.
     en: "Al-Ghazālī's period of doubt and turn to Sufism mark the turning point of his intellectual life."
     src: [tdv-gazzali]
+  - who:
+      tr: "Maghribi ve Hidayah (2025)"
+      en: "Maghribi and Hidayah (2025)"
+    tr: "Gazzâlî aklî araştırmayı iç aydınlanmayla (keşf) birleştirir ve sezgisel bilgiyi şeriat sınırları içinde kaldığı sürece meşru sayar. İbn Teymiyye ise ilhâm ve keşfi kabul etmekle birlikte geçerliliğini nas ve fıtratla sınırlar. Makaleye göre ikisi de şeriata dayalı bir maneviyatı savunur."
+    en: "Al-Ghazālī combines rational inquiry with inner illumination (kashf) and accepts intuitive knowledge so long as it stays within the bounds of the sharia. Ibn Taymiyya, while acknowledging inspiration and unveiling, limits their validity to scripture and the natural disposition (fiṭra). According to the article, both uphold a sharia-rooted spirituality."
+    src: [maghribi2025]
 related: [descartes, gazali-tehafut]

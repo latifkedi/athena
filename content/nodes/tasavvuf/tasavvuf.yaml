@@ -53,7 +53,20 @@ positions:
     tr: Vahdet-i vücûd ve bazı tasavvufi uygulamalar Kur'an ve Sünnet'e aykırıdır. Keşf, nassa aykırıysa bilgi kaynağı olamaz.
     en: The unity of being and some Sufi practices are contrary to the Qur'an and Sunna; unveiling cannot be a source of knowledge where it contradicts scripture.
     src: [knysh2000]
+  - who:
+      tr: "Akdağ (2026)"
+      en: "Akdağ (2026)"
+    tr: "Basra'daki erken sûfîlerde yoğun ibadet, korku, hüzün ve gözyaşının hâkim olduğu zühd ağırlıklı bir yaklaşım görülür. Hasan-ı Basrî'nin öğrencisi Abdülvâhid b. Zeyd ve talebeleri (Fakriyye kolu) Basra'da müstakil ilk tekke yapılarını kurdular; İbn Teymiyye ve Zehebî bunları İslam dünyasının ilk tekkeleri sayar."
+    en: "Early Sufis of Basra were marked by an ascetic approach dominated by intense worship, fear, grief and weeping. Abd al-Wāḥid b. Zayd, a disciple of al-Ḥasan al-Baṣrī, and his students (the Faqriyya branch) built the first independent lodge buildings in Basra; Ibn Taymiyya and al-Dhahabī regard these as the first lodges in the Islamic world."
+    src: [akdag2026]
 sources:
+  akdag2026:
+    type: article
+    authors: "Akdağ, E."
+    title: "Basra Tasavvuf Ekolünde İlk Tekke Bânîsi Sûfîler"
+    year: 2026
+    in: "İhya Uluslararası İslam Araştırmaları Dergisi 12(2), 754–775"
+    doi: 10.69576/ihya.1878821
   tdv-tasavvuf:
     type: encyclopedia
     title: Tasavvuf

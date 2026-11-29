@@ -45,7 +45,20 @@ positions:
     tr: Râzî, kelam ile felsefeyi birleştirerek İslam düşüncesinde "klasik sonrası felsefe" dönemini başlatan kilit isimdir.
     en: By combining kalām and philosophy, Rāzī is the key figure who opened the period of "post-classical philosophy" in Islamic thought.
     src: [shihadeh2006, griffel2021]
+  - who:
+      tr: "Aktaş (2026)"
+      en: "Aktaş (2026)"
+    tr: "Râzî, \"mec'ûliyet\" (mahiyetlerin yaratılmışlığı) kavramını kelâm geleneğinden devralıp İbn Sînâ felsefesine uygulayarak iki düşünce dünyası arasında kavramsal bir köprü kurdu. Çalışmaya göre kavramın kökeni İbn Sînâ felsefesinde değil, Gazzâlî öncesi kelâmın atomcu evren anlayışındadır."
+    en: "Rāzī took over the concept of \"maǧʿūliyya\" (whether quiddities are made) from the kalām tradition and applied it to Avicenna's philosophy, building a conceptual bridge between the two worlds of thought. According to the study, the concept's origin lies not in Avicennan philosophy but in the atomist view of the universe of pre-Ghazālī kalām."
+    src: [aktas2026]
 sources:
+  aktas2026:
+    type: article
+    authors: "Aktaş, M."
+    title: "Fahreddin er-Râzî Öncesi Kelâm Geleneğinde \"Mec‘ûliyet\" Tartışmaları"
+    year: 2026
+    in: "Diyanet İlmi Dergi 62(3), 997–1038"
+    doi: 10.61304/did.1951923
   tdv-razi:
     type: encyclopedia
     title: Fahreddin er-Râzî

@@ -44,7 +44,20 @@ positions:
     tr: İlahi aşkın yoğunluğunda kulun benliği kaybolur. Bu hâlde söylenen ve dışarıdan aşırı görünen sözler (şathiyyat) o hâlin ifadesidir.
     en: In the intensity of divine love the servant's self disappears; the words spoken in that state, which seem excessive from outside (shaṭaḥāt), express it.
     src: [tdv-cuneyd]
+  - who:
+      tr: "Karakoyunluoğlu (2026)"
+      en: "Karakoyunluoğlu (2026)"
+    tr: "Cüneyd, avâmın ve havâssın tevhidini ayırarak sûfîler arasında ilk sistemli tevhid tasnifini yaptı. Serrâc, Kuşeyrî ve Herevî bu tasnifi büyük ölçüde korudu; Gazzâlî ise tevhid derecelerini İhyâ'da dörtlü, Fezâilü'l-enâm'da altı dereceli olarak çok daha geniş işledi."
+    en: "By distinguishing the tawḥīd of the common people from that of the elect, al-Junayd made the first systematic classification of tawḥīd among Sufis. Sarrāj, Qushayrī and Harawī largely kept it; al-Ghazālī developed the degrees of tawḥīd much more broadly, as four in the Iḥyāʾ and six in the Faḍāʾil al-anām."
+    src: [karakoyunluoglu2026]
 sources:
+  karakoyunluoglu2026:
+    type: article
+    authors: "Karakoyunluoğlu, A."
+    title: "Cüneyd-i Bağdâdî'den Gazzâlî'ye Sûfî Tevhid Tasnifleri: Nazarî Çerçevenin Teşekkülü ve Sistematik Gelişimi"
+    year: 2026
+    in: "Türkiye İlahiyat Araştırmaları Dergisi 10(1), 554–574"
+    doi: 10.32711/tiad.1858590
   tdv-cuneyd:
     type: encyclopedia
     title: Cüneyd-i Bağdâdî
