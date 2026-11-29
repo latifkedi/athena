@@ -39,9 +39,9 @@ evidence:
     src: [boyden2005]
   - kind: critique
     stance: against
-    tr: Araştırmacılar, dışarıdan senkron ışık uyarımının doğal fizyolojik ateşleme örüntülerini taklit etmekte zorlanabileceğine ve doku ısınmasına dikkat çeker.
-    en: Researchers note that external synchronous light stimulation can struggle to mimic natural physiological firing patterns and may cause tissue heating.
-    src: [nobel-med-2026]
+    tr: Owen ve arkadaşları (2019), opsin içermeyen dokularda bile standart ışık gücünün (3–30 mW) yerel sıcaklığı 0,2–2 °C artırarak sinir ateşlemesini ve davranışı yapay olarak etkileyebileceğini gösterdi.
+    en: Owen et al. (2019) showed that typical in vivo light powers (3–30 mW) can raise local brain temperature by 0.2–2 °C and alter neuronal firing and behaviour even in the absence of opsins.
+    src: [owen2019]
 sources:
   boyden2005:
     type: article
@@ -50,6 +50,13 @@ sources:
     year: 2005
     in: Nature Neuroscience 8, 1263–1268
     doi: 10.1038/nn1525
+  owen2019:
+    type: article
+    authors: Owen, S. F.; Liu, M. H.; Kreitzer, A. C.
+    title: Thermal constraints on in vivo optogenetic manipulations
+    year: 2019
+    in: Nature Neuroscience 22, 1061–1065
+    doi: 10.1038/s41593-019-0422-3
   nobel-med-2026:
     type: web
     authors: Nobel Prize Outreach

@@ -40,9 +40,9 @@ evidence:
     src: [soai1995]
   - kind: critique
     stance: against
-    tr: Soai tepkimesinin susuz ve organoçinko koşullarına dayanması nedeniyle prebiyotik sulu ortamlara doğrudan aktarılabilirliği tartışmalıdır.
-    en: Because the Soai reaction relies on anhydrous organozinc conditions, its direct transferability to prebiotic aqueous environments is debated.
-    src: [nobel-chem-2026]
+    tr: Blackmond (2020), Soai tepkimesinin susuz organoçinko reaktiflerine ve yapay pirimidin substratlarına dayanması nedeniyle prebiyotik sulu ortamlara doğrudan aktarılamadığını vurgular.
+    en: Blackmond (2020) notes that because the Soai reaction relies on anhydrous organozinc reagents and specialised pyrimidine substrates, it cannot be transferred directly to prebiotic aqueous conditions.
+    src: [blackmond2020]
 sources:
   soai1995:
     type: article
@@ -51,6 +51,13 @@ sources:
     year: 1995
     in: Nature 378, 767–768
     doi: 10.1038/378767a0
+  blackmond2020:
+    type: article
+    authors: Blackmond, D. G.
+    title: Autocatalytic models for the origin of biological homochirality
+    year: 2020
+    in: Chemical Reviews 120(11), 4831–4847
+    doi: 10.1021/acs.chemrev.9b00557
   nobel-chem-2026:
     type: web
     authors: Nobel Prize Outreach

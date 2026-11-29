@@ -52,10 +52,10 @@ sources:
   maturidi-tevhid:
     type: book
     authors: el-Mâtürîdî, Ebû Mansûr
-    title: Kitâbü't-Tevhîd (ed. Bekir Topaloğlu, Muhammed Aruçi)
-    year: 2003
-    in: İSAM Yayınları, Ankara
-    isbn: 978-9753894135
+    title: 'Kitâbü''t-Tevhîd: Açıklamalı Tercüme (çev. Bekir Topaloğlu)'
+    year: 2018
+    in: İSAM Yayınları, İstanbul
+    isbn: 978-9753899635
   tdv-maturidiyye:
     type: encyclopedia
     title: Mâtürîdiyye
