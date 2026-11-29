@@ -4,3 +4,9 @@ dist/
 .DS_Store
 review.md
 verify-report.md
+CLAUDE.md
+AGENTS.md
+.claude/
+.agents/
+.omc/
+.runtime/

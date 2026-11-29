@@ -40,7 +40,7 @@ Her sayfanın altındaki **Düzeltme öner** bağlantısı hazır bir form açar
 
 1. Depoyu çatallayın (fork) ve yeni bir dal açın.
 2. `content/nodes/<dal>/` altında düğümün YAML dosyasını düzenleyin ya da yeni bir dosya ekleyin. Dosya adı düğümün
-   `id` değeriyle aynı olmalıdır. Şablon için [README](README.md#yeni-düğüm-eklemek) dosyasına bakın.
+   `id` değeriyle aynı olmalıdır. Şablon için [README](README.tr.md#içerik-yapısı) dosyasına bakın.
 3. `npm install` ve ardından `npm run check` çalıştırın; hata kalmamalıdır.
 4. İsterseniz `npm run dev` ile siteyi yerelde açıp düğüm sayfasına bakın.
 5. Pull request açın ve aşağıdaki kontrol listesini doldurun.

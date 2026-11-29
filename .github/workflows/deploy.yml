@@ -52,7 +52,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 30
         env:
-          # all optional; see README "İsteğe bağlı ayarlar"
+          # all optional; see README "Optional settings"
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           IA_ACCESS_KEY: ${{ secrets.IA_ACCESS_KEY }}
           IA_SECRET_KEY: ${{ secrets.IA_SECRET_KEY }}
