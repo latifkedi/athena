@@ -231,10 +231,26 @@ const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER;
         const menuBtn = document.getElementById('nav-menu-btn');
         const menuPanel = document.getElementById('mobile-nav-panel');
         if (menuBtn && menuPanel) {
+          const closeMenu = (returnFocus) => {
+            if (menuPanel.hidden) return;
+            menuPanel.hidden = true;
+            menuBtn.setAttribute('aria-expanded', 'false');
+            if (returnFocus) menuBtn.focus();
+          };
           menuBtn.addEventListener('click', function () {
             const open = menuPanel.hidden;
             menuPanel.hidden = !open;
             menuBtn.setAttribute('aria-expanded', String(open));
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !menuPanel.hidden) {
+              closeMenu(true);
+            }
+          });
+          document.addEventListener('click', function (e) {
+            if (!menuPanel.hidden && !menuPanel.contains(e.target) && !menuBtn.contains(e.target)) {
+              closeMenu(false);
+            }
           });
         }
       })();
