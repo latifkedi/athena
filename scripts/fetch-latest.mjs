@@ -22,9 +22,10 @@
 // An OpenAlex API key, if the service asks for one, is read from OPENALEX_API_KEY.
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const PER_FEED = 8;
 const PER_KIND = 6; // per branch: up to this many journal articles and this many preprints
 const UA = 'athena-feed/1.0 (+https://github.com/latifkedi/athena)';

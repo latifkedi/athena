@@ -8,9 +8,10 @@
 //   node scripts/check-links.mjs
 import { readFileSync, readdirSync, statSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const UA = 'Mozilla/5.0 (compatible; athena-linkcheck/1.0; +https://github.com/latifkedi/athena)';
 const CONCURRENCY = 6;
 

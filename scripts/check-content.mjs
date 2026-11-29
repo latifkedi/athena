@@ -3,9 +3,10 @@
 //   node scripts/check-content.mjs
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, basename, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const NODES = join(ROOT, 'content/nodes');
 
 const TYPES = ['center', 'field', 'idea', 'event', 'tradition', 'practice', 'question', 'technology', 'text'];

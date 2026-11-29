@@ -7,9 +7,10 @@
 //   node scripts/verify-sources.mjs
 import { readFileSync, readdirSync, statSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const UA = 'athena-verify/1.0 (+https://github.com/latifkedi/athena)';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

@@ -7,9 +7,10 @@
 // Nodes can list extra match words in an optional `keywords:` field.
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SITE = 'https://latifkedi.github.io/athena';
 
 function walk(dir) {
