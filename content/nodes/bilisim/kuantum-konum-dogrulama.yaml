@@ -1,0 +1,49 @@
+id: kuantum-konum-dogrulama
+parent: bilisim
+type: event
+date: { year: 2026, month: 11 }
+people: [Gautam A. Kavuri, Krister L. Shalm, NIST]
+title:
+  tr: Cihazdan bağımsız kuantum konum doğrulama
+  en: Device-independent quantum position verification
+summary:
+  tr: >-
+    Kuantum konum doğrulama (QPV), bir cihazın fiziksel olarak belirli bir konumda bulunduğunu kuantum mekaniği ve
+    ışık hızı sınırıyla doğrulamayı amaçlar. Kasım 2026'da NIST ve uluslararası bir ekip, 195 metre aralıklı
+    doğrulayıcılarla boşluksuz Bell testi kullanan ilk deneysel, cihazdan bağımsız QPV gösterimini *Nature*'da yayımladı.
+  en: >-
+    Quantum position verification (QPV) aims to certify that a device is physically at a given location using quantum
+    mechanics and the speed of light. In November 2026 a NIST-led international team published in Nature the first
+    experimental demonstration of device-independent QPV using a loophole-free Bell test across verifiers 195 metres apart.
+technical:
+  tr: >-
+    Klasik konum doğrulama protokolleri, farklı noktalara yerleşen işbirlikçi saldırganların mesajları kopyalayıp
+    iletmesiyle aşılabilir. QPV ise kopyalanamazlık teoremi ve dolanık foton çiftleri üzerindeki Bell ihlallerini
+    kullanır. Deneyde aygıtların iç işleyişine güvenilmeden tek boyutta kanıtlanabilir konumlandırma avantajı
+    gösterildi; ancak büyük ölçekli ağ entegrasyonu ve yüksek kayıplı fiber hatlar pratik engel olmayı sürdürüyor.
+  en: >-
+    Classical position verification can be defeated by colluding adversaries who copy and relay messages across
+    locations. QPV instead relies on the no-cloning theorem and Bell violations on entangled photon pairs. The experiment
+    achieved certifiable 1D localisation advantage without trusting internal device workings, though large-scale network
+    integration and optical fibre losses remain practical hurdles.
+claims:
+  - tr: Dolanık fotonlar ve Bell testleri kullanılarak, cihazlara güvenilmeden fiziksel konum doğrulamasında kuantum avantajı sağlanabilir.
+    en: Entangled photons and Bell tests can provide a certifiable quantum advantage for physical position verification without trusting the devices.
+    src: [kavuri2026]
+evidence:
+  - kind: experiment
+    stance: for
+    tr: NIST yerleşkesinde 195 m mesafeli istasyonlar arasında yapılan deney, klasik protokollere kıyasla anlamlı biçimde daha düşük konum hatası verdi.
+    en: The experiment across stations 195 m apart on the NIST campus achieved significantly lower positioning error than classical protocols.
+    src: [kavuri2026]
+sources:
+  kavuri2026:
+    type: article
+    authors: Kavuri, G. A.; Shalm, K. L. et al.
+    title: Quantum position verification with remote untrusted devices
+    year: 2026
+    in: Nature
+    doi: 10.1038/s41586-026-11247-3
+related: [kuantum-bilgisayar, kuantum-mekanigi]
+links:
+  - { to: kuantum-mekanigi, rel: builds-on }

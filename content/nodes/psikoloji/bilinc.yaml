@@ -35,11 +35,16 @@ claims:
     en: How consciousness relates to physical processes is a "hard problem" distinct from functional explanations.
     src: [chalmers1995]
 evidence:
+  - kind: clinical
+    stance: for
+    tr: Transkraniyal manyetik uyarım ve EEG ile ölçülen Pertürbasyonel Karmaşıklık İndeksi (PCI), uyanıklık, REM uykusu ve bilinçsizlik durumlarını klinik olarak ayırt edebildi.
+    en: The Perturbational Complexity Index (PCI), measured with TMS and EEG, clinically distinguished wakefulness, REM sleep and unconscious states.
+    src: [casali2013]
   - kind: experiment
     stance: against
     tr: IIT ve GNWT'nin önceden kaydedilen öngörüleri çok merkezli bir deneyde test edildi ve her iki kuramın bazı temel öngörüleri tutmadı.
     en: The preregistered predictions of IIT and GNWT were tested in a multi-centre experiment, and some core predictions of both failed.
-    src: [cogitate2025]
+    src: ['@cogitate2025']
 positions:
   - who:
       tr: Fizikalist görüş
@@ -66,13 +71,13 @@ sources:
     title: Facing up to the problem of consciousness
     year: 1995
     in: Journal of Consciousness Studies 2(3), 200–219
-  cogitate2025:
+  casali2013:
     type: article
-    authors: Cogitate Consortium
-    title: Adversarial testing of global neuronal workspace and integrated information theories of consciousness
-    year: 2025
-    in: Nature 642, 133–142
-    doi: 10.1038/s41586-025-08888-1
+    authors: Casali, A. G. et al.
+    title: A theoretically based index of consciousness independent of sensory processing and behavior
+    year: 2013
+    in: Science Translational Medicine 5(198), 198ra105
+    doi: 10.1126/scitranslmed.3006294
   dennett1991:
     type: book
     authors: Dennett, D. C.

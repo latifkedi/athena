@@ -26,6 +26,10 @@ technical:
     Comparative mythology and religious studies classify creation narratives into types: creation from nothing (creatio
     ex nihilo), order from chaos, the cosmic egg, the separation of the first parents, the earth-diver and others. In the
     Abrahamic traditions literal, figurative and harmonising interpretations coexist.
+claims:
+  - tr: Farklı kültür ve dinler evrenin kökenini yoktan yaratma, kaostan düzen veya döngüsel varoluş gibi farklı çerçevelerle açıklar.
+    en: Different cultures and religions explain the origin of the universe through distinct frameworks, such as creation from nothing, order from chaos, or cyclical existence.
+    src: [kuran-7-54, genesis-1, dalley1989, rigveda]
 positions:
   - who:
       tr: İslam (Kur'an)
@@ -73,5 +77,5 @@ sources:
   rigveda:
     type: scripture
     title: Ṛgveda 10.129 (Nāsadīya Sūkta), trans. R. T. H. Griffith
-    url: https://en.wikisource.org/wiki/The_Rig_Veda/Mandala_10/Hymn_129
+    url: https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_10/Hymn_129
 related: [buyuk-patlama, canlilarin-kokeni, insanlik, gilgamis]

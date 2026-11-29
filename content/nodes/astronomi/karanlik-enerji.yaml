@@ -34,7 +34,7 @@ claims:
     src: [riess1998, perlmutter1999]
   - tr: Karanlık enerji zamanla değişiyor olabilir.
     en: Dark energy may be changing over time.
-    src: [desi2025]
+    src: [desi2025, desi2025-ext]
 evidence:
   - kind: observation
     stance: for
@@ -45,7 +45,12 @@ evidence:
     stance: for
     tr: DESI'nin üç yıllık verisi, CMB ve süpernova verileriyle birleştirildiğinde değişen karanlık enerjiyi sabit karanlık enerjiye tercih etti.
     en: "DESI's three-year data, combined with CMB and supernova data, preferred evolving dark energy over constant dark energy."
-    src: [desi2025]
+    src: [desi2025, desi2025-ext]
+  - kind: critique
+    stance: against
+    tr: Bağımsız analizler, DESI DR2'deki dinamik karanlık enerji sinyalinin süpernova kataloglarındaki sistematik seçime ve veri setleri arasındaki gerilimlere duyarlı olabileceğini savundu.
+    en: Independent analyses argued that the dynamical dark energy signal in DESI DR2 may be sensitive to systematic choices across supernova catalogues and tensions between datasets.
+    src: [wangmota2025]
   - kind: statistical
     stance: against
     tr: 740 süpernovalık JLA kataloğunun farklı bir istatistiksel yöntemle yeniden analizi, hızlanan genişlemenin kanıtının 3 sigmanın altında, yani "sınırda" kaldığını ileri sürdü.
@@ -77,6 +82,18 @@ sources:
     title: 'DESI DR2 Results II: Measurements of baryon acoustic oscillations and cosmological constraints'
     year: 2025
     arxiv: '2503.14738'
+  desi2025-ext:
+    type: preprint
+    authors: Lodha, K. et al. (DESI Collaboration)
+    title: Extended Dark Energy analysis using DESI DR2 BAO measurements
+    year: 2025
+    arxiv: '2503.14743'
+  wangmota2025:
+    type: preprint
+    authors: Wang, D.; Mota, D. F.
+    title: Did DESI DR2 truly reveal dynamical dark energy?
+    year: 2025
+    arxiv: '2504.15222'
   nielsen2016:
     type: article
     authors: Nielsen, J. T.; Guffanti, A.; Sarkar, S.

@@ -30,7 +30,13 @@ jobs:
         run: |
           if [ -s verify-report.md ]; then
             title="$(head -n 1 verify-report.md | sed 's/^# //')"
-            gh issue create --title "$title" --body-file verify-report.md --label "kaynak" || gh issue create --title "$title" --body-file verify-report.md
+            existing="$(gh issue list --state open --search "\"$title\" in:title" --json number,title --jq --arg t "$title" '[.[] | select(.title == $t)][0].number // empty')"
+            if [ -n "$existing" ]; then
+              gh issue comment "$existing" --body-file verify-report.md
+              echo "Commented on existing open issue #$existing"
+            else
+              gh issue create --title "$title" --body-file verify-report.md --label "kaynak" || gh issue create --title "$title" --body-file verify-report.md
+            fi
           else
             echo "All identifiers match"
           fi

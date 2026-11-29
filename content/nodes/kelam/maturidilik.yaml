@@ -1,7 +1,6 @@
 id: maturidilik
 parent: kelam
 type: tradition
-date: { year: 900, approx: true }
 people: [Ebû Mansûr el-Mâtürîdî, Ebü'l-Muîn en-Nesefî]
 title:
   tr: Mâtürîdîlik
@@ -27,8 +26,36 @@ technical:
 claims:
   - tr: Allah'ın varlığı ve temel ahlaki değerler, vahiy gelmese bile akılla bilinebilir.
     en: God's existence and basic moral values can be known by reason even without revelation.
+    src: [maturidi-tevhid, tdv-maturidiyye]
+datings:
+  - view:
+      tr: Kurucu dönem (Mâtürîdî'nin yaşamı)
+      en: Founding period (life of al-Māturīdī)
+    value:
+      tr: Yaklaşık 853–944 yılları arasında Semerkant'ta yaşamış, Kitâbü't-Tevhîd'i kaleme almıştır.
+      en: Lived in Samarkand roughly 853–944 CE and composed the Kitāb al-Tawḥīd.
+    src: [tdv-maturidiyye]
+positions:
+  - who:
+      tr: Mâtürîdî kelamı
+      en: Māturīdī kalām
+    tr: İnsan fiillerinde cüz'î irade (kesb/ihtiyar) gerçek bir seçme gücüne sahiptir; hikmet Allah'ın fiillerinin temelidir.
+    en: In human acts, partial free will (ikhtiyār) has genuine power of choice; wisdom (ḥikma) underlies divine acts.
+    src: [maturidi-tevhid]
+  - who:
+      tr: Eş'arî eleştirisi
+      en: Ashʿarī critique
+    tr: İyi ve kötü (hüsün-kubuh) akılla değil şeriatla belirlenir; Allah'ın fiilleri hikmet veya illetle kayıtlanamaz.
+    en: Good and evil (ḥusn and qubḥ) are determined by revelation rather than reason; God's acts are not bound by external wisdom or purpose.
     src: [tdv-maturidiyye]
 sources:
+  maturidi-tevhid:
+    type: book
+    authors: el-Mâtürîdî, Ebû Mansûr
+    title: 'Kitâbü''t-Tevhîd: Açıklamalı Tercüme (çev. Bekir Topaloğlu)'
+    year: 2018
+    in: İSAM Yayınları, İstanbul
+    isbn: 978-9753899635
   tdv-maturidiyye:
     type: encyclopedia
     title: Mâtürîdiyye

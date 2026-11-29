@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui, t, url, routes } from '../lib/i18n';
+---
+
+<Base lang="tr" title="404 — Sayfa bulunamadı">
+  <main class="wrap not-found" id="main-content">
+    <h1>Sayfa bulunamadı</h1>
+    <p class="muted">
+      Aradığınız düğüm veya sayfa taşınmış ya da henüz eklenmemiş olabilir.
+    </p>
+    <p class="muted" lang="en">
+      Page not found — the node or page you are looking for may have moved or does not exist yet.
+    </p>
+    <div class="nf-actions">
+      <a class="btn" href={url(routes.home.tr)}>{t(ui.nav.home, 'tr')}</a>
+      <a class="btn" href={url(routes.search.tr)}>{t(ui.searchTitle, 'tr')}</a>
+      <a class="btn" href={url(routes.home.en)} hreflang="en" lang="en">{t(ui.nav.home, 'en')} (EN)</a>
+      <a class="btn" href={url(routes.search.en)} hreflang="en" lang="en">{t(ui.searchTitle, 'en')} (EN)</a>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .not-found {
+    padding-bottom: 48px;
+  }
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+</style>

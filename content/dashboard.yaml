@@ -1,4 +1,4 @@
-updated: '2026-09-27'
+updated: '2026-11-29'
 intro:
   tr: >-
     İnsanlığın bugün ulaştığı bazı ölçülebilir sınırlar ve hâlâ açık olan büyük sorular. Her değer bir kaynağa
@@ -31,7 +31,7 @@ sections:
         src: [llnl2025]
         node: fuzyon
       - title: { tr: En uzun tokamak plazması, en: Longest tokamak plasma }
-        value: { tr: '1337 s', en: '1,337 s' }
+        value: { tr: '1.337 s', en: '1,337 s' }
         text:
           tr: Fransa'daki WEST tokamağı, Şubat 2025'te yaklaşık 22 dakika plazma sürdürdü.
           en: The WEST tokamak in France sustained a plasma for about 22 minutes in February 2025.
@@ -83,18 +83,18 @@ sections:
         node: mars-yasam
   - title: { tr: İklim, en: Climate }
     items:
-      - title: { tr: Küresel sıcaklık artışı (2025), en: Global warming (2025) }
-        value: { tr: '≈ 1,43 °C', en: '≈ 1.43 °C' }
+      - title: { tr: Küresel sıcaklık artışı (2026), en: Global warming (2026) }
+        value: { tr: '≈ 1,47 °C', en: '≈ 1.47 °C' }
         text:
-          tr: Sanayi öncesine (1850–1900) göre. 2015–2025 kayıtların en sıcak 11 yılıdır.
-          en: Relative to pre-industrial (1850–1900); 2015–2025 are the 11 warmest years on record.
-        src: [wmo2025]
+          tr: WMO COP31 (Ocak–Eylül 2026) sanayi öncesi (1850–1900) ortalamaya göre; 2015–2026 en sıcak 12 yıl, Copernicus 2023–2026 ortalaması > 1,5 °C.
+          en: WMO COP31 (Jan–Sep 2026) relative to pre-industrial (1850–1900); 2015–2026 are the 12 warmest years on record and the 2023–2026 average exceeds 1.5 °C.
+        src: [wmo2026]
         node: kuresel-isinma
       - title: { tr: Atmosferdeki CO₂, en: Atmospheric CO₂ }
-        value: { tr: '> 420 ppm', en: '> 420 ppm' }
+        value: { tr: '≈ 427 ppm (2025 ort.)', en: '≈ 427 ppm (2025 mean)' }
         text:
-          tr: 1958'de yaklaşık 315 ppm idi. Son 800.000 yılda 180–300 ppm arasında kalmıştı.
-          en: About 315 ppm in 1958; between 180 and 300 ppm over the past 800,000 years.
+          tr: Mauna Loa 2025 yıllık ortalaması 427,35 ppm; Mayıs 2026 mevsimsel zirvesi 432 ppm'i aştı (1958'de ≈ 315 ppm).
+          en: Mauna Loa 2025 annual mean was 427.35 ppm, with the May 2026 seasonal peak exceeding 432 ppm (vs ≈ 315 ppm in 1958).
         src: [noaa-trends]
         node: keeling
   - title: { tr: Yaşam ve sağlık, en: Life and health }
@@ -105,6 +105,7 @@ sections:
           tr: BM Dünya Nüfus Beklentileri 2024 tahmini.
           en: UN World Population Prospects 2024 estimate.
         src: [unwpp2024]
+        node: toplum
       - title: { tr: Doğumda yaşam beklentisi, en: Life expectancy at birth }
         value: { tr: '≈ 73 yıl', en: '≈ 73 years' }
         text:
@@ -156,6 +157,36 @@ sections:
           en: Only the Poincaré conjecture has been solved (Perelman); six, including the Riemann hypothesis and P = NP, remain open.
         src: [clay]
         node: riemann
+  - title: { tr: 2026 Nobel ve Fields ödülleri, en: 2026 Nobel and Fields prizes }
+    items:
+      - title: { tr: 2026 Nobel Fizik, en: 2026 Nobel Physics }
+        value: { tr: Francis Halzen, en: Francis Halzen }
+        text:
+          tr: IceCube Nötrino Gözlemevi ve astrofiziksel yüksek enerjili nötrinoların keşfine katkılarıyla.
+          en: For decisive contributions to the IceCube Neutrino Observatory and astrophysical high-energy neutrinos.
+        src: [nobel-phys-2026]
+        node: notrino-astronomisi
+      - title: { tr: 2026 Nobel Tıp, en: 2026 Nobel Medicine }
+        value: { tr: Deisseroth · Hegemann · Nagel, en: Deisseroth · Hegemann · Nagel }
+        text:
+          tr: Işıkla açılan iyon kanalları ve optogenetiğin geliştirilmesiyle.
+          en: For light-gated ion channels and the development of optogenetics.
+        src: [nobel-med-2026]
+        node: optogenetik
+      - title: { tr: 2026 Nobel Kimya, en: 2026 Nobel Chemistry }
+        value: { tr: Kagan · Soai, en: Kagan · Soai }
+        text:
+          tr: Asimetrik otokataliz ve doğrusal olmayan kiral çoğalma etkileriyle.
+          en: For asymmetric autocatalysis and nonlinear effects in chiral amplification.
+        src: [nobel-chem-2026]
+        node: asimetrik-otokataliz
+      - title: { tr: 2026 Fields Madalyası, en: 2026 Fields Medal }
+        value: { tr: Wang · Deng · Pardon · Tsimerman, en: Wang · Deng · Pardon · Tsimerman }
+        text:
+          tr: Hong Wang (3B Kakeya sanısı), Yu Deng, John Pardon ve Jacob Tsimerman'a ICM Philadelphia'da verildi.
+          en: Awarded at ICM Philadelphia to Hong Wang (3D Kakeya conjecture), Yu Deng, John Pardon and Jacob Tsimerman.
+        src: [imu2026]
+        node: kakeya
   - title: { tr: Açık büyük sorular, en: Big open questions }
     items:
       - title: { tr: Bilinç, en: Consciousness }
@@ -295,13 +326,41 @@ sources:
     year: 2025
     in: Nature 645, 332–340
     doi: 10.1038/s41586-025-09413-0
-  wmo2025:
+  wmo2026:
     type: report
     authors: World Meteorological Organization
-    title: State of the Global Climate 2025
+    title: State of the Global Climate Update for COP31
     year: 2026
-    in: WMO-No. 1391, Geneva
-    url: https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2025
+    in: WMO, Geneva
+    url: https://library.wmo.int/idurl/4/69998
+  nobel-phys-2026:
+    type: web
+    authors: Nobel Prize Outreach
+    title: The Nobel Prize in Physics 2026
+    year: 2026
+    in: NobelPrize.org
+    url: https://www.nobelprize.org/prizes/physics/2026/summary/
+  nobel-med-2026:
+    type: web
+    authors: Nobel Prize Outreach
+    title: The Nobel Prize in Physiology or Medicine 2026
+    year: 2026
+    in: NobelPrize.org
+    url: https://www.nobelprize.org/prizes/medicine/2026/summary/
+  nobel-chem-2026:
+    type: web
+    authors: Nobel Prize Outreach
+    title: The Nobel Prize in Chemistry 2026
+    year: 2026
+    in: NobelPrize.org
+    url: https://www.nobelprize.org/prizes/chemistry/2026/summary/
+  imu2026:
+    type: web
+    authors: International Mathematical Union
+    title: Fields Medals 2026
+    year: 2026
+    in: International Mathematical Union
+    url: https://www.mathunion.org/imu-awards/fields-medal/fields-medals-2026
   noaa-trends:
     type: dataset
     authors: NOAA Global Monitoring Laboratory

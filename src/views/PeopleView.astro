@@ -28,7 +28,7 @@ const most = [...allPeople].sort((a, b) => b.nodes.length - a.nodes.length).filt
 ---
 
 <Base lang={lang} title={t(ui.nav.people, lang)} route="people">
-  <main class="wrap">
+  <main class="wrap" id="main-content">
     <h1>{t(ui.nav.people, lang)}</h1>
     <p class="muted lead">{t(ui.peopleIntro, lang)}</p>
 
@@ -64,7 +64,7 @@ const most = [...allPeople].sort((a, b) => b.nodes.length - a.nodes.length).filt
             <h2>{l}</h2>
             <ul>
               {groups.get(l)!.map((p) => (
-                <li data-name={`${p.name.tr} ${p.name.en}`.toLocaleLowerCase('tr')}>
+                <li data-name={`${p.name.tr} ${p.name.en}`.toLocaleLowerCase(lang)}>
                   <a href={url(personPath(p.slug, lang))}>{name(p)}</a>
                   <span class="muted small">
                     {' '}
@@ -84,8 +84,9 @@ const most = [...allPeople].sort((a, b) => b.nodes.length - a.nodes.length).filt
 <script>
   const input = document.getElementById('people-filter') as HTMLInputElement | null;
   const empty = document.getElementById('people-empty')!;
+  const lang = document.documentElement.lang || 'tr';
   input?.addEventListener('input', () => {
-    const q = input.value.trim().toLocaleLowerCase('tr');
+    const q = input.value.trim().toLocaleLowerCase(lang);
     let any = false;
     document.querySelectorAll<HTMLElement>('.letter').forEach((sec) => {
       let shown = 0;
@@ -122,7 +123,7 @@ const most = [...allPeople].sort((a, b) => b.nodes.length - a.nodes.length).filt
   }
   .tools {
     position: sticky;
-    top: var(--header-h, 56px);
+    top: var(--header-h, 61px);
     z-index: 2;
     background: var(--surface);
     padding: 14px 0 10px;

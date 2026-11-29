@@ -1,5 +1,20 @@
-# Sources cited by many nodes. Cite them with an @ prefix, e.g. src: ['@sep-popper']
+# Sources cited by many nodes. Cite them with an @ prefix, e.g. src: ['@cogitate2025']
 sep:
   type: encyclopedia
   title: Stanford Encyclopedia of Philosophy
   url: https://plato.stanford.edu/
+
+ussher1650:
+  type: book
+  authors: Ussher, J.
+  title: Annales Veteris Testamenti, a prima mundi origine deducti
+  year: 1650
+  in: London
+
+cogitate2025:
+  type: article
+  authors: Cogitate Consortium
+  title: Adversarial testing of global neuronal workspace and integrated information theories of consciousness
+  year: 2025
+  in: Nature 642, 133–142
+  doi: 10.1038/s41586-025-08888-1

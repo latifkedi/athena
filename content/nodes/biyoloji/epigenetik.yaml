@@ -1,0 +1,63 @@
+id: epigenetik
+parent: biyoloji
+type: idea
+date: { year: 1942 }
+people: [Conrad Waddington, Eva Jablonka, Edith Heard]
+title:
+  tr: Epigenetik ve nesiller arası kalıtım
+  en: Epigenetics and transgenerational inheritance
+summary:
+  tr: >-
+    Epigenetik, DNA dizisini değiştirmeden genlerin ne zaman ve ne düzeyde çalışacağını düzenleyen kimyasal
+    işaretleri (DNA metilasyonu, histon modifikasyonları, kodlamayan RNA'lar) inceler. Aynı genetik koda sahip
+    hücrelerin (örneğin bir nöron ile bir kas hücresinin) farklılaşmasını sağlayan temel mekanizma budur. Çevresel
+    etkilerin epigenetik izler yoluyla memelilerde kaç nesil aktarılabildiği ise hâlâ hararetli bir tartışma konusudur.
+  en: >-
+    Epigenetics studies chemical modifications (DNA methylation, histone marks, non-coding RNAs) that regulate when and
+    how strongly genes are expressed without altering the DNA sequence itself. It explains how cells with identical DNA
+    differentiate into distinct tissues. How far environmentally induced epigenetic marks can persist across generations
+    in mammals remains an active debate.
+technical:
+  tr: >-
+    Bitkilerde ve *C. elegans* gibi model organizmalarda nesiller arası epigenetik aktarım güçlü biçimde gösterilmiştir.
+    Memelilerde ise erken embriyonik gelişim sırasında genom çapında iki kez epigenetik yeniden programlama
+    (silinme) gerçekleşir; bu bariyer, çevresel izlerin çoklu nesillere taşınmasını büyük ölçüde sınırlar. Bu tartışma,
+    Lamarckçı mirasın modern moleküler biyoloji bağlamında yeniden değerlendirilmesine yol açmıştır.
+  en: >-
+    Transgenerational epigenetic inheritance is well documented in plants and model organisms such as C. elegans. In
+    mammals, however, two waves of genome-wide epigenetic reprogramming during germline and early embryonic development
+    erase most marks, strongly limiting multi-generational transmission. This debate has prompted a nuanced reassessment
+    of Lamarckian themes in molecular biology.
+claims:
+  - tr: Gen ifadesi, DNA dizisinden bağımsız kimyasal ve kromatin temelli mekanizmalarla kararlı biçimde düzenlenebilir.
+    en: Gene expression can be stably regulated through chemical and chromatin-based mechanisms independent of DNA sequence.
+    src: [waddington1942, heard2014]
+evidence:
+  - kind: experiment
+    stance: for
+    tr: DNA metilasyonu ve histon modifikasyonlarının hücre bölünmesi boyunca aktarılarak doku kimliğini koruduğu deneysel olarak gösterilmiştir.
+    en: DNA methylation and histone modifications have been experimentally shown to persist across cell divisions to maintain tissue identity.
+    src: [heard2014]
+  - kind: critique
+    stance: against
+    tr: Memelilerde embriyonik yeniden programlama dalgalarının, çevresel kaynaklı epigenetik izlerin çok kuşaklı kalıtımını nadiren mümkün kıldığı belirtilir.
+    en: Germline and embryonic reprogramming waves in mammals are noted to make stable multi-generational inheritance of environmental epigenetic marks rare.
+    src: [heard2014]
+sources:
+  waddington1942:
+    type: article
+    authors: Waddington, C. H.
+    title: The epigenotype
+    year: 1942
+    in: Endeavour 1, 18–20
+    doi: 10.1093/ije/dyr184
+  heard2014:
+    type: article
+    authors: Heard, E.; Martienssen, R. A.
+    title: 'Transgenerational epigenetic inheritance: myths and mechanisms'
+    year: 2014
+    in: Cell 157(1), 95–109
+    doi: 10.1016/j.cell.2014.02.045
+related: [dna, lamarck, canlilarin-kokeni]
+links:
+  - { to: lamarck, rel: builds-on }

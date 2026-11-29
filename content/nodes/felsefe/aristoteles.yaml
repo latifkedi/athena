@@ -31,7 +31,7 @@ technical:
 claims:
   - tr: Geçerli bir kıyasta öncüller doğruysa sonuç da zorunlu olarak doğrudur.
     en: In a valid syllogism, if the premises are true the conclusion is necessarily true.
-    src: [sep-aristotle-logic]
+    src: [aristotle-organon, sep-aristotle-logic]
 positions:
   - who:
       tr: Modern mantıkçılar
@@ -40,6 +40,13 @@ positions:
     en: Syllogistic is not sufficient to express all mathematical reasoning; predicate logic is more general.
     src: [sep-aristotle-logic]
 sources:
+  aristotle-organon:
+    type: book
+    authors: Aristotle (trans. R. Smith)
+    title: Prior Analytics (Organon)
+    year: 1989
+    in: Hackett Publishing, Indianapolis
+    isbn: 978-0872200647
   sep-aristotle-logic:
     type: encyclopedia
     authors: Smith, R.

@@ -29,7 +29,26 @@ technical:
 claims:
   - tr: Acı, arzunun sona erdirilmesiyle sona erer. Kalıcı ve değişmez bir benlik yoktur.
     en: Suffering ends with the cessation of craving; there is no permanent, unchanging self.
+    src: [sutta-sn56-11, harvey2013]
+evidence:
+  - kind: scripture
+    stance: for
+    tr: Pāli Kanon'undaki Dhammacakkappavattana Sutta, Dört Yüce Gerçek ve Sekiz Dilimli Yol öğretisinin en erken kanonik formülasyonunu içerir.
+    en: The Dhammacakkappavattana Sutta in the Pāli Canon preserves the earliest canonical formulation of the Four Noble Truths and the Noble Eightfold Path.
+    src: [sutta-sn56-11]
+positions:
+  - who:
+      tr: Theravāda geleneği
+      en: Theravāda tradition
+    tr: Pāli Kanon'u temel otorite kabul eder; bireysel kurtuluş (arhatlık) ve pratik zihinsel arınmayı öne çıkarır.
+    en: Treats the Pāli Canon as primary authority and emphasises individual liberation (arahantship) and mental discipline.
     src: [harvey2013]
+  - who:
+      tr: Mahāyāna geleneği
+      en: Mahāyāna tradition
+    tr: Tüm varlıkların boşluğu (śūnyatā) ve bütün canlıların kurtuluşu için çalışan bodhisattva idealini vurgular.
+    en: Emphasises the emptiness (śūnyatā) of all phenomena and the bodhisattva ideal of working for the liberation of all beings.
+    src: [williams2009]
 datings:
   - view:
       tr: Theravāda geleneği
@@ -46,10 +65,21 @@ datings:
       en: Between the late 5th and early 4th century BCE (roughly 480–400 BCE)
     src: [harvey2013]
 sources:
+  sutta-sn56-11:
+    type: scripture
+    title: Dhammacakkappavattana Sutta (SN 56.11)
+    url: https://suttacentral.net/sn56.11/en/bodhi
   harvey2013:
     type: book
     authors: Harvey, P.
     title: 'An Introduction to Buddhism: Teachings, History and Practices'
     year: 2013
     in: Cambridge University Press, 2nd edition
+  williams2009:
+    type: book
+    authors: Williams, P.
+    title: 'Mahāyāna Buddhism: The Doctrinal Foundations'
+    year: 2009
+    in: Routledge, 2nd edition
+    isbn: 978-0415356534
 related: [hint-felsefesi]

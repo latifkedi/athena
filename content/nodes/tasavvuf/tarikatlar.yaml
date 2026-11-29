@@ -1,0 +1,59 @@
+id: tarikatlar
+parent: tasavvuf
+type: tradition
+people: [Abdülkādir-i Geylânî, Bahâeddin Nakşibend, Mevlânâ Celâleddîn-i Rûmî, Hacı Bektaş-ı Velî]
+title:
+  tr: Tarikatlar ve kurumsal tasavvuf
+  en: Sufi orders (ṭarīqas) and institutional Sufism
+summary:
+  tr: >-
+    12. yüzyıldan itibaren bireysel zühd ve manevi tecrübe, şeyh–mürid ilişkisi, silsile, tekke/dergâh ve belirli zikir
+    usulleri etrafında kurumsallaşarak "tarikat" (yol) yapılarına dönüştü. Kādiriyye, Nakşibendiyye, Mevleviyye ve
+    Bektaşiyye gibi büyük tarikatlar İslam dünyasının toplumsal, kültürel, edebî ve musiki hayatında derin izler
+    bırakırken; bazıları şer'î çizgiye bağlılığı, bazıları ise bâtınî yorumları ve semâ/devran gibi uygulamaları öne çıkardı.
+  en: >-
+    From the 12th century onward, individual asceticism and spiritual discipline institutionalised into Sufi orders
+    (ṭarīqas) organised around master–disciple lineage (silsila), lodges (tekke/zāwiya) and distinct dhikr practices.
+    Major orders such as the Qādiriyya, Naqshbandiyya, Mawlawiyya and Bektāshiyya deeply shaped Islamic social,
+    literary and musical life, differing in their emphasis on silent vs vocal dhikr, legal observance, and esoteric interpretation.
+technical:
+  tr: >-
+    Tarikatlar arası temel farklılıklar zikir biçiminde (hafî/sessiz zikir — Nakşibendiyye; cehrî/sesli zikir — Kādiriyye),
+    semâ ve musikiye yaklaşımda (Mevleviyye) ve silsilede (Ebû Bekir veya Ali silsilesi) görülür. Tarih boyunca
+    tekke uygulamalarına yönelik fıkhi ve Selefî eleştiriler yapıldığı gibi, modern dönemde Türkiye'de 1925'te
+    tekke ve zaviyelerin kapatılması gibi siyasi-hukuki düzenlemeler de yaşanmıştır.
+  en: >-
+    Key differences among orders appear in forms of remembrance (silent/khafī dhikr in the Naqshbandiyya vs vocal/jahrī
+    dhikr in the Qādiriyya), attitudes toward music and whirling samāʿ (Mawlawiyya), and spiritual chains of transmission
+    (via Abū Bakr or ʿAlī). Historically, tekke practices drew legal and Salafī critiques as well as modern political
+    measures such as the 1925 closure of Sufi lodges in Turkey.
+claims:
+  - tr: Tarikatlar, tasavvufi eğitimi silsile, âdâb ve zikir usulleriyle kurumsal toplumsal yapılara dönüştürmüştür.
+    en: Sufi orders transformed spiritual training into institutional social structures through lineage (silsila), etiquette (ādāb) and dhikr practices.
+    src: [tdv-tarikat, trimingham1971]
+positions:
+  - who:
+      tr: Kurumsal tasavvuf geleneği
+      en: Institutional Sufi tradition
+    tr: Manevi olgunlaşma (seyrü sülûk), bir mürşidin rehberliği ve silsile bağıyla aktarılan disiplinli bir yöntem gerektirir.
+    en: Spiritual maturation (sayr wa sulūk) requires disciplined training transmitted through a living guide and an unbroken lineage.
+    src: [trimingham1971]
+  - who:
+      tr: Fıkhi ve Selefî eleştiriler
+      en: Legalist and Salafī critiques
+    tr: Bazı tarikat uygulamaları (rabıta, türbe ziyareti, semâ, aşırı şeyh otoritesi) Kur'an ve sünnette bulunmayan sonradan eklenmiş bid'atlar olarak eleştirilmiştir.
+    en: Certain order practices (such as visualising the shaykh, shrine veneration, samāʿ and excessive shaykh authority) have been criticised as ungrounded innovations.
+    src: [tdv-tarikat]
+sources:
+  tdv-tarikat:
+    type: encyclopedia
+    title: Tarikat
+    in: TDV İslâm Ansiklopedisi
+    url: https://islamansiklopedisi.org.tr/tarikat
+  trimingham1971:
+    type: book
+    authors: Trimingham, J. S.
+    title: The Sufi Orders in Islam
+    year: 1971
+    in: Oxford University Press
+related: [tasavvuf, mevlana, yunus-emre, ibn-arabi]

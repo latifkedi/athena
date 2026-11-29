@@ -1,0 +1,66 @@
+id: tarih-yazimi
+parent: toplum
+type: idea
+people: [İbn Haldun, Leopold von Ranke, Marc Bloch]
+title:
+  tr: Tarih yazımı ve tarih metodolojisi
+  en: Historiography and historical method
+summary:
+  tr: >-
+    Tarih yalnızca geçmiş olayların kronolojik bir aktarımı mıdır, yoksa toplumların yapısını ve değişim yasalarını
+    araştıran bir bilim dalı mıdır? 14. yüzyılda İbn Haldun, rivayetlerin akıl ve toplumsal gerçeklikle (umran)
+    sınanmasını önerdi. 19. yüzyılda Ranke arşiv belgelerine dayalı eleştirel yöntemi yerleştirdi; 20. yüzyılda
+    Annales okulu siyasi olaylardan uzun vadeli ekonomik ve toplumsal yapılara odaklandı.
+  en: >-
+    Is history merely a chronological narrative of past events, or a discipline investigating social structures and
+    patterns of change? In the 14th century Ibn Khaldūn proposed testing reports against reason and social reality
+    (ʿumrān). In the 19th century Ranke established critical archival method, and in the 20th century the Annales
+    school shifted focus from political events to long-term economic and social structures.
+technical:
+  tr: >-
+    Tarihçilikte birincil kaynak tenkidi (iç ve dış eleştiri), belgelerin tarihini, yazarını ve yanlılığını sınar.
+    Annales tarihçisi Fernand Braudel zamanı üç düzeye ayırır: kısa süreli olaylar, orta vadeli konjonktürler ve
+    yüzyıllara yayılan "uzun süre" (longue durée). Postmodern tarih felsefesi ise tarih anlatısının dil ve
+    yorumlayıcının konumuyla şekillendiğini vurgulayarak mutlak nesnellik iddiasını tartışmaya açmıştır.
+  en: >-
+    Source criticism in historiography (external and internal critique) tests the dating, authorship and bias of primary
+    records. Annales historian Fernand Braudel distinguished three timescales: short-term events, medium-term
+    conjunctures and the centuries-long longue durée. Postmodern philosophy of history later questioned claims to
+    pure objectivity, stressing how narrative form and the historian's standpoint shape accounts.
+claims:
+  - tr: Güvenilir tarih bilgisi, rivayet ve arşiv belgelerinin eleştirel yöntemle sınanmasını gerektirir.
+    en: Reliable historical knowledge requires testing reports and archival documents through critical methodology.
+    src: [ibn-haldun-mukaddime, bloch1949]
+positions:
+  - who:
+      tr: Ranke ve belgeli tarihçilik
+      en: Ranke and archival empiricism
+    tr: Tarihçinin görevi yargılamak değil, birincil arşiv belgelerinden "gerçekte nasıl olduğunu" ortaya koymaktır.
+    en: The historian's task is not to judge the past, but to show "how it essentially was" from primary archival records.
+    src: [sep-hist]
+  - who:
+      tr: Annales okulu
+      en: Annales school
+    tr: Krallar ve savaşlardan çok iklim, tarım, demografi ve zihniyetlerin uzun vadeli dönüşümü belirleyicidir.
+    en: Long-term shifts in climate, agriculture, demography and mentalities matter more than isolated political events.
+    src: [bloch1949]
+sources:
+  ibn-haldun-mukaddime:
+    type: book
+    authors: İbn Haldun
+    title: Mukaddime (al-Muqaddima)
+    year: 1377
+    in: Kahire / İstanbul
+  bloch1949:
+    type: book
+    authors: Bloch, M.
+    title: Apologie pour l'histoire ou Métier d'historien
+    year: 1949
+    in: Armand Colin, Paris
+  sep-hist:
+    type: encyclopedia
+    authors: Little, D.
+    title: Philosophy of History
+    in: Stanford Encyclopedia of Philosophy
+    url: https://plato.stanford.edu/entries/history/
+related: [toplum, ibn-haldun]

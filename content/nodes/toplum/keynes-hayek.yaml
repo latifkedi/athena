@@ -1,0 +1,62 @@
+id: keynes-hayek
+parent: toplum
+type: question
+date: { year: 1936 }
+people: [John Maynard Keynes, Friedrich Hayek]
+title:
+  tr: 'Makroekonomi: Keynes ve Hayek tartışması'
+  en: 'Macroeconomics: the Keynes–Hayek debate'
+summary:
+  tr: >-
+    Modern ekonominin en temel tartışmalarından biri, ekonomik bunalımlarda devletin aktif müdahale edip etmemesi
+    sorusudur. John Maynard Keynes, toplam talebin yetersiz kaldığı durgunluklarda kamu harcamalarının ekonomiyi
+    canlandıracağını savundu. Friedrich Hayek ise merkezî planlama veya müdahalenin fiyat mekanizmasının dağıttığı
+    bilgiyi bozduğunu ve uzun vadede dengesizlikleri büyüttüğünü ileri sürdü.
+  en: >-
+    One of the central debates in modern economics concerns whether the state should actively intervene during
+    economic downturns. John Maynard Keynes argued that public spending can revive an economy trapped in deficient
+    aggregate demand. Friedrich Hayek contended that intervention distorts the dispersed information carried by market
+    prices and creates deeper imbalances over time.
+technical:
+  tr: >-
+    Keynes'in 1936 tarihli *Genel Teori*'si, ücretlerin ve fiyatların aşağı yönlü katı olduğu durumda ekonominin eksik
+    istihdam dengesinde takılabileceğini öne sürer ve çarpan etkisini tanımlar. Hayek (1945) ise bilginin toplumda
+    dağınık olduğunu, hiçbir merkezî otoritenin fiyat sisteminin yerini tutamayacağını savunur. İki yaklaşım sonraki
+    on yıllarda Yeni Keynesyen modeller ve monetarist/Avusturya okulları biçiminde evrildi.
+  en: >-
+    Keynes's 1936 General Theory argues that when wages and prices are sticky downward, an economy can remain stuck in
+    an underemployment equilibrium, introducing the fiscal multiplier. Hayek (1945) argued that economic knowledge is
+    dispersed across millions of agents and cannot be centralised to replace the price mechanism. Both traditions later
+    evolved into New Keynesian synthesis models and monetarist/Austrian schools.
+claims:
+  - tr: Ekonomik istikrar için toplam talebin kamu politikalarıyla yönetilmesi ile fiyat sinyallerine müdahale edilmemesi arasında temel bir görüş ayrılığı vardır.
+    en: There is a fundamental disagreement between managing aggregate demand through public policy and preserving undistorted market price signals for economic stability.
+    src: [keynes1936, hayek1945]
+positions:
+  - who:
+      tr: Keynesyen yaklaşım
+      en: Keynesian approach
+    tr: Durgunluk dönemlerinde özel sektör harcamaları yetersiz kalabilir; bütçe açığı pahasına kamu yatırımları işsizliği azaltabilir.
+    en: During recessions private demand can fall short; counter-cyclical public spending can reduce unemployment even via fiscal deficits.
+    src: [keynes1936]
+  - who:
+      tr: Hayek ve piyasa odaklı yaklaşım
+      en: Hayek and the market-process approach
+    tr: Fiyat sistemi yerel ve örtük bilgiyi koordine eder; yapay kredi genişlemesi ve müdahale yanlış yatırımlara ve enflasyona yol açar.
+    en: The price system coordinates local tacit knowledge; artificial credit expansion and intervention generate malinvestment and inflation.
+    src: [hayek1945]
+sources:
+  keynes1936:
+    type: book
+    authors: Keynes, J. M.
+    title: The General Theory of Employment, Interest and Money
+    year: 1936
+    in: Macmillan, London
+  hayek1945:
+    type: article
+    authors: Hayek, F. A.
+    title: The use of knowledge in society
+    year: 1945
+    in: The American Economic Review 35(4), 519–530
+    url: https://www.jstor.org/stable/1809376
+related: [toplum, hukuk]

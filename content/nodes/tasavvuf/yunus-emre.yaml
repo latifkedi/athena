@@ -29,7 +29,7 @@ technical:
 claims:
   - tr: Tasavvufi bilgi ve ilahi sevgi, sade halk diliyle ifade edilebilir ve herkese ulaşabilir.
     en: Sufi knowledge and divine love can be expressed in the plain language of the people and reach everyone.
-    src: [tdv-yunus]
+    src: [tdv-yunus, golpinarli1961]
 datings:
   - view:
       tr: Risâletü'n-Nushiyye'nin kendi tarihi
@@ -51,4 +51,10 @@ sources:
     title: Yûnus Emre
     in: TDV İslâm Ansiklopedisi
     url: https://islamansiklopedisi.org.tr/yunus-emre
+  golpinarli1961:
+    type: book
+    authors: Gölpınarlı, A.
+    title: Yûnus Emre ve Tasavvuf
+    year: 1961
+    in: Remzi Kitabevi, İstanbul
 related: [mevlana, ibn-arabi]

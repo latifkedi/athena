@@ -1,0 +1,81 @@
+id: antropojen
+parent: yer-bilimleri
+type: question
+date: { year: 2024, month: 3 }
+people: [Paul Crutzen, Jan Zalasiewicz, IUGS]
+title:
+  tr: Antroposen tartışması
+  en: The Anthropocene debate
+summary:
+  tr: >-
+    İnsan faaliyetlerinin Dünya'nın iklimini, biyosferini ve tortul kayıtlarını kalıcı biçimde değiştirdiği yeni bir
+    jeolojik çağ olarak "Antroposen" önerisi 2000'lerden beri tartışılmaktadır. Uluslararası Stratigrafi Komisyonu (ICS)
+    ve IUGS, Mart 2024'te Antroposen'i resmî bir jeolojik devir olarak tanımlama önerisini reddetti; ancak terimin
+    bilimsel bir "olay" veya gayriresmî dönem olarak kullanımı sürmektedir.
+  en: >-
+    Since the 2000s researchers have debated proposing the "Anthropocene" as a new geological epoch marked by lasting
+    human changes to climate, the biosphere and the sedimentary record. In March 2024 the International Commission on
+    Stratigraphy (ICS) and IUGS voted down the formal epoch proposal, while the term continues to be used for an ongoing
+    geological event or informal interval.
+technical:
+  tr: >-
+    Antroposen Çalışma Grubu (AWG), 1950'lerdeki nükleer deneme serpintisi (plütonyum izleri) ve plastik/kül artışını
+    temel alan Crawford Gölü (Kanada) kesitini Altın Çivi (GSSP) adayı olarak önermişti. Karşı çıkan jeologlar ise
+    insan etkisinin kıtalara göre binlerce yıl boyunca zaman-aşırı (diakronik) biçimde yayıldığını ve 75 yıllık bir
+    aralığın jeolojik devir için aşırı kısa olduğunu savundu.
+  en: >-
+    The Anthropocene Working Group (AWG) proposed the Crawford Lake (Canada) varve record, anchored to 1950s
+    thermonuclear plutonium fallout and fly-ash markers, as a GSSP ("golden spike"). Opposing geologists argued that
+    human impact is strongly diachronous across millennia and continents and that a ~75-year span is too brief for a
+    formal geological epoch.
+claims:
+  - tr: İnsan faaliyetleri küresel ölçekte stratigrafik olarak ayırt edilebilir kalıcı jeolojik izler bırakmıştır.
+    en: Human activities have left globally traceable, stratigraphically distinct markers in the geological record.
+    src: [waters2016, crutzen2002]
+evidence:
+  - kind: measurement
+    stance: for
+    tr: 1950 sonrası göl ve deniz tortullarında radyonüklid (Pu-239/240), mikroplastik ve küresel karbon izotopu sıçramaları saptandı.
+    en: Post-1950 lake and marine sediments show sharp global signals in radionuclides (Pu-239/240), microplastics and carbon isotopes.
+    src: [waters2016]
+  - kind: critique
+    stance: against
+    tr: IUGS (2024), Antroposen'i Holosen'den ayıran resmî bir jeolojik devir olarak onaylamayı reddetti; insan etkisinin tek bir başlangıç anına indirgenemeyeceğini belirtti.
+    en: In 2024 IUGS rejected formalising the Anthropocene as an epoch succeeding the Holocene, noting human impact cannot be reduced to a single synchronous boundary.
+    src: [iugs2024]
+positions:
+  - who:
+      tr: Antroposen Çalışma Grubu (AWG)
+      en: Anthropocene Working Group (AWG)
+    tr: 20. yüzyıl ortası "Büyük İvme" senkron ve küresel bir stratigrafik sınır oluşturur.
+    en: The mid-20th-century "Great Acceleration" forms a synchronous, globally traceable stratigraphic boundary.
+    src: [waters2016]
+  - who:
+      tr: IUGS ve eleştirel stratigraflar
+      en: IUGS and critical stratigraphers
+    tr: Antroposen resmî bir devir yerine, tarımla başlayıp süregelen bir jeolojik "olay" (event) olarak tanımlanmalıdır.
+    en: Rather than a formal epoch, the Anthropocene is better framed as an ongoing diachronous geological "event" starting with agriculture.
+    src: [iugs2024]
+sources:
+  crutzen2002:
+    type: article
+    authors: Crutzen, P. J.
+    title: Geology of mankind
+    year: 2002
+    in: Nature 415, 23
+    doi: 10.1038/415023a
+  waters2016:
+    type: article
+    authors: Waters, C. N. et al.
+    title: The Anthropocene is functionally and stratigraphically distinct from the Holocene
+    year: 2016
+    in: Science 351(6269), aad2622
+    doi: 10.1126/science.aad2622
+  iugs2024:
+    type: web
+    authors: International Union of Geological Sciences
+    title: The Anthropocene (IUGS Statement, March 2024)
+    year: 2024
+    in: IUGS
+    url: https://www.iugs.org/
+related: [kuresel-isinma, dunyanin-yasi]
