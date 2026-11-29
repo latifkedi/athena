@@ -19,6 +19,8 @@ import {
   typeLabels,
   evidenceKinds,
   formatDate,
+  monthsTr,
+  monthsEn,
   suggestUrl,
   otherLang,
   REPO,
@@ -72,14 +74,10 @@ const branch = chain.find((a) => a.depth === 1) ?? (node.depth === 1 ? node : un
 const pageUrl = (Astro.site?.toString().replace(/\/$/, '') ?? '') + url(nodePath(node.id, lang));
 const year = (dates?.changed ?? new Date().toISOString()).slice(0, 4);
 const today = new Date().toISOString().slice(0, 10);
-const months = {
-  tr: ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'],
-  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-};
 const human = (d?: string) => {
   if (!d) return '';
   const [y, m, dd] = d.split('-').map(Number);
-  return lang === 'tr' ? `${dd} ${months.tr[m - 1]} ${y}` : `${months.en[m - 1]} ${dd}, ${y}`;
+  return lang === 'tr' ? `${dd} ${monthsTr[m - 1]} ${y}` : `${monthsEn[m - 1]} ${dd}, ${y}`;
 };
 const siteName = lang === 'tr' ? 'Athena: İnsanlığın bilgi ağacı' : 'Athena: The tree of human knowledge';
 const apa =
@@ -104,7 +102,7 @@ const bibtex = `@misc{athena_${node.id.replace(/-/g, '_')},
   nodeTitle={title}
   ogImage={`/og/${lang}/${node.id}.png`}
 >
-  <main class="wrap node" data-pagefind-body>
+  <main class="wrap node" id="main-content" data-pagefind-body>
     {branch && <span hidden data-pagefind-filter={lang === 'tr' ? 'Dal' : 'Branch'}>{t(branch.title, lang)}</span>}
     <nav class="crumbs small" aria-label="breadcrumb" data-pagefind-ignore>
       {
@@ -132,18 +130,10 @@ const bibtex = `@misc{athena_${node.id.replace(/-/g, '_')},
         <p class="people muted">
           {node.people.map((p, i) => (
             <>
-              {i > 0 && <span aria-hidden="true"> · </span>}
+              {i > 0 && ', '}
               <a href={url(personPath(personSlug(p), lang))}>{t(people.get(personSlug(p))?.name, lang) || p}</a>
             </>
           ))}
-        </p>
-      )
-    }
-    {
-      !['center', 'field'].includes(node.type) && (
-        <p class="note small" data-pagefind-ignore>
-          <span aria-hidden="true">ⓘ</span> {t(ui.nodeNote, lang)}{' '}
-          <a href={url(routes.method[lang])}>{t(ui.nav.method, lang)}</a>
         </p>
       )
     }
@@ -157,7 +147,7 @@ const bibtex = `@misc{athena_${node.id.replace(/-/g, '_')},
             <>
               {' '}
               <a class="compare-link" href={url(comparePath(node.id, lang))}>
-                {t(ui.compare, lang)} →
+                {t(ui.compare, lang)}
               </a>
             </>
           )}
@@ -222,33 +212,35 @@ const bibtex = `@misc{athena_${node.id.replace(/-/g, '_')},
       node.evidence.length > 0 && (
         <section>
           <h2>{t(ui.evidence, lang)}</h2>
-          <div class="evidence">
-            <div class="col for">
-              <h3>{t(ui.evFor, lang)}</h3>
-              {evFor.length === 0 && <p class="muted small">—</p>}
-              {evFor.map((e) => (
-                <div class="ev">
-                  <span class="kind">{t(evidenceKinds[e.kind] ?? { tr: e.kind, en: e.kind }, lang)}</span>
-                  <p>
-                    {t(e, lang)}
-                    <Cite keys={e.src} index={index} />
-                  </p>
-                </div>
-              ))}
-            </div>
-            <div class="col against">
-              <h3>{t(ui.evAgainst, lang)}</h3>
-              {evAgainst.length === 0 && <p class="muted small">—</p>}
-              {evAgainst.map((e) => (
-                <div class="ev">
-                  <span class="kind">{t(evidenceKinds[e.kind] ?? { tr: e.kind, en: e.kind }, lang)}</span>
-                  <p>
-                    {t(e, lang)}
-                    <Cite keys={e.src} index={index} />
-                  </p>
-                </div>
-              ))}
-            </div>
+          <div class={`evidence${evFor.length === 0 || evAgainst.length === 0 ? ' single' : ''}`}>
+            {evFor.length > 0 && (
+              <div class="col for">
+                <h3>{t(ui.evFor, lang)}</h3>
+                {evFor.map((e) => (
+                  <div class="ev">
+                    <span class="kind">{t(evidenceKinds[e.kind] ?? { tr: e.kind, en: e.kind }, lang)}</span>
+                    <p>
+                      {t(e, lang)}
+                      <Cite keys={e.src} index={index} />
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+            {evAgainst.length > 0 && (
+              <div class="col against">
+                <h3>{t(ui.evAgainst, lang)}</h3>
+                {evAgainst.map((e) => (
+                  <div class="ev">
+                    <span class="kind">{t(evidenceKinds[e.kind] ?? { tr: e.kind, en: e.kind }, lang)}</span>
+                    <p>
+                      {t(e, lang)}
+                      <Cite keys={e.src} index={index} />
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </section>
       )
@@ -362,7 +354,7 @@ const bibtex = `@misc{athena_${node.id.replace(/-/g, '_')},
           )
         }
         <p class="small">
-          <a href={url(routes.home[lang]) + '#' + node.id}>{lang === 'tr' ? 'Ağaçta göster →' : 'Show in tree →'}</a>
+          <a href={url(routes.home[lang]) + '#' + node.id}>{lang === 'tr' ? 'Ağaçta göster' : 'Show in tree'}</a>
         </p>
       </div>
     </section>
@@ -397,7 +389,7 @@ const bibtex = `@misc{athena_${node.id.replace(/-/g, '_')},
               ),
           )}
           <p class="small">
-            <a href={url(routes.latest[lang])}>{t(ui.nav.latest, lang)} →</a>
+            <a href={url(routes.latest[lang])}>{t(ui.nav.latest, lang)}</a>
           </p>
         </section>
       )
@@ -490,10 +482,10 @@ const bibtex = `@misc{athena_${node.id.replace(/-/g, '_')},
     border-top: 1px solid var(--border);
   }
   .cite-label {
-    font-size: 0.7rem;
-    font-weight: 650;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--text-3);
     padding-top: 3px;
   }
@@ -573,10 +565,10 @@ const bibtex = `@misc{athena_${node.id.replace(/-/g, '_')},
     border-style: dashed;
   }
   .people {
-    margin: 0 0 6px;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 1.08rem;
+    margin: 0 0 18px;
+    font-family: var(--font);
+    font-style: normal;
+    font-size: 0.96rem;
     color: var(--text-2);
   }
   .note {
@@ -603,10 +595,10 @@ const bibtex = `@misc{athena_${node.id.replace(/-/g, '_')},
   }
   .level h2 {
     font-family: var(--font);
-    font-size: 0.75rem;
-    font-weight: 650;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
     color: var(--text-3);
     margin: 0 0 8px;
   }
@@ -686,33 +678,31 @@ const bibtex = `@misc{athena_${node.id.replace(/-/g, '_')},
     grid-template-columns: 1fr 1fr;
     gap: 16px;
   }
+  .evidence.single {
+    grid-template-columns: 1fr;
+  }
   .col {
     background: var(--card);
     border: 1px solid var(--border);
+    border-left: 2px solid var(--border);
     border-radius: var(--radius);
     padding: 16px 18px 6px;
     box-shadow: var(--shadow-sm);
     position: relative;
     overflow: hidden;
   }
-  .col::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 3px;
-    background: var(--border);
+  .col.for {
+    border-left-color: var(--for);
   }
-  .col.for::before {
-    background: var(--for);
-  }
-  .col.against::before {
-    background: var(--against);
+  .col.against {
+    border-left-color: var(--against);
   }
   .evidence h3 {
     margin: 2px 0 12px;
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
   }
   .col.for h3 {
     color: var(--for);
@@ -736,10 +726,10 @@ const bibtex = `@misc{athena_${node.id.replace(/-/g, '_')},
   }
   .kind {
     display: inline-block;
-    font-size: 0.68rem;
-    font-weight: 650;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
     color: var(--text-3);
     background: var(--surface-2);
     border-radius: 999px;
@@ -773,10 +763,10 @@ const bibtex = `@misc{athena_${node.id.replace(/-/g, '_')},
     gap: 4px;
   }
   .conn h3 {
-    font-size: 0.72rem;
-    font-weight: 650;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
     color: var(--text-3);
     margin: 12px 0 8px;
   }

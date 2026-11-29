@@ -58,14 +58,32 @@ const payload = {
 ---
 
 <Base lang={lang} route="home" bleed>
-  <main class="tree-app">
+  <main class="tree-app" id="main-content">
     <div class="tree-toolbar">
       <div class="search">
         <label class="visually-hidden" for="tree-search">{t(ui.search, lang)}</label>
-        <input id="tree-search" type="search" placeholder={t(ui.search, lang)} autocomplete="off" />
+        <input
+          id="tree-search"
+          type="search"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-controls="search-results"
+          aria-expanded="false"
+          placeholder={t(ui.search, lang)}
+          autocomplete="off"
+        />
         <ul id="search-results" role="listbox" hidden></ul>
       </div>
-      <div class="tb-buttons">
+      <button
+        class="btn tb-mobile-toggle"
+        type="button"
+        id="btn-tb-tools"
+        aria-expanded="false"
+        aria-controls="tb-buttons"
+      >
+        {lang === 'tr' ? 'Araçlar' : 'Tools'}
+      </button>
+      <div class="tb-buttons" id="tb-buttons">
         <button class="btn" type="button" id="btn-expand">{t(ui.expandAll, lang)}</button>
         <button class="btn" type="button" id="btn-collapse">{t(ui.collapseAll, lang)}</button>
         <button class="btn" type="button" id="btn-fit">{t(ui.fit, lang)}</button>
@@ -129,7 +147,7 @@ const payload = {
       <span><span class="lg-grow" aria-hidden="true">→</span>{t(ui.legendGrowth, lang)}</span>
     </div>
 
-    <svg id="tree" role="img" aria-label={t(ui.siteTagline, lang)}></svg>
+    <svg id="tree" role="region" aria-label={t(ui.siteTagline, lang)}></svg>
 
     <noscript>
       <p class="noscript">
@@ -138,8 +156,6 @@ const payload = {
     </noscript>
 
     <aside id="panel" class="panel" hidden aria-live="polite"></aside>
-
-    <p class="principle-float small">{t(ui.principle, lang)}</p>
   </main>
 
   <script type="application/json" id="tree-data" set:html={JSON.stringify(payload)} />
@@ -156,7 +172,7 @@ const payload = {
   }
   .tree-app {
     position: relative;
-    height: calc(100dvh - 57px);
+    height: calc(100dvh - 61px);
     overflow: hidden;
   }
   #tree {
@@ -230,13 +246,16 @@ const payload = {
     margin-left: auto;
     white-space: nowrap;
   }
+  .tb-mobile-toggle {
+    display: none;
+  }
   .tb-buttons {
     display: flex;
     gap: 6px;
     flex-wrap: wrap;
   }
   .tb-buttons .btn {
-    box-shadow: var(--shadow);
+    box-shadow: none;
   }
   .legend {
     position: absolute;
@@ -244,44 +263,20 @@ const payload = {
     bottom: 12px;
     z-index: 4;
     display: flex;
-    flex-direction: column;
-    gap: 2px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px 14px;
     color: var(--text-2);
-    background: color-mix(in srgb, var(--card) 80%, transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: var(--card);
     border: 1px solid var(--border);
-    box-shadow: var(--shadow);
-    padding: 10px 14px;
-    border-radius: 12px;
+    box-shadow: none;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
   }
   .legend span {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-  }
-  .principle-float {
-    position: absolute;
-    right: 16px;
-    bottom: 12px;
-    max-width: 400px;
-    margin: 0;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 0.95rem;
-    line-height: 1.5;
-    color: var(--text-2);
-    background: color-mix(in srgb, var(--card) 80%, transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow);
-    padding: 10px 14px;
-    border-radius: 12px;
-    z-index: 3;
-  }
-  .panel:not([hidden]) ~ .principle-float {
-    display: none;
   }
   .noscript {
     position: absolute;
@@ -315,30 +310,7 @@ const payload = {
   .t-side-label {
     fill: var(--text-3);
     font-size: 12px;
-    letter-spacing: 0.04em;
-  }
-  .t-crown circle {
-    fill: hsl(var(--gh, 158) 42% var(--gl));
-  }
-  .t-crown .halo {
-    opacity: 0.065;
-  }
-  .t-crown .core {
-    opacity: 0.11;
-  }
-  :root[data-theme='dark'] .t-crown .halo {
-    opacity: 0.08;
-  }
-  :root[data-theme='dark'] .t-crown .core {
-    opacity: 0.11;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme='light']) .t-crown .halo {
-      opacity: 0.08;
-    }
-    :root:not([data-theme='light']) .t-crown .core {
-      opacity: 0.11;
-    }
+    letter-spacing: 0.02em;
   }
   .bark-dark {
     stop-color: color-mix(in srgb, var(--bark) 74%, #000);
@@ -403,10 +375,10 @@ const payload = {
     fill: color-mix(in srgb, var(--accent) 70%, var(--bark));
   }
   .t-group {
-    font-size: 10.5px;
-    font-weight: 650;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
     fill: var(--text-3);
     text-anchor: middle;
     pointer-events: none;
@@ -486,21 +458,7 @@ const payload = {
   .t-node .eye {
     fill: color-mix(in srgb, var(--bloom) 45%, #6b3a00);
   }
-  .t-node .sway {
-    transform-box: fill-box;
-    transform-origin: 0% 50%;
-    animation: sway var(--sd, 6s) ease-in-out var(--sdl, 0s) infinite alternate;
-  }
-  @keyframes sway {
-    from {
-      transform: rotate(-6deg);
-    }
-    to {
-      transform: rotate(6deg);
-    }
-  }
   @media (prefers-reduced-motion: reduce) {
-    .t-node .sway,
     #tree.intro .t-trunk {
       animation: none;
     }
@@ -732,9 +690,10 @@ const payload = {
     margin: 10px 0 14px;
   }
   .panel h3 {
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
     color: var(--text-3);
     margin: 16px 0 6px;
   }
@@ -863,12 +822,55 @@ const payload = {
       max-height: 55dvh;
       border-radius: 16px 16px 0 0;
     }
-    .principle-float {
-      display: none;
-    }
     .legend {
       bottom: 8px;
       left: 8px;
+    }
+  }
+  @media (max-width: 640px) {
+    .t-side-label {
+      display: none;
+    }
+    .tree-toolbar {
+      flex-wrap: nowrap;
+      align-items: center;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      gap: 6px;
+    }
+    .search {
+      flex: 1 1 auto;
+      max-width: none;
+      min-width: 0;
+    }
+    .tb-mobile-toggle {
+      display: inline-flex;
+      flex: none;
+    }
+    .tb-buttons {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      padding: 8px;
+      flex-direction: column;
+      align-items: stretch;
+      min-width: 180px;
+      z-index: 15;
+    }
+    .tb-buttons.open {
+      display: flex;
+    }
+    .tb-buttons .btn,
+    .tb-buttons .poster-wrap,
+    .tb-buttons .poster-wrap .btn {
+      width: 100%;
+      justify-content: flex-start;
     }
   }
 </style>

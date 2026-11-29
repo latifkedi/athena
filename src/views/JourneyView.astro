@@ -25,7 +25,7 @@ const others = journeys.filter((j) => j.id !== journey.id);
   route="journeys"
   altPath={journeyPath(journey.id, otherLang(lang))}
 >
-  <main class="wrap journey" data-pagefind-body>
+  <main class="wrap journey" id="main-content" data-pagefind-body>
     <nav class="crumbs small" aria-label="breadcrumb" data-pagefind-ignore>
       <a href={url(routes.journeys[lang])}>{t(ui.nav.journeys, lang)}</a>
       <span aria-hidden="true">›</span>
@@ -58,7 +58,7 @@ const others = journeys.filter((j) => j.id !== journey.id);
               </h2>
               <p class="text">{text}</p>
               <a class="go small" href={url(nodePath(node.id, lang))} data-pagefind-ignore>
-                {lang === 'tr' ? 'İddialar, kanıtlar ve kaynaklar →' : 'Claims, evidence and sources →'}
+                {lang === 'tr' ? 'İddialar, kanıtlar ve kaynaklar' : 'Claims, evidence and sources'}
               </a>
             </div>
           </li>
@@ -170,13 +170,14 @@ const others = journeys.filter((j) => j.id !== journey.id);
     gap: 4px 12px;
     margin: 0 0 4px;
     color: var(--text-3);
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-size: 0.84rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
   }
   .label span:first-child {
     color: var(--c);
-    font-weight: 650;
+    font-weight: 600;
   }
   .body h2 {
     font-size: 1.28rem;

@@ -66,7 +66,7 @@ const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER;
       href={url(lang === 'tr' ? '/makaleler.xml' : '/en/papers.xml')}
     />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
-    <link rel="alternate" hreflang={other} href={url(alt)} />
+    <link rel="alternate" hreflang={other} href={site + url(alt)} />
     {
       goatcounter && (
         <script
@@ -85,6 +85,7 @@ const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER;
     </script>
   </head>
   <body class={bleed ? 'bleed' : ''}>
+    <a class="skip-link" href="#main-content">{lang === 'tr' ? 'İçeriğe atla' : 'Skip to content'}</a>
     <header class="site-header">
       <div class="bar">
         <a class="brand" href={url(routes.home[lang])} aria-label="Athena">
@@ -115,6 +116,15 @@ const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER;
           }
         </nav>
         <div class="tools">
+          <button
+            class="btn nav-menu-btn"
+            id="nav-menu-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-nav-panel"
+          >
+            {lang === 'tr' ? 'Menü' : 'Menu'}
+          </button>
           <a
             class="btn icon"
             href={url(routes.search[lang])}
@@ -129,7 +139,7 @@ const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER;
           <a class="btn" href={url(alt)} hreflang={other} lang={other} title={other === 'en' ? 'English' : 'Türkçe'}>
             {other.toUpperCase()}
           </a>
-          <button class="btn" id="theme-btn" type="button" aria-label={t(ui.theme, lang)} title={t(ui.theme, lang)}>
+          <button class="btn" id="theme-btn" type="button" aria-label={t(ui.theme, lang)} title={t(ui.theme, lang)} aria-pressed="false">
             <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"
               ><path
                 fill="currentColor"
@@ -139,6 +149,15 @@ const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER;
           </button>
         </div>
       </div>
+      <nav class="mobile-nav-panel" id="mobile-nav-panel" hidden aria-label={lang === 'tr' ? 'Mobil menü' : 'Mobile menu'}>
+        {
+          navKeys.map((k) => (
+            <a href={url(routes[k][lang])} aria-current={route === k ? 'page' : undefined}>
+              {t(ui.nav[k], lang)}
+            </a>
+          ))
+        }
+      </nav>
     </header>
 
     <slot />
@@ -172,9 +191,14 @@ const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER;
               <a href={REPO}>GitHub</a>
             </p>
             <p class="small foot-license">
-              {lang === 'tr' ? 'İçerik' : 'Content'}:{' '}
-              <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr" rel="license">CC BY-SA 4.0</a> ·{' '}
-              {lang === 'tr' ? 'Kod' : 'Code'}: <a href={`${REPO}/blob/HEAD/LICENSE`}>MIT</a>
+              <span>
+                {lang === 'tr' ? 'İçerik' : 'Content'}:{' '}
+                <a href={`https://creativecommons.org/licenses/by-sa/4.0/deed.${lang}`} rel="license">CC BY-SA 4.0</a>
+              </span>
+              {' — '}
+              <span>
+                {lang === 'tr' ? 'Kod' : 'Code'}: <a href={`${REPO}/blob/HEAD/LICENSE`}>MIT</a>
+              </span>
             </p>
           </div>
         </footer>
@@ -184,19 +208,35 @@ const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER;
     <script is:inline>
       (function () {
         const btn = document.getElementById('theme-btn');
-        if (!btn) return;
-        btn.addEventListener('click', function () {
+        const isDarkNow = () => {
           const root = document.documentElement;
-          const dark =
+          return (
             root.dataset.theme === 'dark' ||
-            (!root.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
-          const next = dark ? 'light' : 'dark';
-          root.dataset.theme = next;
-          try {
-            localStorage.setItem('athena-theme', next);
-          } catch (e) {}
-          window.dispatchEvent(new CustomEvent('athena-theme'));
-        });
+            (!root.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          );
+        };
+        if (btn) {
+          btn.setAttribute('aria-pressed', String(isDarkNow()));
+          btn.addEventListener('click', function () {
+            const root = document.documentElement;
+            const next = isDarkNow() ? 'light' : 'dark';
+            root.dataset.theme = next;
+            btn.setAttribute('aria-pressed', String(next === 'dark'));
+            try {
+              localStorage.setItem('athena-theme', next);
+            } catch (e) {}
+            window.dispatchEvent(new CustomEvent('athena-theme'));
+          });
+        }
+        const menuBtn = document.getElementById('nav-menu-btn');
+        const menuPanel = document.getElementById('mobile-nav-panel');
+        if (menuBtn && menuPanel) {
+          menuBtn.addEventListener('click', function () {
+            const open = menuPanel.hidden;
+            menuPanel.hidden = !open;
+            menuBtn.setAttribute('aria-expanded', String(open));
+          });
+        }
       })();
     </script>
   </body>

@@ -23,14 +23,14 @@ const SANS = 'Inter, "Inter Ext"';
 const SERIF = 'Fraunces, "Fraunces Ext"';
 
 const C = {
-  paper: '#f8f6f1',
-  ink: '#1d1b17',
-  ink2: '#55514a',
-  ink3: '#837d72',
-  border: '#e2dccf',
-  canopy: '#1f9e70',
-  roots: '#e2672f',
-  bark: '#6e6157',
+  paper: '#F7F4EC',
+  ink: '#1A1916',
+  ink2: '#524E46',
+  ink3: '#7D776C',
+  border: '#E0DAD0',
+  canopy: '#1B7F5A',
+  roots: '#C25124',
+  bark: '#6E6157',
 };
 
 type El = { type: string; props: Record<string, unknown> };
@@ -71,7 +71,21 @@ const mark = (size: number): El => ({
   },
 });
 
-const clip = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s);
+/** Normalize non-Latin-Ext glyphs (Greek, transliteration dots, minus) so Satori never drops/garbles glyphs. */
+const safeOgText = (s: string) =>
+  s
+    .replace(/\u039B/g, 'Lambda')
+    .replace(/\u2212/g, '-')
+    .replace(/[\u02BF\u02BE]/g, "'")
+    .replace(/([\u0041-\u024F])\u0323/g, '$1')
+    .normalize('NFC')
+    .replace(/[\u1E00-\u1EFF]/g, (ch) => ch.normalize('NFD').replace(/[\u0300-\u036F]/g, ''))
+    .replace(/[^\u0000-\u024F\u2000-\u206F\u2190-\u21FF]/g, '');
+
+const clip = (s: string, n: number) => {
+  const clean = safeOgText(s);
+  return clean.length > n ? clean.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : clean;
+};
 
 function card(o: { title: string; kicker: string; text: string; accent: string; footer: string }): El {
   const size = o.title.length > 60 ? 58 : o.title.length > 34 ? 70 : 84;
@@ -93,7 +107,7 @@ function card(o: { title: string; kicker: string; text: string; accent: string; 
       { display: 'flex', alignItems: 'center', gap: 14 },
       mark(44),
       h('div', { fontFamily: SERIF, fontWeight: 600, fontSize: 36 }, 'Athena'),
-      h('div', { marginLeft: 'auto', fontSize: 24, color: o.accent, fontWeight: 600 }, o.kicker),
+      h('div', { marginLeft: 'auto', fontSize: 24, color: o.accent, fontWeight: 600 }, safeOgText(o.kicker)),
     ),
     h(
       'div',
@@ -106,13 +120,13 @@ function card(o: { title: string; kicker: string; text: string; accent: string; 
         lineHeight: 1.08,
         letterSpacing: -1,
       },
-      o.title,
+      safeOgText(o.title),
     ),
-    h('div', { display: 'flex', marginTop: 26, fontSize: 28, lineHeight: 1.45, color: C.ink2 }, o.text),
+    h('div', { display: 'flex', marginTop: 26, fontSize: 28, lineHeight: 1.45, color: C.ink2 }, safeOgText(o.text)),
     h(
       'div',
       { display: 'flex', marginTop: 'auto', fontSize: 22, color: C.ink3, borderTop: `1px solid ${C.border}`, paddingTop: 20 },
-      o.footer,
+      safeOgText(o.footer),
     ),
   );
 }

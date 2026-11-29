@@ -407,10 +407,36 @@ export function initTree(): void {
     const deg = (Math.atan2(e.y, e.x) * 180) / Math.PI;
     const flip = deg > 90 || deg < -90;
     const rot = `rotate(${flip ? deg + 180 : deg})`;
-    if (p.depth === 2) return { transform: rot, anchor: flip ? 'start' : 'end', dx: flip ? 13 : -13, dy: -9 };
+    if (p.depth === 2) return { transform: rot, anchor: flip ? 'end' : 'start', dx: flip ? -14 : 14, dy: -2 };
     const n = byId.get(p.id)!;
     const gap = prongCount(n) ? 30 : !n.k.length && p.side === 'canopy' ? 25 : 10;
     return { transform: rot, anchor: flip ? 'end' : 'start', dx: flip ? -gap : gap, dy: 0 };
+  }
+
+  function computeLv1Adjust(list: Placed[]): Map<string, { dxExtra: number; dyExtra: number }> {
+    const adj = new Map<string, { dxExtra: number; dyExtra: number }>();
+    const lv1 = list
+      .filter((p) => p.depth === 2)
+      .map((p) => {
+        const e = outward(p);
+        return { p, ang: Math.atan2(e.y, e.x) };
+      })
+      .sort((a, b) => a.ang - b.ang);
+    const MIN_ANG = 0.24; // ~13.7 deg
+    let prevAng = -Infinity;
+    let tier = 0;
+    for (const item of lv1) {
+      if (item.ang - prevAng < MIN_ANG) {
+        tier = (tier + 1) % 3;
+      } else {
+        tier = 0;
+      }
+      prevAng = item.ang;
+      if (tier > 0) {
+        adj.set(item.p.id, { dxExtra: tier * 36, dyExtra: tier === 1 ? -6 : 6 });
+      }
+    }
+    return adj;
   }
 
   const prongCount = (n: RawNode): number => (!n.k.length && (n.pw?.length ?? 0) >= 2 ? Math.min(n.pw!.length, 4) : 0);
@@ -468,62 +494,7 @@ export function initTree(): void {
       .attr('y', (d) => d.y)
       .text((d) => d.t);
 
-    // crown: a flat, cloud-edged silhouette per limb, made of overlapping discs around its twigs
-    type Blob = { id: string; x: number; y: number; r: number; fx: number; fy: number };
-    const crowns = data.groups.canopy.map((g) => ({ id: `g:${g.id}`, hue: hueOf.get(`g:${g.id}`) ?? 150, blobs: [] as Blob[] }));
-    const crownOf = new Map(crowns.map((c) => [c.id, c]));
-    for (const p of list) {
-      if (p.side !== 'canopy' || p.depth < 2) continue;
-      const c = crownOf.get(limbOf(p)?.id ?? '');
-      if (!c) continue;
-      const f = from(p);
-      const j = Math.abs(jitter(p.id + 'c'));
-      c.blobs.push({ id: p.id, x: p.x, y: p.y, r: (visibleKids(p) ? 52 : 40) + 12 * j, fx: f.x, fy: f.y });
-      // fill the space along the twig as well
-      if (p.parent && p.parent.depth >= 2)
-        c.blobs.push({
-          id: p.id + '~',
-          x: (p.x + p.parent.x) / 2,
-          y: (p.y + p.parent.y) / 2,
-          r: 38 + 10 * j,
-          fx: f.x,
-          fy: f.y,
-        });
-    }
-    const crownSel = gCrown
-      .selectAll<SVGGElement, (typeof crowns)[number]>('g.t-crown')
-      .data(crowns, (d) => d.id)
-      .join((enter) => {
-        const g = enter.append('g').attr('class', 't-crown');
-        g.append('g').attr('class', 'halo');
-        g.append('g').attr('class', 'core');
-        return g;
-      })
-      .style('--gh', (d) => d.hue);
-    for (const layer of ['halo', 'core'] as const) {
-      const grow = layer === 'halo' ? 26 : 0;
-      crownSel
-        .select<SVGGElement>(`g.${layer}`)
-        .selectAll<SVGCircleElement, Blob>('circle')
-        .data((d) => d.blobs, (b) => b.id)
-        .join(
-          (enter) =>
-            enter
-              .append('circle')
-              .attr('cx', (b) => b.fx)
-              .attr('cy', (b) => b.fy)
-              .attr('r', 0),
-          (update) => update,
-          (exit) => exit.transition().duration(dur).attr('r', 0).remove(),
-        )
-        .transition()
-        .delay(intro ? INTRO_DELAY + 700 : 0)
-        .duration(intro ? INTRO_DUR * 1.4 : dur)
-        .ease(easeCubicOut)
-        .attr('cx', (b) => b.x)
-        .attr('cy', (b) => b.y)
-        .attr('r', (b) => b.r + grow);
-    }
+    gCrown.selectAll('*').remove();
 
     // trunk
     const wTop = placed.get('r:canopy')?.w ?? 14;
@@ -686,15 +657,9 @@ export function initTree(): void {
       if (this.dataset.kind === kind) return;
       this.dataset.kind = kind;
       g.selectAll('*').remove();
-      // leaves and blossoms lean a little to either side and sway, each at its own pace
+      // leaves and blossoms lean slightly at a static natural angle
       const sway = (): ReturnType<typeof g.append<SVGGElement>> =>
-        g
-          .append('g')
-          .attr('transform', `rotate(${jitter(d.id + 't') * 20})`)
-          .append('g')
-          .attr('class', 'sway')
-          .style('--sd', `${5 + 3 * Math.abs(jitter(d.id + 's'))}s`)
-          .style('--sdl', `${-7 * Math.abs(jitter(d.id + 'd'))}s`);
+        g.append('g').attr('transform', `rotate(${jitter(d.id + 't') * 16})`);
       if (kind === 'leaf') {
         const len = 15 + 5 * Math.abs(jitter(d.id));
         const w = len * 0.34;
@@ -753,15 +718,20 @@ export function initTree(): void {
         const n = byId.get(d.id)!;
         return n.k.length && !expanded.has(d.id) ? null : 'none';
       });
+    const lv1Adj = computeLv1Adjust(nodesOnly);
     nodeSel
       .select<SVGTextElement>('text')
       .each(function (d) {
         const lt = labelTransform(d);
+        const adj = lv1Adj.get(d.id);
+        const sign = lt.anchor === 'end' ? -1 : 1;
+        const dx = lt.dx + (adj ? sign * adj.dxExtra : 0);
+        const dy = lt.dy + (adj ? adj.dyExtra : 0);
         select(this)
           .attr('transform', lt.transform || null)
           .attr('text-anchor', lt.anchor)
-          .attr('x', lt.dx)
-          .attr('y', lt.dy);
+          .attr('x', dx)
+          .attr('y', dy);
       })
       .text((d) => byId.get(d.id)!.t);
 
@@ -1135,6 +1105,7 @@ export function initTree(): void {
         posterBtn!.disabled = false;
         posterBtn!.classList.remove('busy');
         posterMenu!.hidden = true;
+        posterBtn?.setAttribute('aria-expanded', 'false');
       }
     }),
   );
@@ -1261,6 +1232,7 @@ export function initTree(): void {
       results.append(li);
     });
     results.hidden = hits.length === 0;
+    input.setAttribute('aria-expanded', String(hits.length > 0));
   }
   function choose(id: string): void {
     hits = [];
@@ -1307,7 +1279,29 @@ export function initTree(): void {
       drawResults();
     }
   });
-  input.addEventListener('blur', () => setTimeout(() => ((results.hidden = true), undefined), 120));
+  input.addEventListener('blur', () =>
+    setTimeout(() => {
+      results.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+    }, 120),
+  );
+
+  // mobile toolbar toggle
+  const tbToggle = document.getElementById('btn-tb-tools') as HTMLButtonElement | null;
+  const tbButtons = document.getElementById('tb-buttons');
+  if (tbToggle && tbButtons) {
+    tbToggle.addEventListener('click', () => {
+      const open = !tbButtons.classList.contains('open');
+      tbButtons.classList.toggle('open', open);
+      tbToggle.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', (e) => {
+      if (tbButtons.classList.contains('open') && !(e.target as Element).closest('.tree-toolbar')) {
+        tbButtons.classList.remove('open');
+        tbToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
 
   // ---------- start ----------
   const hash = decodeURIComponent(location.hash.slice(1));
