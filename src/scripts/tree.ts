@@ -266,6 +266,7 @@ export function initTree(): void {
       viewport.attr('transform', e.transform.toString());
       svgEl.style.setProperty('--k', String(e.transform.k));
       svgEl.classList.toggle('far', e.transform.k < 0.8);
+      scheduleLv1Resolve();
     });
   svg.call(zoomer).on('dblclick.zoom', null);
 
@@ -413,30 +414,57 @@ export function initTree(): void {
     return { transform: rot, anchor: flip ? 'end' : 'start', dx: flip ? -gap : gap, dy: 0 };
   }
 
-  function computeLv1Adjust(list: Placed[]): Map<string, { dxExtra: number; dyExtra: number }> {
-    const adj = new Map<string, { dxExtra: number; dyExtra: number }>();
-    const lv1 = list
-      .filter((p) => p.depth === 2)
-      .map((p) => {
-        const e = outward(p);
-        return { p, ang: Math.atan2(e.y, e.x) };
-      })
-      .sort((a, b) => a.ang - b.ang);
-    const MIN_ANG = 0.24; // ~13.7 deg
-    let prevAng = -Infinity;
-    let tier = 0;
-    for (const item of lv1) {
-      if (item.ang - prevAng < MIN_ANG) {
-        tier = (tier + 1) % 3;
-      } else {
-        tier = 0;
+  let lv1Raf = 0;
+  function resolveLv1Collisions(): void {
+    const rects: DOMRect[] = [];
+    const pad = 3;
+    const overlaps = (a: DOMRect, b: DOMRect) =>
+      a.left - pad < b.right && a.right + pad > b.left && a.top - pad < b.bottom && a.bottom + pad > b.top;
+
+    gNodes.selectAll<SVGGElement, Placed>('g.t-node.lv1').each(function (d) {
+      const g = this;
+      g.classList.remove('lv1-hidden');
+      const txt = g.querySelector('text');
+      if (!txt) return;
+      const base = labelTransform(d);
+      const sign = base.anchor === 'end' ? -1 : 1;
+      const candidates: [number, number][] = [
+        [0, 0],
+        [0, -14],
+        [0, 14],
+        [24, 0],
+        [-24, 0],
+      ];
+      let placedOk = false;
+      for (const [ox, oy] of candidates) {
+        txt.setAttribute('x', String(base.dx + sign * ox));
+        txt.setAttribute('y', String(base.dy + oy));
+        const r = txt.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) continue;
+        if (!rects.some((prev) => overlaps(r, prev))) {
+          rects.push(r);
+          placedOk = true;
+          break;
+        }
       }
-      prevAng = item.ang;
-      if (tier > 0) {
-        adj.set(item.p.id, { dxExtra: tier * 36, dyExtra: tier === 1 ? -6 : 6 });
+      if (!placedOk) {
+        txt.setAttribute('x', String(base.dx));
+        txt.setAttribute('y', String(base.dy));
+        g.classList.add('lv1-hidden');
       }
+    });
+  }
+
+  function scheduleLv1Resolve(delayMs = 0): void {
+    if (lv1Raf) cancelAnimationFrame(lv1Raf);
+    if (delayMs > 0) {
+      setTimeout(() => scheduleLv1Resolve(0), delayMs);
+      return;
     }
-    return adj;
+    lv1Raf = requestAnimationFrame(() => {
+      lv1Raf = 0;
+      resolveLv1Collisions();
+    });
   }
 
   const prongCount = (n: RawNode): number => (!n.k.length && (n.pw?.length ?? 0) >= 2 ? Math.min(n.pw!.length, 4) : 0);
@@ -718,20 +746,15 @@ export function initTree(): void {
         const n = byId.get(d.id)!;
         return n.k.length && !expanded.has(d.id) ? null : 'none';
       });
-    const lv1Adj = computeLv1Adjust(nodesOnly);
     nodeSel
       .select<SVGTextElement>('text')
       .each(function (d) {
         const lt = labelTransform(d);
-        const adj = lv1Adj.get(d.id);
-        const sign = lt.anchor === 'end' ? -1 : 1;
-        const dx = lt.dx + (adj ? sign * adj.dxExtra : 0);
-        const dy = lt.dy + (adj ? adj.dyExtra : 0);
         select(this)
           .attr('transform', lt.transform || null)
           .attr('text-anchor', lt.anchor)
-          .attr('x', dx)
-          .attr('y', dy);
+          .attr('x', lt.dx)
+          .attr('y', lt.dy);
       })
       .text((d) => byId.get(d.id)!.t);
 
@@ -744,6 +767,7 @@ export function initTree(): void {
       .attr('transform', (d) => `translate(${d.x},${d.y})`);
 
     renderRelated();
+    scheduleLv1Resolve(intro ? INTRO_DELAY + INTRO_DUR + 60 : dur + 40);
   }
 
   /** Typed links touching a node, both directions, plus plain "related" links. */
@@ -869,14 +893,14 @@ export function initTree(): void {
       for (const w of n.pw) ul.append(el('li', {}, w));
       views.push(ul);
     }
-    if (n.cmp) views.push(el('a', { class: 'cmp', href: n.cmp }, `${S.compare} →`));
+    if (n.cmp) views.push(el('a', { class: 'cmp', href: n.cmp }, S.compare));
     const conns = connections(id);
     const typed: HTMLElement[] = [];
     for (const [kind, lab] of Object.entries(data.rels))
       for (const dir of ['out', 'in'] as const)
         typed.push(...linkList(lab[dir], conns.filter((c) => c.kind === kind && c.dir === dir).map((c) => c.id), kind));
     const plain = conns.filter((c) => c.kind === 'related').map((c) => c.id);
-    const go = el('a', { class: 'go', href: n.href }, `${S.openPage} →`);
+    const go = el('a', { class: 'go', href: n.href }, S.openPage);
     panel.append(close, meta, h, p, ...views, go, ...linkList(S.children, n.k), ...typed, ...linkList(S.related, plain));
     panel.hidden = false;
   }
@@ -1071,6 +1095,13 @@ export function initTree(): void {
     if (posterMenu && !posterMenu.hidden && !(e.target as Element).closest('.poster-wrap')) {
       posterMenu.hidden = true;
       posterBtn?.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && posterMenu && !posterMenu.hidden) {
+      posterMenu.hidden = true;
+      posterBtn?.setAttribute('aria-expanded', 'false');
+      posterBtn?.focus();
     }
   });
   posterMenu?.querySelectorAll<HTMLButtonElement>('button[data-format]').forEach((btn) =>
@@ -1299,6 +1330,13 @@ export function initTree(): void {
       if (tbButtons.classList.contains('open') && !(e.target as Element).closest('.tree-toolbar')) {
         tbButtons.classList.remove('open');
         tbToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && tbButtons.classList.contains('open')) {
+        tbButtons.classList.remove('open');
+        tbToggle.setAttribute('aria-expanded', 'false');
+        tbToggle.focus();
       }
     });
   }

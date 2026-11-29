@@ -527,7 +527,10 @@ const payload = {
   /* semantic zoom: when zoomed out, keep main-branch labels readable and
      show deeper labels only for the selection, its path and on hover */
   #tree.far .t-node.lv1 text {
-    font-size: calc(15.5px * min(1.25, max(1, 0.8 / var(--k, 1))));
+    font-size: calc(15.5px * min(4.2, max(1, 0.85 / var(--k, 1))));
+  }
+  #tree .t-node.lv1.lv1-hidden:not(.sel):not(.hov):not(:focus-visible) text {
+    display: none;
   }
   #tree.far .t-node.center text {
     font-size: calc(15px * min(1.6, max(1, 0.8 / var(--k, 1))));
