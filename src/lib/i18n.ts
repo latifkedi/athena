@@ -259,8 +259,8 @@ export const sourceTypes: Record<string, L10n> = {
   news: { tr: 'Haber (ek okuma)', en: 'News (further reading)' },
 };
 
-const monthsTr = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
-const monthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+export const monthsTr = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+export const monthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 export function yearLabel(y: number, lang: Lang): string {
   if (y < 0) return lang === 'tr' ? `MÖ ${-y}` : `${-y} BCE`;

@@ -22,11 +22,23 @@ const strings =
         search_suggestion: '[SEARCH_TERM] için sonuç yok. Şunları deneyin:',
         searching: '[SEARCH_TERM] aranıyor…',
       }
-    : { placeholder: 'What are you looking for?' };
+    : {
+        placeholder: 'What are you looking for?',
+        clear_search: 'Clear',
+        load_more: 'Load more results',
+        search_label: 'Search this site',
+        filters_label: 'Filters',
+        zero_results: 'No results for [SEARCH_TERM]',
+        many_results: '[COUNT] results for [SEARCH_TERM]',
+        one_result: '[COUNT] result for [SEARCH_TERM]',
+        alt_search: 'No results for [SEARCH_TERM]. Showing results for [DIFFERENT_TERM] instead',
+        search_suggestion: 'No results for [SEARCH_TERM]. Try one of the following:',
+        searching: 'Searching for [SEARCH_TERM]…',
+      };
 ---
 
 <Base lang={lang} title={t(ui.searchTitle, lang)} route="search">
-  <main class="wrap search-page">
+  <main class="wrap search-page" id="main-content">
     <h1>{t(ui.searchTitle, lang)}</h1>
     <p>{t(ui.searchIntro, lang)}</p>
     <div id="search" data-strings={JSON.stringify(strings)}></div>
@@ -84,10 +96,47 @@ const strings =
     color: var(--text-2);
   }
   .search-page mark {
-    background: color-mix(in srgb, var(--bloom) 38%, transparent);
-    color: inherit;
+    background: color-mix(in srgb, var(--bloom) 28%, var(--surface-2));
+    color: var(--text);
     border-radius: 3px;
-    padding: 0 2px;
+    padding: 0 3px;
+  }
+  .search-page #search .pagefind-ui__drawer {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .search-page #search .pagefind-ui__filter-panel {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 10px 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .search-page #search .pagefind-ui__results-area {
+    width: 100%;
+    min-width: 0;
+    margin-top: 0;
+  }
+  .search-page #search .pagefind-ui__filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    border: 0;
+    padding: 0;
+  }
+  .search-page #search .pagefind-ui__filter-block {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .search-page #search .pagefind-ui__filter-name {
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0;
   }
   .search-page .pagefind-ui__search-clear {
     background: transparent;

@@ -1,35 +1,36 @@
-/* Athena — a quiet, paper-like reading surface with the colours of the tree:
-   bark for structure, green for the branches, terracotta for the roots. */
+/* Athena — Botanik Ansiklopedi & Bilim Atlası:
+   sıcak kağıt ve mürekkep yüzeyi, çam/mürekkep vurgusu, saç çizgisi kenarlıklar. */
 :root {
   color-scheme: light;
-  --surface: #f8f6f1;
-  --surface-2: #f0ede5;
-  --surface-3: #e7e2d7;
-  --card: #fffdf8;
-  --text: #1d1b17;
-  --text-2: #55514a;
-  --text-3: #837d72;
-  --border: #e2dccf;
-  --border-strong: #cfc7b7;
-  --canopy: #1f9e70;
-  --canopy-ink: #12704f;
-  --roots: #e2672f;
-  --roots-ink: #a9481d;
-  --accent: #3b5bd6;
-  --accent-ink: #2d47a6;
-  --for: #12704f;
-  --against: #a9481d;
-  --bark: #6e6157;
-  --fork: #7657cf;
-  --soil: #f1ebe4;
-  --ground: #d9cfc4;
+  --header-h: 61px;
+  --surface: #F7F4EC;
+  --surface-2: #EFEAE0;
+  --surface-3: #E6DFD2;
+  --card: #FCFBF7;
+  --text: #1A1916;
+  --text-2: #524E46;
+  --text-3: #7D776C;
+  --border: rgba(26, 25, 22, 0.11);
+  --border-strong: rgba(26, 25, 22, 0.24);
+  --canopy: #1B7F5A;
+  --canopy-ink: #126144;
+  --roots: #C25124;
+  --roots-ink: #9E3E18;
+  --accent: #1E4D3B;
+  --accent-ink: #1E4D3B;
+  --for: #126144;
+  --against: #9E3E18;
+  --bark: #6E6157;
+  --fork: #6D4EC2;
+  --soil: #EFEAE0;
+  --ground: #D4CBC0;
   --gl: 36%;
-  --bloom: #e9a53b;
-  --shadow-sm: 0 1px 2px rgb(60 45 20 / 0.06);
-  --shadow: 0 1px 2px rgb(60 45 20 / 0.05), 0 8px 24px -12px rgb(60 45 20 / 0.18);
-  --shadow-lg: 0 2px 6px rgb(60 45 20 / 0.06), 0 24px 48px -20px rgb(60 45 20 / 0.28);
-  --radius: 14px;
-  --radius-sm: 9px;
+  --bloom: #D8942B;
+  --shadow-sm: none;
+  --shadow: 0 2px 10px -4px rgba(26, 25, 22, 0.09);
+  --shadow-lg: 0 10px 28px -10px rgba(26, 25, 22, 0.15);
+  --radius: 10px;
+  --radius-sm: 7px;
   --maxw: 880px;
   --font: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
     sans-serif;
@@ -40,62 +41,62 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --surface: #161512;
-    --surface-2: #1f1d19;
-    --surface-3: #2a2823;
-    --card: #1c1b17;
-    --text: #f2eee5;
-    --text-2: #c4beb1;
-    --text-3: #969083;
-    --border: #33302a;
-    --border-strong: #4a463e;
-    --canopy: #22a576;
-    --canopy-ink: #69d6ad;
-    --roots: #db6630;
-    --roots-ink: #f29c73;
-    --accent: #7f96ef;
-    --accent-ink: #aebdf6;
-    --for: #69d6ad;
-    --against: #f29c73;
-    --bark: #a39588;
-    --fork: #a88ff0;
-    --soil: #221f1b;
-    --ground: #4a433c;
+    --surface: #131210;
+    --surface-2: #1C1A17;
+    --surface-3: #25221E;
+    --card: #191815;
+    --text: #EFECE4;
+    --text-2: #BDB6A8;
+    --text-3: #8A8377;
+    --border: rgba(239, 236, 228, 0.11);
+    --border-strong: rgba(239, 236, 228, 0.24);
+    --canopy: #5EC49E;
+    --canopy-ink: #7FD4B4;
+    --roots: #E8845A;
+    --roots-ink: #F29E79;
+    --accent: #8AD3B5;
+    --accent-ink: #8AD3B5;
+    --for: #7FD4B4;
+    --against: #F29E79;
+    --bark: #A39588;
+    --fork: #A78BFA;
+    --soil: #1C1A17;
+    --ground: #453F38;
     --gl: 50%;
-    --bloom: #f3c064;
-    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px -12px rgb(0 0 0 / 0.6);
-    --shadow-lg: 0 2px 6px rgb(0 0 0 / 0.3), 0 24px 48px -20px rgb(0 0 0 / 0.7);
+    --bloom: #EBB85B;
+    --shadow-sm: none;
+    --shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 14px 34px -10px rgba(0, 0, 0, 0.6);
   }
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --surface: #161512;
-  --surface-2: #1f1d19;
-  --surface-3: #2a2823;
-  --card: #1c1b17;
-  --text: #f2eee5;
-  --text-2: #c4beb1;
-  --text-3: #969083;
-  --border: #33302a;
-  --border-strong: #4a463e;
-  --canopy: #22a576;
-  --canopy-ink: #69d6ad;
-  --roots: #db6630;
-  --roots-ink: #f29c73;
-  --accent: #7f96ef;
-  --accent-ink: #aebdf6;
-  --for: #69d6ad;
-  --against: #f29c73;
-  --bark: #a39588;
-  --fork: #a88ff0;
-  --soil: #221f1b;
-  --ground: #4a433c;
+  --surface: #131210;
+  --surface-2: #1C1A17;
+  --surface-3: #25221E;
+  --card: #191815;
+  --text: #EFECE4;
+  --text-2: #BDB6A8;
+  --text-3: #8A8377;
+  --border: rgba(239, 236, 228, 0.11);
+  --border-strong: rgba(239, 236, 228, 0.24);
+  --canopy: #5EC49E;
+  --canopy-ink: #7FD4B4;
+  --roots: #E8845A;
+  --roots-ink: #F29E79;
+  --accent: #8AD3B5;
+  --accent-ink: #8AD3B5;
+  --for: #7FD4B4;
+  --against: #F29E79;
+  --bark: #A39588;
+  --fork: #A78BFA;
+  --soil: #1C1A17;
+  --ground: #453F38;
   --gl: 50%;
-  --bloom: #f3c064;
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px -12px rgb(0 0 0 / 0.6);
-  --shadow-lg: 0 2px 6px rgb(0 0 0 / 0.3), 0 24px 48px -20px rgb(0 0 0 / 0.7);
+  --bloom: #EBB85B;
+  --shadow-sm: none;
+  --shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 14px 34px -10px rgba(0, 0, 0, 0.6);
 }
 
 *,
@@ -109,6 +110,7 @@ html {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
 body {
@@ -119,6 +121,26 @@ body {
   font-size: 16px;
   line-height: 1.65;
   font-feature-settings: 'cv11', 'ss01';
+  overflow-x: clip;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
 }
 
 ::selection {
@@ -147,9 +169,11 @@ h3 {
 h1,
 h2 {
   font-family: var(--serif);
-  font-weight: 560;
+  font-weight: 500;
   letter-spacing: -0.012em;
   font-variation-settings: 'SOFT' 50;
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 h1 {
   font-size: clamp(2rem, 5vw, 2.9rem);
@@ -162,7 +186,7 @@ h2 {
 }
 h3 {
   font-size: 1rem;
-  font-weight: 650;
+  font-weight: 600;
   margin: 1.2rem 0 0.4rem;
 }
 
@@ -193,10 +217,10 @@ main.wrap > h1:first-child + p {
   font-size: 0.875rem;
 }
 .eyebrow {
-  font-size: 0.75rem;
-  font-weight: 650;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--text-3);
 }
 
@@ -305,9 +329,9 @@ main.wrap > h1:first-child + p {
   line-height: 1.3;
   box-shadow: var(--shadow-sm);
   transition:
-    background 0.15s,
-    border-color 0.15s,
-    transform 0.15s;
+    color 0.15s,
+    background-color 0.15s,
+    border-color 0.15s;
 }
 .btn:hover {
   background: var(--surface-2);
@@ -324,9 +348,20 @@ main.wrap > h1:first-child + p {
 }
 .btn:focus-visible,
 a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible,
 [tabindex]:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+.nav-menu-btn {
+  display: none;
+}
+.mobile-nav-panel {
+  display: none;
 }
 
 /* footer */
@@ -472,17 +507,44 @@ main section > h2:first-child::after {
     padding-top: 28px;
   }
   .site-header .bar {
-    gap: 10px;
+    gap: 8px;
     padding: 0 12px;
   }
   .brand span {
-    font-size: 1.18rem;
+    font-size: 1.15rem;
   }
-  .nav a {
-    padding: 0 8px;
+  .nav {
+    display: none;
   }
-  .nav a::after {
-    left: 8px;
-    right: 8px;
+  .nav-menu-btn {
+    display: inline-flex;
+    margin-left: auto;
+  }
+  .mobile-nav-panel:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 12px 12px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .mobile-nav-panel a {
+    display: block;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    color: var(--text-2);
+    text-decoration: none;
+    font-size: 0.94rem;
+    font-weight: 500;
+    transition: color 0.15s, background-color 0.15s;
+  }
+  .mobile-nav-panel a:hover {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .mobile-nav-panel a[aria-current='page'] {
+    background: var(--surface-2);
+    color: var(--text);
+    border-left: 2px solid var(--canopy);
   }
 }

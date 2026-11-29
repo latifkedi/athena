@@ -17,7 +17,7 @@ const branches = Object.entries(feed.branches)
 ---
 
 <Base lang={lang} title={t(ui.nav.latest, lang)} route="latest">
-  <main class="wrap">
+  <main class="wrap" id="main-content">
     <h1>{t(ui.nav.latest, lang)}</h1>
     {
       lang === 'tr' ? (
@@ -148,9 +148,10 @@ const branches = Object.entries(feed.branches)
     text-decoration: none;
   }
   h3 {
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
     color: var(--text-3);
   }
 </style>

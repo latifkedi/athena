@@ -32,7 +32,7 @@ const rows: { key: string; label: string }[] = [
   nodeId={node.id}
   nodeTitle={title}
 >
-  <main class="compare">
+  <main class="compare" id="main-content">
     <div class="wrap head">
       <nav class="crumbs small" aria-label="breadcrumb">
         <a href={url(nodePath(node.id, lang))}>{title}</a>
@@ -133,7 +133,7 @@ const rows: { key: string; label: string }[] = [
                         ))}
                       {r.key === 'sources' && (
                         <a href={url(nodePath(v.id, lang)) + '#sources'}>
-                          {nodeSources(v).length} {t(ui.sources, lang).toLocaleLowerCase(lang)} →
+                          {nodeSources(v).length} {t(ui.sources, lang).toLocaleLowerCase(lang)}
                         </a>
                       )}
                     </td>
@@ -268,10 +268,10 @@ const rows: { key: string; label: string }[] = [
     z-index: 1;
     width: 130px;
     min-width: 120px;
-    font-size: 0.72rem;
-    font-weight: 650;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-size: 0.84rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
     color: var(--text-3);
     background: var(--surface-2);
     border-right: 1px solid var(--border);
@@ -297,9 +297,9 @@ const rows: { key: string; label: string }[] = [
   }
   .kind {
     display: inline-block;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    font-size: 0.75rem;
+    text-transform: none;
+    letter-spacing: 0;
     color: var(--text-3);
     border: 1px solid var(--border);
     border-radius: 999px;
