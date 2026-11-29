@@ -18,15 +18,23 @@ technical:
   tr: >-
     Paleoantropolojide Homo sapiens'in kökeni fosil kayıtları (Jebel Irhoud, Omo Kibish), arkeolojik bağlam ve
     genom verisine dayalı popülasyon ayrışma tahminleriyle incelenir. Tek bölgeli (Doğu Afrika) modellerin yerini
-    büyük ölçüde "pan-Afrika" ya da yapılandırılmış popülasyon modelleri almıştır. İbrahimi geleneklerde insanın kökeni
+    büyük ölçüde "pan-Afrika" ya da yapılandırılmış popülasyon modelleri almıştır. 2025'te Harbin ("Ejderha Adam")
+    kafatasının proteomik ve antik mtDNA analizleriyle Denisovalı soyuna ait olduğunun belirlenmesi, Asya'daki arkaik
+    insan çeşitliliğine dair tabloyu genişletmiştir. İbrahimi geleneklerde insanın kökeni
     Âdem ile Havva'nın doğrudan yaratılışıyla açıklanır. Kutsal metinlerin kendisi bir yıl belirtmez; tarihler sonraki
     soy kütüğü hesaplarından türetilmiştir. Hint geleneğinde zaman döngüseldir (yuga, kalpa).
   en: >-
     In palaeoanthropology the origin of Homo sapiens is studied through the fossil record (Jebel Irhoud, Omo Kibish),
     archaeological context and genome-based estimates of population divergence. Single-region (East African) models
-    have largely given way to "pan-African" or structured-population models. In the Abrahamic traditions human origins
+    have largely given way to "pan-African" or structured-population models. The 2025 identification of the Harbin
+    ("Dragon Man") cranium as Denisovan via palaeoproteomics and ancient mtDNA further broadened the picture of archaic
+    human diversity in Asia. In the Abrahamic traditions human origins
     are explained by the direct creation of Adam and Eve. The scriptures themselves give no year; dates are derived
     from later genealogical calculations. In the Hindu tradition time is cyclical (yugas, kalpas).
+claims:
+  - tr: İnsanın kökeni ve zamanı konusunda paleoantropoloji, genetik ve dinî gelenekler birbirinden farklı çerçeveler sunar.
+    en: Palaeoanthropology, genetics and religious traditions offer distinct frameworks for the origin and antiquity of humanity.
+    src: [hublin2017, kuran-2-30, genesis-1-2, britannica-yuga]
 datings:
   - view:
       tr: Paleoantropoloji (fosil tarihlendirme)
@@ -42,6 +50,13 @@ datings:
       tr: Etiyopya'daki Omo I fosili, üzerindeki volkanik kül katmanına göre en az yaklaşık 233.000 yaşındadır.
       en: The Omo I fossil from Ethiopia is at least about 233,000 years old, based on the volcanic ash layer above it.
     src: [vidal2022]
+  - view:
+      tr: Paleoantropoloji (Asya arkaik soyları / Harbin)
+      en: Palaeoanthropology (archaic Asian lineages / Harbin)
+    value:
+      tr: Çin'deki >146.000 yıllık Harbin kafatası, 2025'te proteomik ve antik mtDNA bulgularıyla Denisovalı soyuna bağlandı.
+      en: The >146,000-year-old Harbin cranium in China was linked to the Denisovan lineage in 2025 via proteomics and ancient mtDNA.
+    src: [fu2025-science]
   - view:
       tr: Popülasyon genetiği
       en: Population genetics
@@ -62,7 +77,7 @@ datings:
     value:
       tr: Tekvin kitabı Âdem ile Havva'nın yaratılışını anlatır ve bir yıl vermez. Metindeki soy kütüklerinden yapılan hesaplar farklı sonuçlar verir. James Ussher (1650) MÖ 4004'ü, geleneksel İbrani takvimi ise başlangıç olarak MÖ 3761'i esas alır.
       en: The Book of Genesis recounts the creation of Adam and Eve and gives no year. Calculations from its genealogies give different results. James Ussher (1650) arrived at 4004 BCE; the traditional Hebrew calendar counts from 3761 BCE.
-    src: [genesis-1-2, ussher1650, britannica-jewish-calendar]
+    src: [genesis-1-2, '@ussher1650', britannica-jewish-calendar]
   - view:
       tr: Hinduizm (Puranalar)
       en: Hinduism (Puranas)
@@ -138,12 +153,6 @@ sources:
     type: scripture
     title: Tekvin / Genesis 1–2
     url: https://www.sefaria.org/Genesis.1
-  ussher1650:
-    type: book
-    authors: Ussher, J.
-    title: Annales Veteris Testamenti, a prima mundi origine deducti
-    year: 1650
-    in: London
   britannica-jewish-calendar:
     type: encyclopedia
     title: Jewish calendar
@@ -162,3 +171,10 @@ sources:
     in: Routledge, London
     isbn: 978-0367364137
     url: https://www.routledge.com/Islam-and-Evolution-Al-Ghazali-and-the-Modern-Evolutionary-Paradigm/Malik/p/book/9781032026572
+  fu2025-science:
+    type: article
+    authors: Fu, Q. et al.
+    title: The proteome of the late Middle Pleistocene Harbin individual
+    year: 2025
+    in: Science 389, eadu9677
+    doi: 10.1126/science.adu9677

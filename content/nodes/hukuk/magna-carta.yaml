@@ -34,9 +34,9 @@ claims:
 sources:
   bl-magna:
     type: web
-    title: Magna Carta
-    in: The British Library
-    url: https://www.bl.uk/magna-carta
+    title: Magna Carta (1215)
+    in: U.S. National Archives
+    url: https://www.archives.gov/exhibits/featured-documents/magna-carta
   holt1992:
     type: book
     authors: Holt, J. C.

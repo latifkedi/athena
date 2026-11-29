@@ -30,10 +30,39 @@ technical:
     biologists. Religious views address these questions in relation to creation; some accept natural processes as
     means of creation and some do not.
 claims:
-  - tr: Mekanizmaların göreli önemi konusunda biyologlar arasında süregelen bir tartışma vardır.
-    en: There is an ongoing debate among biologists about the relative importance of mechanisms.
+  - tr: Dünya üzerindeki canlı türleri ortak atalardan türemiş olup doğal seçilim ve diğer evrimsel süreçlerle çeşitlenmiştir.
+    en: Living species on Earth descend from common ancestors and diversified through natural selection and other evolutionary processes.
+    src: [darwin1859, futuyma2017]
+  - tr: Evrimsel mekanizmaların göreli önemi ve genişletilmiş sentez ihtiyacı konusunda biyologlar arasında süregelen bir tartışma vardır.
+    en: There is an ongoing debate among biologists about the relative importance of evolutionary mechanisms and the need for an extended synthesis.
+    src: [laland-wray2014]
+positions:
+  - who:
+      tr: Standart modern evrimsel sentez
+      en: Standard modern evolutionary synthesis
+    tr: Doğal seçilim, genetik sürüklenme, mutasyon ve gen akışı makroevrimsel çeşitliliği açıklamak için yeterlidir.
+    en: Natural selection, genetic drift, mutation and gene flow are sufficient to explain macroevolutionary diversity.
+    src: [futuyma2017]
+  - who:
+      tr: Genişletilmiş evrimsel sentez savunucuları
+      en: Proponents of an extended evolutionary synthesis
+    tr: Gelişimsel yanlılık, niş inşası ve kalıtsal epigenetik süreçler kuramın merkezine alınmalıdır.
+    en: Developmental bias, niche construction and hereditary epigenetic processes should be placed at the centre of the theory.
     src: [laland-wray2014]
 sources:
+  darwin1859:
+    type: book
+    authors: Darwin, C.
+    title: On the Origin of Species by Means of Natural Selection
+    year: 1859
+    in: John Murray, London
+  futuyma2017:
+    type: book
+    authors: Futuyma, D. J.; Kirkpatrick, M.
+    title: Evolution
+    year: 2017
+    in: Sinauer Associates / Oxford University Press, 4th edition
+    isbn: 978-1605356051
   laland-wray2014:
     type: article
     authors: Laland, K.; Uller, T.; Feldman, M. et al.; Wray, G. A.; Hoekstra, H. E. et al.

@@ -1,0 +1,55 @@
+id: harbin-denisova
+parent: biyoloji
+type: event
+date: { year: 2025, month: 6 }
+people: [Qiaomei Fu, Qiang Ji, Chris Stringer]
+title:
+  tr: Harbin ("Ejderha Adam") kafatası ve Denisovalılar
+  en: The Harbin ("Dragon Man") cranium and Denisovans
+summary:
+  tr: >-
+    Çin'in Harbin kentinde bulunan ve en az 146.000 yıl öncesine tarihlendirilen büyük arkaik insan kafatası, 2021'de
+    ayrı bir tür (*Homo longi*) olarak adlandırılmıştı. 2025'te yayımlanan iki çalışma, kafatasından elde edilen
+    antik proteinleri (paleoproteomik) ve diş taşındaki mitokondriyal DNA'yı analiz ederek bireyin Denisovalı soyuna
+    ait olduğunu doğruladı.
+  en: >-
+    Found in Harbin, China and dated to at least 146,000 years ago, the large archaic human cranium was named a separate
+    species (Homo longi) in 2021. Two studies published in 2025 analysed ancient proteins (palaeoproteomics) from the
+    bone and mitochondrial DNA from dental calculus, confirming that the individual belonged to the Denisovan lineage.
+technical:
+  tr: >-
+    *Science* (2025) makalesi petroz kemikten çıkarılan 95 endojen proteinde Denisovalılara özgü amino asit varyantları
+    saptadı. Eşzamanlı *Cell* (2025) makalesi ise diş taşından elde edilen antik mtDNA'nın erken Sibirya Denisovalılarıyla
+    kümelendiğini gösterdi. Bu bulgu, ilk kez eksiksiz sayılabilecek bir kafatasını genetik olarak Denisovalı grubuna
+    bağlamış olsa da, *Homo longi* adlandırmasının taksonomik statüsü tartışılmaya devam etmektedir.
+  en: >-
+    The Science (2025) study identified Denisovan-specific amino-acid variants across 95 endogenous proteins extracted from
+    the petrous bone, while the companion Cell (2025) study showed ancient mtDNA from dental calculus clustering with
+    early Siberian Denisovans. While this links a nearly complete cranium to Denisovans for the first time, the
+    taxonomic status of the name Homo longi continues to be debated.
+claims:
+  - tr: Harbin kafatası, Denisovalı arkaik insan popülasyonuna ait genetik ve proteomik izler taşımaktadır.
+    en: The Harbin cranium carries genetic and proteomic signatures of the archaic Denisovan human population.
+    src: [fu2025-science, fu2025-cell]
+evidence:
+  - kind: genetic
+    stance: for
+    tr: Petroz kemik proteomundaki 95 endojen protein ve diş taşı mtDNA'sı Denisovalı referans dizileriyle eşleşti.
+    en: 95 endogenous proteins from the petrous bone proteome and mtDNA from dental calculus matched Denisovan reference sequences.
+    src: [fu2025-science, fu2025-cell]
+sources:
+  fu2025-science:
+    type: article
+    authors: Fu, Q. et al.
+    title: The proteome of the late Middle Pleistocene Harbin individual
+    year: 2025
+    in: Science 389, eadu9677
+    doi: 10.1126/science.adu9677
+  fu2025-cell:
+    type: article
+    authors: Fu, Q. et al.
+    title: Denisovan mitochondrial DNA from dental calculus of the Harbin cranium
+    year: 2025
+    in: Cell 188
+    doi: 10.1016/j.cell.2025.05.040
+related: [insanlik, canlilarin-kokeni]

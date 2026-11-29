@@ -1,0 +1,46 @@
+id: vera-rubin
+parent: astronomi
+type: event
+date: { year: 2025, month: 6 }
+people: [Vera Rubin, NSF–DOE Rubin Observatory Collaboration]
+title:
+  tr: Vera C. Rubin Gözlemevi İlk Işık (First Look)
+  en: Vera C. Rubin Observatory First Look
+summary:
+  tr: >-
+    Şili'deki Cerro Pachón zirvesinde kurulan Vera C. Rubin Gözlemevi, Haziran 2025'te 3,2 gigapiksellik LSST kamerasıyla
+    ilk geniş alan görüntülerini ("First Look") yayımladı. Gözlemevi, güney gökyüzünü her birkaç gecede bir baştan sona
+    tarayarak karanlık madde, karanlık enerji, geçici gök olayları ve Güneş Sistemi cisimleri hakkında benzeri görülmemiş
+    bir veri arşivi oluşturmayı hedefliyor.
+  en: >-
+    Located on Cerro Pachón in Chile, the Vera C. Rubin Observatory released its first wide-field images ("First Look")
+    in June 2025 using its 3.2-gigapixel LSST camera. By surveying the entire southern sky every few nights, the
+    observatory aims to build an unprecedented dataset on dark matter, dark energy, transient events and Solar System objects.
+technical:
+  tr: >-
+    8,4 metrelik Simonyi Tarama Teleskobu ve 9,6 derece-karelik görüş alanına sahip LSST kamerası, 10 yıllık Uzay ve Zaman
+    Miras Taraması (LSST) boyunca yaklaşık 20 milyar galaksiyi ve milyonlarca geçici olayı kataloglayacaktır. İlk Işık
+    görüntüleri yalnızca ~10 saatlik test gözlemleriyle binlerce yeni asteroit ve milyonlarca galaksiyi yakaladı.
+  en: >-
+    The 8.4-metre Simonyi Survey Telescope and its 9.6-square-degree LSST camera will catalogue roughly 20 billion galaxies
+    and millions of transient events over the 10-year Legacy Survey of Space and Time. First Look test observations of only
+    about 10 hours already revealed thousands of new asteroids and millions of galaxies.
+claims:
+  - tr: Geniş alanlı hızlı gökyüzü taramaları, evrenin dinamik değişimlerini ve büyük ölçekli yapısını tek bir veri setinde haritalayabilir.
+    en: Wide-field rapid sky surveys can map both the dynamic transient sky and the large-scale structure of the universe in a single survey.
+    src: [rubin-first-look]
+evidence:
+  - kind: observation
+    stance: for
+    tr: Haziran 2025 İlk Işık test gözlemlerinde yaklaşık 10 saat içinde 2.104 yeni asteroit ve Trifid–Lagoon bulutsuları gibi derin alanlar görüntülendi.
+    en: In the June 2025 First Look test observations, about 10 hours of imaging revealed 2,104 new asteroids and deep fields such as the Trifid and Lagoon nebulae.
+    src: [rubin-first-look]
+sources:
+  rubin-first-look:
+    type: web
+    authors: NSF–DOE Vera C. Rubin Observatory
+    title: Rubin Observatory First Look
+    year: 2025
+    in: Rubin Observatory
+    url: https://rubinobservatory.org/news/rubin-first-look
+related: [karanlik-enerji, karanlik-madde, jwst]

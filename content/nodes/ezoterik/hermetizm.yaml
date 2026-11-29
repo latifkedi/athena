@@ -33,6 +33,11 @@ claims:
     src: [copenhaver1992]
 evidence:
   - kind: historical
+    stance: for
+    tr: Corpus Hermeticum'un 1463'te Ficino tarafından Latinceye çevrilmesi, Rönesans felsefesi ve doğa büyüsü geleneklerinde metinlerin kadim bir hikmet kaynağı olarak kabul edilmesini sağladı.
+    en: Ficino's 1463 Latin translation of the Corpus Hermeticum led Renaissance philosophers and natural-magic traditions to treat the texts as an ancient source of wisdom.
+    src: [copenhaver1992]
+  - kind: historical
     stance: against
     tr: Casaubon, metinlerin dilinin ve kavramlarının Hristiyanlık sonrası Helenistik döneme ait olduğunu, dolayısıyla Musa çağından olamayacağını gösterdi.
     en: Casaubon showed that the texts' language and concepts belong to the post-Christian Hellenistic period and so cannot date from the age of Moses.

@@ -9,28 +9,29 @@ title:
 summary:
   tr: >-
     Bir proteinin amino asit dizisinden üç boyutlu şeklini tahmin etmek, biyolojinin 50 yıllık problemlerinden biriydi.
-    AlphaFold 2, 2020'deki CASP yarışmasında deneysel yöntemlere yakın doğrulukla tahminler yaptı. Hassabis, Jumper ve
-    David Baker 2024 Nobel Kimya Ödülü'nü aldı. Tahminler hâlâ deneyle doğrulanması gereken modellerdir.
+    AlphaFold 2, 2020'deki CASP yarışmasında deneysel yöntemlere yakın doğrulukla tahminler yaptı. AlphaFold 3 (2024)
+    tahmin kapsamını protein–DNA, RNA ve küçük molekül (ligand) etkileşimlerine genişletti. Hassabis, Jumper ve David
+    Baker 2024 Nobel Kimya Ödülü'nü aldı. Tahminler hâlâ deneyle doğrulanması gereken modellerdir.
   en: >-
     Predicting a protein's three-dimensional shape from its amino-acid sequence was a 50-year-old problem in biology.
-    AlphaFold 2 made predictions close to experimental accuracy at the CASP competition in 2020. Hassabis, Jumper and
-    David Baker received the 2024 Nobel Prize in Chemistry. The predictions remain models that need experimental
-    confirmation.
+    AlphaFold 2 made predictions close to experimental accuracy at the CASP competition in 2020, and AlphaFold 3 (2024)
+    extended predictions to protein–DNA, RNA and small-molecule (ligand) complexes. Hassabis, Jumper and David Baker
+    received the 2024 Nobel Prize in Chemistry. The predictions remain models that need experimental confirmation.
 technical:
   tr: >-
-    AlphaFold 2, çoklu dizi hizalamaları ve "Evoformer" dikkat bloklarıyla kalıntılar arası ilişkileri öğrenir.
-    Yapısal modül de atom koordinatlarını uçtan uca üretir. CASP14'te medyan GDT_TS yaklaşık 92,4'tür. Model,
-    düzensiz bölgeler, çoklu konformasyonlar ve mutasyonların etkisi gibi durumlarda daha az güvenilirdir. Tahminin güveni
-    pLDDT puanıyla bildirilir.
+    AlphaFold 2, çoklu dizi hizalamaları ve "Evoformer" dikkat bloklarıyla kalıntılar arası ilişkileri öğrenir;
+    CASP14'te medyan GDT_TS yaklaşık 92,4'tür. AlphaFold 3 ise "Pairformer" mimarisi ve difüzyon modülüyle doğrudan
+    ortak atom koordinatları üretir. Modeller düzensiz bölgeler, çoklu konformasyonlar, yapay ligand pozları ve
+    mutasyonların etkisi gibi durumlarda daha az güvenilirdir.
   en: >-
-    AlphaFold 2 learns inter-residue relationships with multiple sequence alignments and "Evoformer" attention blocks, and
-    its structure module produces atomic coordinates end to end. The median GDT_TS at CASP14 was about 92.4. The model is
-    less reliable for disordered regions, multiple conformations and the effects of mutations; prediction confidence is
-    reported as a pLDDT score.
+    AlphaFold 2 learns inter-residue relationships with multiple sequence alignments and "Evoformer" attention blocks,
+    achieving a median GDT_TS of about 92.4 at CASP14. AlphaFold 3 replaces much of that pipeline with a "Pairformer"
+    and a diffusion module that directly predicts joint atomic coordinates. The models remain less reliable for disordered
+    regions, multiple conformations, novel ligand poses and mutation effects.
 claims:
-  - tr: Bir proteinin üç boyutlu yapısı, amino asit dizisinden çoğu durumda deneysel doğruluğa yakın tahmin edilebilir.
-    en: A protein's 3D structure can in most cases be predicted from its amino-acid sequence with near-experimental accuracy.
-    src: [jumper2021]
+  - tr: Bir proteinin ve biyomoleküler komplekslerin üç boyutlu yapısı, dizi bilgisinden çoğu durumda deneysel doğruluğa yakın tahmin edilebilir.
+    en: The 3D structure of a protein and of biomolecular complexes can in most cases be predicted from sequence information with near-experimental accuracy.
+    src: [jumper2021, abramson2024]
 evidence:
   - kind: measurement
     stance: for
@@ -57,6 +58,13 @@ sources:
     year: 2024
     in: Nature Methods 21, 110–116
     doi: 10.1038/s41592-023-02087-4
+  abramson2024:
+    type: article
+    authors: Abramson, J. et al.
+    title: Accurate structure prediction of biomolecular interactions with AlphaFold 3
+    year: 2024
+    in: Nature 630, 493–500
+    doi: 10.1038/s41586-024-07487-w
 related: [biyoloji, derin-ogrenme]
 links:
   - { to: derin-ogrenme, rel: builds-on }
