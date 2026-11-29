@@ -45,9 +45,17 @@
       "snapshot": "https://web.archive.org/web/20260927175056/https://arxiv.org/abs/2503.14738",
       "checked": "2026-09-27T17:55:10.941Z"
     },
+    "https://arxiv.org/abs/2503.14743": {
+      "snapshot": "https://web.archive.org/web/20261102162343/https://arxiv.org/abs/2503.14743",
+      "checked": "2026-11-29T03:34:39.170Z"
+    },
     "https://arxiv.org/abs/2504.12267": {
       "snapshot": "https://web.archive.org/web/20260927171253/https://arxiv.org/abs/2504.12267",
       "checked": "2026-09-27T17:54:48.038Z"
+    },
+    "https://arxiv.org/abs/2504.15222": {
+      "snapshot": "https://web.archive.org/web/20261016143610/https://arxiv.org/abs/2504.15222",
+      "checked": "2026-11-29T03:34:39.985Z"
     },
     "https://arxiv.org/abs/2505.11263": {
       "snapshot": "https://web.archive.org/web/20260908013551/https://arxiv.org/abs/2505.11263",
@@ -141,6 +149,14 @@
       "snapshot": "https://web.archive.org/web/20250828042740/https://linkinghub.elsevier.com/retrieve/pii/S0092867413005333",
       "checked": "2026-10-01T11:05:43.081Z"
     },
+    "https://doi.org/10.1016/j.cell.2014.02.045": {
+      "snapshot": "https://web.archive.org/web/20251112014257/https://linkinghub.elsevier.com/retrieve/pii/S0092867414002864",
+      "checked": "2026-11-29T03:35:02.899Z"
+    },
+    "https://doi.org/10.1016/j.cell.2025.05.040": {
+      "snapshot": "https://web.archive.org/web/20260922070350/https://doi.org/10.1016%2Fj.cell.2025.05.040",
+      "checked": "2026-11-29T03:35:06.000Z"
+    },
     "https://doi.org/10.1016/j.hm.2017.08.001": {
       "snapshot": "https://web.archive.org/web/20260120180859/https://linkinghub.elsevier.com/retrieve/pii/S0315086017300691",
       "checked": "2026-09-27T21:34:32.966Z"
@@ -220,6 +236,10 @@
     "https://doi.org/10.1016/S1364-6826(97)00001-1": {
       "snapshot": "https://web.archive.org/web/20251110235643/https://linkinghub.elsevier.com/retrieve/pii/S1364682697000011",
       "checked": "2026-09-27T21:55:13.428Z"
+    },
+    "https://doi.org/10.1021/acs.chemrev.9b00557": {
+      "snapshot": "https://web.archive.org/web/20221102175159/https://pubs.acs.org/doi/10.1021/acs.chemrev.9b00557",
+      "checked": "2026-11-29T03:36:01.744Z"
     },
     "https://doi.org/10.1021/ja00197a079": {
       "snapshot": "https://web.archive.org/web/20260110031313/https://pubs.acs.org/doi/abs/10.1021/ja00197a079",
@@ -325,9 +345,17 @@
       "snapshot": "https://web.archive.org/web/20260920022305/https://www.nature.com/articles/Art1",
       "checked": "2026-09-27T21:17:09.142Z"
     },
+    "https://doi.org/10.1038/378767a0": {
+      "snapshot": "https://web.archive.org/web/20250228123054/https://www.nature.com/articles/378767a0",
+      "checked": "2026-11-29T03:35:59.484Z"
+    },
     "https://doi.org/10.1038/385333a0": {
       "snapshot": "https://web.archive.org/web/20260309054247/https://www.nature.com/articles/385333a0",
       "checked": "2026-09-27T21:45:06.915Z"
+    },
+    "https://doi.org/10.1038/415023a": {
+      "snapshot": "https://web.archive.org/web/20261026103904/https://www.nature.com/articles/415023a",
+      "checked": "2026-11-29T03:36:58.730Z"
     },
     "https://doi.org/10.1038/419269a": {
       "snapshot": "https://web.archive.org/web/20260328013853/https://www.nature.com/articles/419269a",
@@ -421,6 +449,10 @@
       "snapshot": "https://web.archive.org/web/20260916151820/https://www.nature.com/articles/nn.2112",
       "checked": "2026-10-01T11:02:12.735Z"
     },
+    "https://doi.org/10.1038/nn1525": {
+      "snapshot": "https://web.archive.org/web/20261023215055/https://www.nature.com/articles/nn1525",
+      "checked": "2026-11-29T03:36:49.497Z"
+    },
     "https://doi.org/10.1038/nrmicro1493": {
       "snapshot": "https://web.archive.org/web/20260524113541/https://www.nature.com/articles/nrmicro1493",
       "checked": "2026-09-27T22:10:11.900Z"
@@ -469,9 +501,17 @@
       "snapshot": "https://web.archive.org/web/20260922224954/https://www.nature.com/articles/s41586-023-05896-x",
       "checked": "2026-09-27T21:39:20.007Z"
     },
+    "https://doi.org/10.1038/s41586-024-07487-w": {
+      "snapshot": "https://web.archive.org/web/20261021215636/https://www.nature.com/articles/s41586-024-07487-w",
+      "checked": "2026-11-29T03:34:54.277Z"
+    },
     "https://doi.org/10.1038/s41586-024-07541-7": {
       "snapshot": "https://web.archive.org/web/20260814140953/https://www.nature.com/articles/s41586-024-07541-7",
       "checked": "2026-09-27T21:49:16.050Z"
+    },
+    "https://doi.org/10.1038/s41586-024-08445-2": {
+      "snapshot": "https://web.archive.org/web/20260715124622/https://www.nature.com/articles/s41586-024-08445-2",
+      "checked": "2026-11-29T03:34:55.198Z"
     },
     "https://doi.org/10.1038/s41586-024-08449-y": {
       "snapshot": "https://web.archive.org/web/20260924045711/https://www.nature.com/articles/s41586-024-08449-y",
@@ -492,6 +532,10 @@
     "https://doi.org/10.1038/s41592-023-02087-4": {
       "snapshot": "https://web.archive.org/web/20260331150838/https://www.nature.com/articles/s41592-023-02087-4",
       "checked": "2026-09-27T21:17:26.167Z"
+    },
+    "https://doi.org/10.1038/s41593-019-0422-3": {
+      "snapshot": "https://web.archive.org/web/20260706184738/https://www.nature.com/articles/s41593-019-0422-3",
+      "checked": "2026-11-29T03:36:51.302Z"
     },
     "https://doi.org/10.1038/s41593-025-01881-x": {
       "snapshot": "https://web.archive.org/web/20260926003202/https://www.nature.com/articles/s41593-025-01881-x",
@@ -673,6 +717,10 @@
       "snapshot": "https://web.archive.org/web/20241207194202/https://academic.oup.com/genetics/article/28/6/491/6033179",
       "checked": "2026-09-27T21:21:21.973Z"
     },
+    "https://doi.org/10.1093/ije/dyr184": {
+      "snapshot": "https://web.archive.org/web/20240423003704/https://academic.oup.com/ije/article-lookup/doi/10.1093/ije/dyr184",
+      "checked": "2026-11-29T03:35:00.988Z"
+    },
     "https://doi.org/10.1093/mnras/108.3.252": {
       "snapshot": "https://web.archive.org/web/20241207073143/https://academic.oup.com/mnras/article-lookup/doi/10.1093/mnras/108.3.252",
       "checked": "2026-09-27T21:16:03.130Z"
@@ -720,6 +768,10 @@
     "https://doi.org/10.1103/PhysRevLett.49.1804": {
       "snapshot": "https://web.archive.org/web/20080821174906/http://link.aps.org/doi/10.1103/PhysRevLett.49.1804",
       "checked": "2026-09-27T21:27:32.178Z"
+    },
+    "https://doi.org/10.1109/JPROC.1998.658762": {
+      "snapshot": "https://web.archive.org/web/20261108155715/https://ieeexplore.ieee.org/document/658762/",
+      "checked": "2026-11-29T03:36:41.137Z"
     },
     "https://doi.org/10.1109/MAHC.2003.1253887": {
       "snapshot": "https://web.archive.org/web/20260907020907/https://ieeexplore.ieee.org/document/1253887/",
@@ -781,6 +833,10 @@
       "snapshot": "https://web.archive.org/web/20250727090233/https://www.science.org/doi/10.1126/science.1241681",
       "checked": "2026-09-27T21:53:51.907Z"
     },
+    "https://doi.org/10.1126/science.1242856": {
+      "snapshot": "https://web.archive.org/web/20250803120129/https://www.science.org/doi/10.1126/science.1242856",
+      "checked": "2026-11-29T03:34:50.378Z"
+    },
     "https://doi.org/10.1126/science.164.3881.788": {
       "snapshot": "https://web.archive.org/web/20250627132418/https://www.science.org/doi/10.1126/science.164.3881.788",
       "checked": "2026-09-27T21:40:11.777Z"
@@ -797,6 +853,10 @@
       "snapshot": "https://web.archive.org/web/20250803222757/https://www.science.org/doi/10.1126/science.194.4270.1121",
       "checked": "2026-09-27T21:54:08.114Z"
     },
+    "https://doi.org/10.1126/science.275.5306.1616": {
+      "snapshot": "https://web.archive.org/web/20250622044957/https://www.science.org/doi/10.1126/science.275.5306.1616",
+      "checked": "2026-11-29T03:37:07.307Z"
+    },
     "https://doi.org/10.1126/science.298.5598.1569": {
       "snapshot": "https://web.archive.org/web/20251006142752/https://www.science.org/doi/10.1126/science.298.5598.1569",
       "checked": "2026-09-27T21:22:34.535Z"
@@ -804,6 +864,10 @@
     "https://doi.org/10.1126/science.aac4716": {
       "snapshot": "https://web.archive.org/web/20260430013006/https://www.science.org/doi/10.1126/science.aac4716",
       "checked": "2026-09-27T21:49:01.174Z"
+    },
+    "https://doi.org/10.1126/science.aad2622": {
+      "snapshot": "https://web.archive.org/web/20251118205521/https://www.science.org/doi/10.1126/science.aad2622",
+      "checked": "2026-11-29T03:37:00.150Z"
     },
     "https://doi.org/10.1126/science.aad7243": {
       "snapshot": "https://web.archive.org/web/20250718230756/https://www.science.org/doi/10.1126/science.aad7243",
@@ -828,6 +892,14 @@
     "https://doi.org/10.1126/science.abm4247": {
       "snapshot": "https://web.archive.org/web/20250824135933/https://www.science.org/doi/10.1126/science.abm4247",
       "checked": "2026-09-27T21:23:18.330Z"
+    },
+    "https://doi.org/10.1126/science.adu9677": {
+      "snapshot": "https://web.archive.org/web/20250813040117/https://www.science.org/doi/10.1126/science.adu9677",
+      "checked": "2026-11-29T03:35:04.985Z"
+    },
+    "https://doi.org/10.1126/scitranslmed.3006294": {
+      "snapshot": "https://web.archive.org/web/20250805011549/https://www.science.org/doi/10.1126/scitranslmed.3006294",
+      "checked": "2026-11-29T03:36:32.140Z"
     },
     "https://doi.org/10.1128/CMR.9.1.18": {
       "snapshot": "https://web.archive.org/web/20250404164741/https://journals.asm.org/doi/10.1128/cmr.9.1.18",
@@ -1045,9 +1117,17 @@
       "snapshot": "https://web.archive.org/web/20260916232124/https://islamansiklopedisi.org.tr/rabia-el-adeviyye",
       "checked": "2026-10-01T11:06:10.781Z"
     },
+    "https://islamansiklopedisi.org.tr/selefiyye": {
+      "snapshot": "https://web.archive.org/web/20261017112423/https://islamansiklopedisi.org.tr/selefiyye",
+      "checked": "2026-11-29T03:35:56.668Z"
+    },
     "https://islamansiklopedisi.org.tr/simya": {
       "snapshot": "https://web.archive.org/web/20260308235116/https://islamansiklopedisi.org.tr/simya",
       "checked": "2026-09-27T22:11:23.962Z"
+    },
+    "https://islamansiklopedisi.org.tr/tarikat": {
+      "snapshot": "https://web.archive.org/web/20261111235428/https://islamansiklopedisi.org.tr/tarikat",
+      "checked": "2026-11-29T03:36:39.763Z"
     },
     "https://islamansiklopedisi.org.tr/Tasavvuf": {
       "snapshot": "https://web.archive.org/web/20260906213820/https://islamansiklopedisi.org.tr/tasavvuf",
@@ -1092,6 +1172,10 @@
     "https://lasers.llnl.gov/news/target-breakthrough-enabled-fusion-record-nif": {
       "snapshot": "https://web.archive.org/web/20260917210542/https://lasers.llnl.gov/news/target-breakthrough-enabled-fusion-record-nif",
       "checked": "2026-09-27T18:01:19.732Z"
+    },
+    "https://library.wmo.int/idurl/4/69998": {
+      "snapshot": "https://web.archive.org/web/20261111120149/https://library.wmo.int/idurl/4/69998",
+      "checked": "2026-11-29T03:37:01.893Z"
     },
     "https://mathcs.clarku.edu/~djoyce/java/elements/elements.html": {
       "snapshot": "https://web.archive.org/web/20260909233022/https://mathcs.clarku.edu/~djoyce/java/elements/elements.html",
@@ -1156,6 +1240,10 @@
     "https://plato.stanford.edu/entries/existentialism/": {
       "snapshot": "https://web.archive.org/web/20261101112724/https://plato.stanford.edu/entries/existentialism/",
       "checked": "2026-11-01T11:27:39.549Z"
+    },
+    "https://plato.stanford.edu/entries/frege/": {
+      "snapshot": "https://web.archive.org/web/20261129033812/https://plato.stanford.edu/entries/frege/",
+      "checked": "2026-11-29T03:38:33.581Z"
     },
     "https://plato.stanford.edu/entries/geometry-19th/": {
       "snapshot": "https://web.archive.org/web/20260927225128/https://plato.stanford.edu/entries/geometry-19th/",
@@ -1293,6 +1381,14 @@
       "snapshot": "https://web.archive.org/web/20251023185025/https://quran.com/70/4",
       "checked": "2026-09-27T17:54:20.940Z"
     },
+    "https://rubinobservatory.org/news/rubin-first-look": {
+      "snapshot": "https://web.archive.org/web/20261022210935/https://rubinobservatory.org/news/rubin-first-look",
+      "checked": "2026-11-29T03:34:53.170Z"
+    },
+    "https://suttacentral.net/sn56.11/en/bodhi": {
+      "snapshot": "https://web.archive.org/web/20261101001209/https://suttacentral.net/sn56.11/en/bodhi",
+      "checked": "2026-11-29T03:35:12.028Z"
+    },
     "https://terrytao.wordpress.com/2025/02/25/the-three-dimensional-kakeya-conjecture-after-wang-and-zahl/": {
       "snapshot": "https://web.archive.org/web/20260915104321/https://terrytao.wordpress.com/2025/02/25/the-three-dimensional-kakeya-conjecture-after-wang-and-zahl/",
       "checked": "2026-09-27T21:46:26.878Z"
@@ -1312,6 +1408,10 @@
     "https://www.aanda.org/articles/aa/full_html/2025/08/aa55580-25/aa55580-25.html": {
       "snapshot": "https://web.archive.org/web/20260722151727/https://www.aanda.org/articles/aa/full_html/2025/08/aa55580-25/aa55580-25.html",
       "checked": "2026-09-27T17:54:51.380Z"
+    },
+    "https://www.archives.gov/exhibits/featured-documents/magna-carta": {
+      "snapshot": "https://web.archive.org/web/20261115203543/https://www.archives.gov/exhibits/featured-documents/magna-carta",
+      "checked": "2026-11-29T03:35:51.570Z"
     },
     "https://www.axiomspace.com/astronaut/alper-gezeravci": {
       "snapshot": "https://web.archive.org/web/20260822165310/https://www.axiomspace.com/astronaut/alper-gezeravci",
@@ -1425,6 +1525,10 @@
       "snapshot": "https://web.archive.org/web/20260923044543/https://www.iranicaonline.org/articles/zoroastrianism-i-historical-review/",
       "checked": "2026-10-01T11:01:52.964Z"
     },
+    "https://www.iugs.org/": {
+      "snapshot": "https://web.archive.org/web/20261113020957/https://www.iugs.org/",
+      "checked": "2026-11-29T03:37:00.867Z"
+    },
     "https://www.jpl.nasa.gov/news/nasa-says-mars-rover-discovered-potential-biosignature-last-year/": {
       "snapshot": "https://web.archive.org/web/20260526092350/https://www.jpl.nasa.gov/news/nasa-says-mars-rover-discovered-potential-biosignature-last-year/",
       "checked": "2026-09-27T21:53:31.195Z"
@@ -1432,6 +1536,14 @@
     "https://www.jpl.nasa.gov/news/nasas-tally-of-planets-outside-our-solar-system-reaches-6000/": {
       "snapshot": "https://web.archive.org/web/20260512091625/https://www.jpl.nasa.gov/news/nasas-tally-of-planets-outside-our-solar-system-reaches-6000/",
       "checked": "2026-09-27T17:55:14.429Z"
+    },
+    "https://www.jstor.org/stable/1809376": {
+      "snapshot": "https://web.archive.org/web/20260706220913/https://www.jstor.org/stable/1809376",
+      "checked": "2026-11-29T03:36:55.552Z"
+    },
+    "https://www.mathunion.org/imu-awards/fields-medal/fields-medals-2026": {
+      "snapshot": "https://web.archive.org/web/20261024101424/https://www.mathunion.org/imu-awards/fields-medal/fields-medals-2026",
+      "checked": "2026-11-29T03:36:11.067Z"
     },
     "https://www.nasa.gov/mission/apollo-11/": {
       "snapshot": "https://web.archive.org/web/20260925213918/https://www.nasa.gov/mission/apollo-11/",
@@ -1461,6 +1573,10 @@
       "snapshot": "https://web.archive.org/web/20260911135937/https://www.nobelprize.org/prizes/chemistry/2025/press-release/",
       "checked": "2026-09-27T21:34:16.328Z"
     },
+    "https://www.nobelprize.org/prizes/chemistry/2026/summary/": {
+      "snapshot": "https://web.archive.org/web/20261110154433/https://www.nobelprize.org/prizes/chemistry/2026/summary/",
+      "checked": "2026-11-29T03:36:02.451Z"
+    },
     "https://www.nobelprize.org/prizes/economic-sciences/2019/press-release/": {
       "snapshot": "https://web.archive.org/web/20260617015151/https://www.nobelprize.org/prizes/economic-sciences/2019/press-release/",
       "checked": "2026-09-27T22:45:59.802Z"
@@ -1473,9 +1589,17 @@
       "snapshot": "https://web.archive.org/web/20260919234020/https://www.nobelprize.org/prizes/medicine/2025/press-release/",
       "checked": "2026-09-27T21:52:41.603Z"
     },
+    "https://www.nobelprize.org/prizes/medicine/2026/summary/": {
+      "snapshot": "https://web.archive.org/web/20261110032317/https://www.nobelprize.org/prizes/medicine/2026/summary/",
+      "checked": "2026-11-29T03:36:52.041Z"
+    },
     "https://www.nobelprize.org/prizes/physics/2025/press-release/": {
       "snapshot": "https://web.archive.org/web/20260916141837/https://www.nobelprize.org/prizes/physics/2025/press-release/",
       "checked": "2026-09-27T21:28:43.484Z"
+    },
+    "https://www.nobelprize.org/prizes/physics/2026/summary/": {
+      "snapshot": "https://web.archive.org/web/20261117211212/https://www.nobelprize.org/prizes/physics/2026/summary/",
+      "checked": "2026-11-29T03:34:52.222Z"
     },
     "https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/": {
       "snapshot": "https://web.archive.org/web/20260922155211/https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/",
@@ -1528,6 +1652,10 @@
     "https://www.un.org/en/about-us/universal-declaration-of-human-rights": {
       "snapshot": "https://web.archive.org/web/20260925072408/https://www.un.org/en/about-us/universal-declaration-of-human-rights",
       "checked": "2026-09-27T21:30:16.246Z"
+    },
+    "https://www.usgs.gov/programs/earthquake-hazards": {
+      "snapshot": "https://web.archive.org/web/20261129025100/https://www.usgs.gov/programs/earthquake-hazards",
+      "checked": "2026-11-29T03:37:08.103Z"
     },
     "https://www.uspto.gov/web/offices/pac/mpep/s608.html": {
       "snapshot": "https://web.archive.org/web/20260918061206/https://www.uspto.gov/web/offices/pac/mpep/s608.html",

@@ -1,19 +1,61 @@
 {
-  "checked": "2026-11-01",
+  "checked": "2026-11-29",
   "urls": {
-    "https://en.wikisource.org/wiki/The_Rig_Veda/Mandala_10/Hymn_129": {
+    "https://library.wmo.int/idurl/4/69998": {
       "code": 404,
-      "since": "2026-10-01",
-      "seen": "2026-11-01",
-      "count": 2,
+      "since": "2026-11-29",
+      "seen": "2026-11-29",
+      "count": 1,
       "show": true
     },
-    "https://www.bl.uk/magna-carta": {
-      "code": 404,
-      "since": "2026-10-01",
-      "seen": "2026-11-01",
-      "count": 2,
-      "show": true
+    "https://paleoanthropology.org/ojs/index.php/paleo/article/view/742/703": {
+      "code": "UND_ERR_CONNECT_TIMEOUT",
+      "since": "2026-11-29",
+      "seen": "2026-11-29",
+      "count": 1,
+      "show": false
+    },
+    "https://www.gutenberg.org/ebooks/22914": {
+      "code": 503,
+      "since": "2026-11-29",
+      "seen": "2026-11-29",
+      "count": 1,
+      "show": false
+    },
+    "https://www.gutenberg.org/ebooks/3207": {
+      "code": 503,
+      "since": "2026-11-29",
+      "seen": "2026-11-29",
+      "count": 1,
+      "show": false
+    },
+    "https://www.gutenberg.org/ebooks/3300": {
+      "code": 503,
+      "since": "2026-11-29",
+      "seen": "2026-11-29",
+      "count": 1,
+      "show": false
+    },
+    "https://www.gutenberg.org/ebooks/4583": {
+      "code": 503,
+      "since": "2026-11-29",
+      "seen": "2026-11-29",
+      "count": 1,
+      "show": false
+    },
+    "https://www.gutenberg.org/ebooks/7370": {
+      "code": 503,
+      "since": "2026-11-29",
+      "seen": "2026-11-29",
+      "count": 1,
+      "show": false
+    },
+    "https://www.gutenberg.org/ebooks/9662": {
+      "code": 503,
+      "since": "2026-11-29",
+      "seen": "2026-11-29",
+      "count": 1,
+      "show": false
     }
   }
 }
