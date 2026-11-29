@@ -10,11 +10,13 @@ summary:
   tr: >-
     Her yönde birim uzunlukta bir doğru parçası içeren kümeler (Kakeya kümeleri) sıfır hacimli olabilir. Buna rağmen
     sanı, bu kümelerin "boyut" olarak içinde bulundukları uzay kadar büyük olduğunu söyler. Hong Wang ve Joshua Zahl
-    Şubat 2025'te üç boyutlu durumun ispatını arXiv'de yayımladı.
+    Şubat 2025'te üç boyutlu durumun ispatını arXiv'de yayımladı; Hong Wang bu çalışma ve harmonik analizdeki
+    katkılarıyla Temmuz 2026'da Fields Madalyası aldı.
   en: >-
     Sets that contain a unit line segment in every direction (Kakeya sets) can have zero volume. Even so, the conjecture
     says they are as large, in "dimension", as the space they live in. Hong Wang and Joshua Zahl posted a proof of the
-    three-dimensional case to arXiv in February 2025.
+    three-dimensional case to arXiv in February 2025; Hong Wang received the Fields Medal in July 2026 for this work
+    and her advances in harmonic analysis.
 technical:
   tr: >-
     Wang ve Zahl, ℝ³'te δ-tüplerden oluşan ve ortak bir dışbükey küme içinde çok fazla tüp barındırmayan ailelerin
@@ -33,9 +35,9 @@ claims:
 evidence:
   - kind: proof
     stance: for
-    tr: İspat ön baskı olarak yayımlandı ve alanın önde gelen uzmanlarınca olumlu karşılandı. Hakem süreci yayımlandığı tarihte sürüyordu.
-    en: The proof was posted as a preprint and received positively by leading experts in the field. Peer review was ongoing at the time of posting.
-    src: [wangzahl2025, tao2025]
+    tr: İspat ön baskı olarak yayımlandı, alanın önde gelen uzmanlarınca olumlu karşılandı ve Hong Wang'a 2026 Fields Madalyası'nı kazandıran çalışmalar arasında yer aldı.
+    en: The proof was posted as a preprint, received positively by leading experts in the field, and was cited among the achievements earning Hong Wang the 2026 Fields Medal.
+    src: [wangzahl2025, tao2025, imu2026]
 sources:
   wangzahl2025:
     type: preprint
@@ -50,6 +52,13 @@ sources:
     year: 2025
     in: "What's new (blog)"
     url: https://terrytao.wordpress.com/2025/02/25/the-three-dimensional-kakeya-conjecture-after-wang-and-zahl/
+  imu2026:
+    type: web
+    authors: International Mathematical Union
+    title: Fields Medals 2026 — Hong Wang citation
+    year: 2026
+    in: International Mathematical Union
+    url: https://www.mathunion.org/imu-awards/fields-medal/fields-medals-2026
 open:
   - tr: Dört ve daha yüksek boyutlarda Kakeya sanısı hâlâ açıktır.
     en: The Kakeya conjecture in four and higher dimensions is still open.

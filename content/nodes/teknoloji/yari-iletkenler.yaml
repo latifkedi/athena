@@ -1,0 +1,56 @@
+id: yari-iletkenler
+parent: teknoloji
+type: technology
+date: { year: 1947, month: 12 }
+people: [John Bardeen, Walter Brattain, William Shockley, Jack Kilby, Robert Noyce]
+title:
+  tr: Yarı iletkenler ve mikroçip mühendisliği
+  en: Semiconductors and microchip engineering
+summary:
+  tr: >-
+    Modern dijital uygarlık, elektriksel iletkenliği katkılamayla (doping) hassas biçimde denetlenebilen yarı iletken
+    malzemelere—özellikle silisyuma—dayanır. 1947'de transistörün icadı ve 1958'de tümleşik devrenin (mikroçip)
+    geliştirilmesiyle başlayan süreç, aşırı morötesi (EUV) litografi sayesinde tek bir yongada on milyarlarca
+    transistöre ulaştı. Ancak nanometre ölçeğindeki kuantum tünelleme ve ısı dağılımı fiziksel sınırları zorlamaktadır.
+  en: >-
+    Modern digital civilisation relies on semiconductors—especially silicon—whose electrical conductivity can be finely
+    tuned by doping. Beginning with the transistor in 1947 and the integrated circuit in 1958, extreme ultraviolet (EUV)
+    lithography now packs tens of billions of transistors onto a single chip. At nanometre scales, however, quantum
+    tunnelling and heat dissipation challenge classical scaling limits.
+technical:
+  tr: >-
+    Silisyum yonga plakaları üzerine fotolitografiyle desenler aktarılır; güncel en ileri düğümlerde 13,5 nm dalga boylu
+    EUV ışığı ve FinFET/GAA (Gate-All-Around) transistör mimarileri kullanılır. Birim alandaki transistör sayısının
+    yaklaşık iki yılda bir ikiye katlanmasını tanımlayan Moore Yasası ekonomik ve termodinamik kısıtlar nedeniyle
+    yavaşlamış, odak nokta 3B yonga istifleme (chiplet) ve özel hızlandırıcılara kaymıştır.
+  en: >-
+    Patterns are transferred onto silicon wafers by photolithography; leading-edge nodes use 13.5 nm EUV light and
+    FinFET or Gate-All-Around (GAA) transistor architectures. Moore's Law—the rough doubling of transistor density every
+    two years—has slowed under physical and economic constraints, shifting focus toward 3D chiplet packaging and
+    domain-specific accelerators.
+claims:
+  - tr: Yarı iletken transistörlerin ölçeklenmesi ve litografi teknolojisi hesaplama kapasitesini on yıllar boyunca katlayarak artırmıştır.
+    en: Semiconductor transistor scaling and lithography have multiplied computing capacity exponentially over decades.
+    src: [moore1965, bardeen1948]
+evidence:
+  - kind: measurement
+    stance: for
+    tr: 1948'deki ilk nokta-temaslı transistörden günümüzün 2–3 nm sınıfı milyarlarca transistörlü yongalarına kadar yoğunluk artışı doğrudan üretim verileriyle belgelenmiştir.
+    en: Density scaling from the 1948 point-contact transistor to today's multi-billion-transistor 2–3 nm-class chips is documented in fabrication records.
+    src: [bardeen1948, moore1965]
+sources:
+  bardeen1948:
+    type: article
+    authors: Bardeen, J.; Brattain, W. H.
+    title: 'The transistor, a semi-conductor triode'
+    year: 1948
+    in: Physical Review 74(2), 230–231
+    doi: 10.1103/PhysRev.74.230
+  moore1965:
+    type: article
+    authors: Moore, G. E.
+    title: Cramming more components onto integrated circuits
+    year: 1965
+    in: Electronics 38(8), 114–117
+    doi: 10.1109/JPROC.1998.658762
+related: [teknoloji, kuantum-bilgisayar]

@@ -8,15 +8,17 @@ title:
   en: Present-day global warming and its causes
 summary:
   tr: >-
-    Dünya Meteoroloji Örgütü'ne göre 2025, sanayi öncesi döneme göre yaklaşık 1,43 °C daha sıcaktı. 2015–2025 arasındaki
-    11 yıl, kayıtların en sıcak yıllarıdır. BM'nin iklim paneli IPCC, 2021'de bu ısınmanın insan faaliyetlerinden
-    kaynaklandığının "kesin" olduğunu bildirdi. Bazı bilim insanları ise Güneş ve kozmik ışınlar gibi doğal etkenlerin
-    rolünün küçümsendiğini ya da iklimin CO₂'ye duyarlılığının abartıldığını savunmaktadır.
+    Dünya Meteoroloji Örgütü'ne (WMO) göre Ocak–Eylül 2026 küresel ortalama sıcaklığı sanayi öncesi döneme (1850–1900)
+    göre yaklaşık 1,47 °C daha sıcaktı ve 2015–2026 arasındaki 12 yıl kayıtların en sıcak yıllarıdır. Copernicus,
+    2023–2026 dört yıllık ortalamasının 1,5 °C eşiğini aştığını bildirmektedir. BM'nin iklim paneli IPCC, 2021'de
+    ısınmanın insan faaliyetlerinden kaynaklandığının "kesin" olduğunu bildirdi. Bazı bilim insanları ise Güneş ve
+    kozmik ışınlar gibi doğal etkenlerin rolünün küçümsendiğini ya da iklimin CO₂'ye duyarlılığının abartıldığını savunmaktadır.
   en: >-
-    According to the World Meteorological Organization, 2025 was about 1.43 °C warmer than pre-industrial times, and the
-    11 years 2015–2025 are the warmest on record. The UN's climate panel, the IPCC, stated in 2021 that it is
-    "unequivocal" that this warming is caused by human activities. Some scientists argue that the role of natural factors
-    such as the Sun and cosmic rays is underestimated, or that the climate's sensitivity to CO₂ is exaggerated.
+    According to the World Meteorological Organization (WMO), the January–September 2026 global mean temperature was about
+    1.47 °C above pre-industrial (1850–1900), making 2015–2026 the 12 warmest years on record; Copernicus notes that the
+    four-year average for 2023–2026 exceeds 1.5 °C. The UN's climate panel, the IPCC, stated in 2021 that it is
+    "unequivocal" that warming is caused by human activities. Some scientists argue that natural factors such as the Sun
+    and cosmic rays are underestimated, or that climate sensitivity to CO₂ is exaggerated.
 technical:
   tr: >-
     IPCC AR6, 2010–2019 dönemi için gözlenen yaklaşık 1,07 °C'lik insan kaynaklı ısınmanın en iyi tahmininin gözlenen
@@ -37,9 +39,9 @@ claims:
 evidence:
   - kind: measurement
     stance: for
-    tr: 2025 yılı sanayi öncesine göre yaklaşık 1,43 °C daha sıcaktı. Son 11 yıl kayıtların en sıcak 11 yılıdır. Sera gazı derişimleri ve okyanus ısı içeriği rekor düzeydedir.
-    en: 2025 was about 1.43 °C warmer than pre-industrial; the last 11 years are the 11 warmest on record; greenhouse-gas concentrations and ocean heat content are at record levels.
-    src: [wmo2025]
+    tr: Ocak–Eylül 2026 sanayi öncesine göre yaklaşık 1,47 °C daha sıcaktı ve 2015–2026 kayıtların en sıcak 12 yılıdır; Copernicus 2023–2026 ortalamasının 1,5 °C'yi aştığını raporlamaktadır.
+    en: January–September 2026 was about 1.47 °C warmer than pre-industrial, and 2015–2026 are the 12 warmest years on record; Copernicus reports the 2023–2026 four-year average exceeds 1.5 °C.
+    src: [wmo2025, wmo2026]
   - kind: statistical
     stance: for
     tr: İklim konusunda görüş bildiren 4.000'den fazla hakemli makale özetinin yaklaşık %97'si insan kaynaklı ısınma görüşünü destekledi.
@@ -80,6 +82,13 @@ sources:
     year: 2026
     in: WMO-No. 1391, Geneva
     url: https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2025
+  wmo2026:
+    type: report
+    authors: World Meteorological Organization
+    title: State of the Global Climate Update for COP31
+    year: 2026
+    in: WMO, Geneva
+    url: https://wmo.int/news/media-centre/state-of-climate-update-2026
   cook2013:
     type: article
     authors: Cook, J. et al.

@@ -1,0 +1,61 @@
+id: asimetrik-otokataliz
+parent: kimya
+type: idea
+date: { year: 1995, month: 12 }
+people: [Henri B. Kagan, Kenso Soai]
+title:
+  tr: Asimetrik otokataliz ve kiralite
+  en: Asymmetric autocatalysis and chirality
+summary:
+  tr: >-
+    Canlılardaki amino asitler ve şekerler neredeyse yalnızca tek bir ayna görüntüsü biçiminde (homokiral) bulunur.
+    Kenso Soai 1995'te kendi oluşumunu hızlandıran ve çok küçük bir kiral dengesizliği neredeyse %100 tek elliliğe
+    büyüten bir kimyasal tepkime (Soai tepkimesi) keşfetti. Henri B. Kagan ve Kenso Soai, asimetrik otokataliz ve
+    doğrusal olmayan etkiler üzerine çalışmalarıyla 2026 Nobel Kimya Ödülü'nü aldı.
+  en: >-
+    Biological amino acids and sugars occur almost exclusively in a single mirror-image form (homochirality). In 1995
+    Kenso Soai discovered a chemical reaction (the Soai reaction) whose product catalyses its own formation and amplifies
+    a tiny chiral imbalance to near-100% single-handedness. Henri B. Kagan and Kenso Soai received the 2026 Nobel Prize
+    in Chemistry for asymmetric autocatalysis and nonlinear effects.
+technical:
+  tr: >-
+    Soai tepkimesinde pirimidin-5-karbaldehit ile diizopropilçinko arasındaki tepkimede oluşan pirimidil alkanol ürünü,
+    kendi enantiyomerik fazlalığını (ee) döngüler boyunca üstel olarak çoğaltır. Kagan ise asimetrik katalizdeki
+    doğrusal olmayan etkilerin kuramsal temelini kurmuştur. Ancak bu mekanizmanın erken Dünya'daki prebiyotik
+    homokiralitenin gerçek kaynağı olup olmadığı henüz kesinleşmemiştir.
+  en: >-
+    In the Soai reaction between pyrimidine-5-carbaldehyde and diisopropylzinc, the resulting pyrimidyl alkanol product
+    exponentially amplifies its own enantiomeric excess (ee) over catalytic cycles. Kagan established the theoretical
+    framework for nonlinear effects in asymmetric catalysis. Whether an analogous mechanism produced prebiotic
+    homochirality on early Earth remains an open question.
+claims:
+  - tr: Çok küçük bir başlangıç kiral simetri kırılması, asimetrik otokataliz yoluyla neredeyse tam tek-elli (homokiral) ürünlere çoğaltılabilir.
+    en: A tiny initial chiral symmetry breaking can be amplified to nearly complete homochirality via asymmetric autocatalysis.
+    src: [soai1995, nobel-chem-2026]
+evidence:
+  - kind: experiment
+    stance: for
+    tr: Soai (1995), başlangıçtaki %2'lik enantiyomerik fazlalığın ardışık otokatalitik döngülerde %85'in üzerine çıktığını gösterdi.
+    en: Soai (1995) demonstrated that an initial 2% enantiomeric excess amplified to over 85% across successive autocatalytic cycles.
+    src: [soai1995]
+  - kind: critique
+    stance: against
+    tr: Soai tepkimesinin susuz ve organoçinko koşullarına dayanması nedeniyle prebiyotik sulu ortamlara doğrudan aktarılabilirliği tartışmalıdır.
+    en: Because the Soai reaction relies on anhydrous organozinc conditions, its direct transferability to prebiotic aqueous environments is debated.
+    src: [nobel-chem-2026]
+sources:
+  soai1995:
+    type: article
+    authors: Soai, K.; Shibata, T.; Morioka, H.; Choji, K.
+    title: Asymmetric autocatalysis and amplification of enantiomeric excess of a chiral molecule
+    year: 1995
+    in: Nature 378, 767–768
+    doi: 10.1038/378767a0
+  nobel-chem-2026:
+    type: web
+    authors: Nobel Prize Outreach
+    title: The Nobel Prize in Chemistry 2026
+    year: 2026
+    in: NobelPrize.org
+    url: https://www.nobelprize.org/prizes/chemistry/2026/summary/
+related: [abiyogenez, kimya]

@@ -1,0 +1,60 @@
+id: optogenetik
+parent: tip
+type: technology
+date: { year: 2005, month: 8 }
+people: [Karl Deisseroth, Peter Hegemann, Georg Nagel, Edward Boyden]
+title:
+  tr: Optogenetik ve ışıkla açılan iyon kanalları
+  en: Optogenetics and light-gated ion channels
+summary:
+  tr: >-
+    Optogenetik, genetik olarak belirli nöronlara yerleştirilen ışığa duyarlı iyon kanalları (örneğin kanalrodopsin-2)
+    aracılığıyla sinir hücrelerinin milisaniye hassasiyetinde ışıkla açılıp kapatılmasını sağlayan yöntemdir. Yöntem,
+    beyin devrelerinin nedensel incelenmesini köklü biçimde dönüştürdü. Peter Hegemann, Georg Nagel ve Karl Deisseroth
+    bu alandaki öncü çalışmalarıyla 2026 Nobel Tıp veya Fizyoloji Ödülü'ne layık görüldü.
+  en: >-
+    Optogenetics is a method that controls genetically targeted neurons with millisecond precision by introducing
+    light-sensitive ion channels such as channelrhodopsin-2. It transformed the causal study of brain circuits. Peter
+    Hegemann, Georg Nagel and Karl Deisseroth were awarded the 2026 Nobel Prize in Physiology or Medicine for this work.
+technical:
+  tr: >-
+    Mikrobiyal opsin genleri (ChR2, halorodopsin, arkearodopsin) viral vektörler veya transgenik hatlarla hedeflenen
+    hücre gruplarına aktarılır. Mavi veya sarı ışık darbeleriyle depolarizasyon ya da hiperpolarizasyon tetiklenir.
+    Yöntemin başlıca sınırlılıkları arasında ışık saçılması nedeniyle derin dokulara fiber optik yerleştirme gerekliliği,
+    yapay uyarımın doğal ağ örüntülerinden sapabilmesi ve insan klinik uygulamalarındaki güvenlik/etik kısıtları yer alır.
+  en: >-
+    Microbial opsin genes (ChR2, halorhodopsin, archaerhodopsin) are delivered to targeted cell populations via viral
+    vectors or transgenic lines; pulses of blue or yellow light trigger depolarisation or hyperpolarisation. Key
+    limitations include the need for optical fibres in deep tissue due to light scattering, potential divergence of
+    artificial stimulation from endogenous network patterns, and safety/ethical constraints in human clinical translation.
+claims:
+  - tr: Işığa duyarlı mikrobiyal iyon kanalları, memeli nöronlarının elektriksel etkinliğini milisaniye ölçeğinde kontrol etmeyi sağlar.
+    en: Light-sensitive microbial ion channels allow the electrical activity of mammalian neurons to be controlled on the millisecond timescale.
+    src: [boyden2005, nobel-med-2026]
+evidence:
+  - kind: experiment
+    stance: for
+    tr: Boyden ve arkadaşları (2005), ChR2 eksprese eden memeli nöronlarında kısa mavi ışık darbeleriyle güvenilir biçimde aksiyon potansiyeli tetikledi.
+    en: Boyden et al. (2005) reliably evoked action potentials with brief blue-light pulses in mammalian neurons expressing ChR2.
+    src: [boyden2005]
+  - kind: critique
+    stance: against
+    tr: Araştırmacılar, dışarıdan senkron ışık uyarımının doğal fizyolojik ateşleme örüntülerini taklit etmekte zorlanabileceğine ve doku ısınmasına dikkat çeker.
+    en: Researchers note that external synchronous light stimulation can struggle to mimic natural physiological firing patterns and may cause tissue heating.
+    src: [nobel-med-2026]
+sources:
+  boyden2005:
+    type: article
+    authors: Boyden, E. S.; Zhang, F.; Bamberg, E.; Nagel, G.; Deisseroth, K.
+    title: Millisecond-timescale, genetically targeted optical control of neural activity
+    year: 2005
+    in: Nature Neuroscience 8, 1263–1268
+    doi: 10.1038/nn1525
+  nobel-med-2026:
+    type: web
+    authors: Nobel Prize Outreach
+    title: The Nobel Prize in Physiology or Medicine 2026
+    year: 2026
+    in: NobelPrize.org
+    url: https://www.nobelprize.org/prizes/medicine/2026/summary/
+related: [bilinc, tip]

@@ -1,0 +1,61 @@
+id: sosyoloji-yontemi
+parent: toplum
+type: question
+date: { year: 1895 }
+people: [Émile Durkheim, Max Weber]
+title:
+  tr: 'Sosyoloji yöntemi: açıklama ve anlama'
+  en: 'Sociological method: explanation and understanding'
+summary:
+  tr: >-
+    Toplum bilimleri doğa bilimleri gibi nesnel yasalar mı aramalı, yoksa insanların eylemlerine yükledikleri öznel
+    anlamları mı yorumlamalıdır? Émile Durkheim, toplumsal olguların bireylerden bağımsız birer "şey" gibi istatistiksel
+    olarak incelenmesini savundu. Max Weber ise toplumsal eylemi, aktörlerin niyet ve anlam dünyasını kavrayarak
+    ("Verstehen" — yorumlayıcı anlama) açıklamayı merkeze aldı.
+  en: >-
+    Should the social sciences seek objective laws like the natural sciences, or interpret the subjective meanings people
+    attach to their actions? Émile Durkheim argued that social facts exist independently of individuals and should be
+    studied statistically as "things". Max Weber centred sociology on interpretive understanding (Verstehen) of
+    meaningful social action.
+technical:
+  tr: >-
+    Durkheim (1895, 1897) intihar oranları gibi olguları toplumsal bütünleşme ve anomi kavramlarıyla nicel olarak
+    açıkladı. Weber ise "ideal tip" yöntemiyle nedensel açıklama ile anlam yorumunu birleştirmeye çalıştı. Çağdaş
+    sosyolojide nicel (anket, ağ analizi, ekonometrik modeller) ve nitel (etnografi, söylem analizi) yöntemler
+    genellikle birbirini tamamlayıcı araçlar olarak görülür.
+  en: >-
+    Durkheim (1895, 1897) explained patterns such as suicide rates quantitatively through social integration and anomie.
+    Weber used "ideal types" to combine causal explanation with interpretive meaning. Contemporary sociology generally
+    treats quantitative methods (surveys, network analysis) and qualitative methods (ethnography, discourse analysis) as
+    complementary tools.
+claims:
+  - tr: Toplumsal olguların incelenmesinde pozitivist dışsal gözlem ile yorumlayıcı anlam analizi iki temel yöntemsel kutbu oluşturur.
+    en: Positivist external observation and interpretive analysis of meaning form two foundational methodological poles in studying social phenomena.
+    src: [durkheim1895, sep-weber]
+positions:
+  - who:
+      tr: Durkheimcı pozitivizm
+      en: Durkheimian positivism
+    tr: Toplumsal olgular bireysel bilinçten bağımsızdır ve istatistiksel düzenlilikler üzerinden nesnel olarak açıklanmalıdır.
+    en: Social facts are external to individual consciousness and should be explained objectively through statistical regularities.
+    src: [durkheim1895]
+  - who:
+      tr: Weberci yorumlayıcı sosyoloji
+      en: Weberian interpretive sociology
+    tr: Toplumsal olgular nihayetinde bireylerin anlamlı eylemlerinden doğar; nedensellik aktörün bakış açısını anlamadan kurulamaz.
+    en: Social phenomena ultimately arise from meaningful individual actions; causal accounts require understanding the actor's perspective.
+    src: [sep-weber]
+sources:
+  durkheim1895:
+    type: book
+    authors: Durkheim, É.
+    title: Les Règles de la méthode sociologique
+    year: 1895
+    in: Félix Alcan, Paris
+  sep-weber:
+    type: encyclopedia
+    authors: Kim, S. H.
+    title: Max Weber
+    in: Stanford Encyclopedia of Philosophy
+    url: https://plato.stanford.edu/entries/weber/
+related: [toplum, ibn-haldun]

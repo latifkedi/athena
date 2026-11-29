@@ -1,0 +1,59 @@
+id: notrino-astronomisi
+parent: astronomi
+type: event
+date: { year: 2013, month: 11 }
+people: [Francis Halzen, IceCube Collaboration]
+title:
+  tr: Nötrino astronomisi ve IceCube
+  en: Neutrino astronomy and IceCube
+summary:
+  tr: >-
+    Yüksek enerjili kozmik nötrinolar neredeyse hiçbir maddeyle etkileşmeden evreni kat eder ve gökyüzündeki en şiddetli
+    astrofiziksel kaynaklara doğrudan işaret edebilir. Güney Kutbu'ndaki bir kilometreküp buza yerleştirilen IceCube
+    dedektörü 2013'te Dünya dışı yüksek enerjili nötrinoları ilk kez doğruladı. Francis Halzen, IceCube'ün kuruluşu ve
+    astrofiziksel nötrinoların keşfine katkılarıyla 2026 Nobel Fizik Ödülü'nü aldı.
+  en: >-
+    High-energy cosmic neutrinos traverse the universe almost without interacting with matter, pointing back to the most
+    energetic astrophysical sources. The IceCube detector, embedded in a cubic kilometre of Antarctic ice at the South
+    Pole, first confirmed extraterrestrial high-energy neutrinos in 2013. Francis Halzen received the 2026 Nobel Prize
+    in Physics for his decisive role in IceCube and this discovery.
+technical:
+  tr: >-
+    IceCube, buzulun 1.450–2.450 m derinliğine indirilen 5.160 optik sensörle (DOM) nötrino etkileşimlerinden doğan
+    ikincil müon ve çağlayanların Çerenkov ışığını ölçer. Atmosferik müon ve nötrino arka planını ayıklamak çok
+    yüksek enerji eşiği ve istatistiksel ayrım gerektirir; belirli nokta kaynakların (blazarlar, aktif galaksi
+    çekirdekleri) payı hâlâ aktif araştırma konusudur.
+  en: >-
+    IceCube uses 5,160 digital optical modules deployed 1,450–2,450 m deep in Antarctic ice to detect Cherenkov light from
+    secondary muons and cascades produced by neutrino interactions. Separating the atmospheric muon and neutrino
+    background requires high energy thresholds and statistical modelling; the exact share of specific point sources
+    such as blazars and active galactic nuclei remains under active study.
+claims:
+  - tr: Güneş Sistemi dışından gelen yüksek enerjili astrofiziksel nötrino akısı gözlemsel olarak saptanmıştır.
+    en: A flux of high-energy astrophysical neutrinos originating outside the Solar System has been observationally detected.
+    src: [icecube2013, nobel-phys-2026]
+evidence:
+  - kind: observation
+    stance: for
+    tr: IceCube, 2010–2012 verilerinde atmosferik arka planla açıklanamayacak düzeyde (PeV ölçeğine varan) 28 yüksek enerjili nötrino olayı bildirdi.
+    en: In 2010–2012 data IceCube reported 28 high-energy neutrino events (reaching the PeV scale) above atmospheric background expectations.
+    src: [icecube2013]
+sources:
+  icecube2013:
+    type: article
+    authors: IceCube Collaboration
+    title: Evidence for high-energy extraterrestrial neutrinos at the IceCube detector
+    year: 2013
+    in: Science 342(6161), 1242856
+    doi: 10.1126/science.1242856
+  nobel-phys-2026:
+    type: web
+    authors: Nobel Prize Outreach
+    title: The Nobel Prize in Physics 2026
+    year: 2026
+    in: NobelPrize.org
+    url: https://www.nobelprize.org/prizes/physics/2026/summary/
+open:
+  - tr: PeV enerjili kozmik nötrinoların başlıca kozmik hızlandırıcıları hangileridir?
+    en: What are the dominant cosmic accelerators producing PeV-energy neutrinos?
+related: [astronomi, karanlik-enerji]

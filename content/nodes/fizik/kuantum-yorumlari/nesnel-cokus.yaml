@@ -33,6 +33,11 @@ claims:
     en: The collapse of the wave function is a real physical process described by a random, non-linear term added to the Schrödinger equation.
     src: [grw1986, sep-qm-collapse]
 evidence:
+  - kind: theoretical
+    stance: for
+    tr: Modeller, Schrödinger denkleminin doğrusal evriminin öngördüğü makroskopik süperpozisyonları ortadan kaldırarak kuantum ölçüm problemine dinamik bir çözüm sunar ve Born kuralını türetir.
+    en: The models offer a dynamical solution to the quantum measurement problem by suppressing macroscopic superpositions predicted by linear Schrödinger evolution and deriving the Born rule.
+    src: [grw1986, sep-qm-collapse]
   - kind: experiment
     stance: against
     tr: Germanyum dedektörle yeraltında yapılan ölçümde, kütleçekime bağlı çöküşün öngördüğü kendiliğinden ışıma görülmedi. Bu, modelin en basit sürümünü dışladı.

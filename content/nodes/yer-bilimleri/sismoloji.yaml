@@ -1,0 +1,62 @@
+id: sismoloji
+parent: yer-bilimleri
+type: field
+people: [Charles Richter, Beno Gutenberg, Inge Lehmann]
+title:
+  tr: Sismoloji ve deprem öngörüsü
+  en: Seismology and earthquake prediction
+summary:
+  tr: >-
+    Sismoloji, sismik dalgaların yayılımını inceleyerek hem depremlerin mekaniğini hem de Dünya'nın iç katmanlarını
+    (kabuk, manto, sıvı dış çekirdek, katı iç çekirdek) ortaya koyar. Uzun vadeli olasılıksal deprem tehlikesi
+    haritaları başarıyla üretilebilse de, büyük bir depremin gün, yer ve büyüklüğünü önceden kesin biçimde bildirmek
+    bugün hâlâ çözülememiş bir açık sorudur.
+  en: >-
+    Seismology studies seismic wave propagation to reveal both earthquake mechanics and Earth's internal structure
+    (crust, mantle, liquid outer core, solid inner core). While long-term probabilistic hazard maps are well
+    established, reliable short-term deterministic prediction of the exact time, place and magnitude of large
+    earthquakes remains an open problem.
+technical:
+  tr: >-
+    P (boyuna) ve S (enine) dalgalarının hız farkı ve gölge bölgeleri, Dünya'nın iç yapısının tomografisini verir.
+    Faylar gerilim biriktirip ani kırılmalarla (elastik geri sekme) boşaltır; ancak kabuk içindeki gerilim alanı,
+    sürtünme heterojenliği ve tetikleme dinamikleri doğrusal değildir. Erken uyarı sistemleri P dalgasını algılayıp
+    yıkıcı S dalgası ulaşmadan saniyeler önce sinyal gönderir; bu bir öngörü değil anlık tespittir.
+  en: >-
+    Travel-time differences and shadow zones of P (compressional) and S (shear) waves provide tomography of Earth's
+    interior. Faults accumulate stress and release it abruptly (elastic rebound), yet crustal stress, friction
+    heterogeneity and triggering dynamics are nonlinear. Earthquake early warning detects fast P waves seconds before
+    damaging S waves arrive—real-time detection rather than prediction.
+claims:
+  - tr: Sismik dalga analizleri Dünya'nın katmanlı iç yapısını haritalar, ancak kısa vadeli deterministik deprem öngörüsü henüz güvenilir değildir.
+    en: Seismic wave analyses map Earth's layered interior, while reliable short-term deterministic earthquake prediction has not been achieved.
+    src: [geller1997, usgs-eq]
+evidence:
+  - kind: statistical
+    stance: against
+    tr: Geller ve arkadaşları (1997), önerilen kısa vadeli deprem öncüllerinin (radon, hayvan davranışı, sismik sessizlik) istatistiksel olarak tekrarlanabilir öngörü gücü göstermediğini savundu.
+    en: Geller et al. (1997) argued that proposed short-term earthquake precursors have failed to demonstrate statistically reproducible predictive skill.
+    src: [geller1997]
+  - kind: measurement
+    stance: for
+    tr: Uzun vadeli olasılıksal sismik tehlike modelleri ve tarihsel paleosismoloji kayıtları, aktif fay zonlarındaki tekrarlanma aralıklarını anlamlı biçimde tahmin etmektedir.
+    en: Long-term probabilistic seismic hazard models and palaeoseismic records meaningfully constrain recurrence intervals on active fault zones.
+    src: [usgs-eq]
+sources:
+  geller1997:
+    type: article
+    authors: Geller, R. J.; Jackson, D. D.; Kagan, Y. Y.; Mulargia, F.
+    title: Earthquakes cannot be predicted
+    year: 1997
+    in: Science 275(5306), 1616
+    doi: 10.1126/science.275.5306.1616
+  usgs-eq:
+    type: web
+    authors: U.S. Geological Survey
+    title: Earthquake Hazards Program
+    in: USGS
+    url: https://www.usgs.gov/programs/earthquake-hazards
+open:
+  - tr: Doğrusal olmayan fay dinamiklerinde güvenilir kısa vadeli fiziksel öncüller bulunabilir mi?
+    en: Can reliable short-term physical precursors ever be identified in nonlinear fault dynamics?
+related: [yer-bilimleri, levha-tektonigi]

@@ -1,0 +1,52 @@
+id: yunan-mitolojisi
+parent: mitoloji
+type: tradition
+people: [Homeros, Hesiodos]
+title:
+  tr: Yunan mitolojisi ve kozmogonisi
+  en: Greek mythology and cosmogony
+summary:
+  tr: >-
+    Antik Yunan mitolojisi, evrenin Khaos'tan (boşluk/karmaşa) doğuşunu, Titanların düşüşünü ve Olimpos tanrılarının
+    egemenliğini anlatan sözlü ve yazılı gelenektir. Hesiodos'un *Theogonia*'sı ile Homeros'un *İlyada* ve
+    *Odysseia* destanları erken Yunan dünyasının temel metinleridir. Bu anlatılar zamanla Antik Yunan felsefesinin
+    (mitostan logosa geçiş tartışması) arka planını oluşturdu.
+  en: >-
+    Ancient Greek mythology is the oral and literary tradition recounting the emergence of the cosmos from Chaos, the
+    fall of the Titans, and the reign of the Olympian gods. Hesiod's Theogony and Homer's Iliad and Odyssey are its
+    foundational texts, forming the backdrop against which early Greek philosophy (the debated transition from mythos
+    to logos) emerged.
+technical:
+  tr: >-
+    Tarihsel ve filolojik araştırmalar, Yunan teogoni anlatılarının Yakın Doğu (Hitit/Hurri Kumarbi ve Babil Enuma Eliş)
+    ardışıklık mitleriyle yapısal paralellikler taşıdığını gösterir. Modern yorumcular mitleri yalnızca ilkel bilim
+    öncesi açıklamalar olarak değil; ritüel, toplumsal bellek ve alegorik düşünce biçimleri olarak inceler.
+  en: >-
+    Historical and philological scholarship shows structural parallels between Greek succession myths and Near Eastern
+    traditions (such as the Hittite–Hurrian Kumarbi cycle and Babylonian Enūma Eliš). Modern scholars interpret myths
+    not merely as pre-scientific explanations, but as vehicles of ritual, social memory and allegorical thought.
+claims:
+  - tr: Yunan kozmogonisi evrenin düzensiz ilk durumdan (Khaos) tanrısal kuşaklar aracılığıyla düzene geçişini anlatır.
+    en: Greek cosmogony describes the emergence of cosmic order from an initial unordered state (Chaos) through divine generations.
+    src: [hesiod-theogony, burkert1985]
+positions:
+  - who:
+      tr: Karşılaştırmalı mitoloji ve din tarihi
+      en: Comparative mythology and history of religions
+    tr: Yunan panteonu ve ardışıklık mitleri, Ege ve Yakın Doğu kültürleri arasındaki uzun süreli etkileşimin izlerini taşır.
+    en: The Greek pantheon and succession myths bear traces of long-standing cultural exchange across the Aegean and Near East.
+    src: [burkert1985]
+sources:
+  hesiod-theogony:
+    type: book
+    authors: Hesiod (trans. M. L. West)
+    title: Theogony and Works and Days
+    year: 1988
+    in: Oxford University Press
+  burkert1985:
+    type: book
+    authors: Burkert, W.
+    title: Greek Religion
+    year: 1985
+    in: Harvard University Press, Cambridge MA
+related: [mitoloji, yaratilis-anlatilari]

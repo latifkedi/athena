@@ -1,0 +1,60 @@
+id: selefiyye
+parent: kelam
+type: tradition
+people: [Ahmed b. Hanbel, İbn Teymiyye, İbn Kayyim el-Cevziyye]
+title:
+  tr: Selefiyye ve Ehl-i Hadis kelam eleştirisi
+  en: Salafiyya and the Ahl al-Ḥadīth critique of kalām
+summary:
+  tr: >-
+    Ehl-i Hadis ve Selefiyye, İslam itikadında kelam yöntemini ve felsefi tevili eleştirerek ilk üç neslin (selef-i
+    sâlihîn) anlayışına, Kur'an ve sahih sünnetin lafzî/zâhirî anlamına bağlı kalmayı savunan çizgidir. Eş'arîlik ve
+    Mâtürîdîlik kelam ilminde aklı savunma ve yorumlama aracı olarak kullanırken, Selefî çizgi kelamı bid'at görür;
+    sıfatlar konusunda "keyfiyetini sormaksızın" (bilâ-keyf) kabul ilkesini öne çıkarır.
+  en: >-
+    Ahl al-Ḥadīth and the Salafī tradition critique speculative theology (kalām) and philosophical allegory, advocating
+    adherence to the Qur'an, authentic Sunna, and the understanding of the first three generations (the pious
+    predecessors). While Ashʿarism and Māturīdism employ rational theology to defend and interpret creed, the Salafī
+    line rejects kalām as innovation and affirms divine attributes "without asking how" (bi-lā kayf).
+technical:
+  tr: >-
+    9. yüzyılda Ahmed b. Hanbel'in Mihne sürecindeki direnişiyle kurumsallaşan Ehl-i Hadis yaklaşımı, 14. yüzyılda
+    İbn Teymiyye tarafından mantık ve kelam eleştirisi (Der'ü teâruzi'l-akl ve'n-nakl) ile sistemleştirildi. İbn
+    Teymiyye, sahih aklın sahih nakille çelişmeyeceğini savunurken kelamcıların akıl-nakil çatışması varsayımını
+    reddeder. Karşıt kelam ekolleri ise bu tutumu teşbih/tecsîm riski açısından eleştirmiştir.
+  en: >-
+    Crystallised during Aḥmad ibn Ḥanbal's resistance in the 9th-century Miḥna, the Ahl al-Ḥadīth approach was
+    systematised in the 14th century by Ibn Taymiyya through a critique of Aristotelian logic and kalām. Ibn Taymiyya
+    argued that sound reason never contradicts authentic revelation, rejecting the kalām premise of conflict; rival
+    theologians in turn criticised this stance for risking anthropomorphism (tashbīh).
+claims:
+  - tr: İtikadi meselelerde felsefi kelam yorumları yerine Kur'an, sünnet ve selef anlayışı doğrudan esas alınmalıdır.
+    en: In matters of creed, the Qur'an, Sunna and understanding of the early generations should be followed directly without speculative kalām.
+    src: [tdv-selefiyye, tdv-ibn-teymiyye]
+positions:
+  - who:
+      tr: Selefiyye / Ehl-i Hadis
+      en: Salafiyya / Ahl al-Ḥadīth
+    tr: Allah'ın sıfatları teşbih ve ta'tîle (boşaltmaya) düşmeden olduğu gibi kabul edilir; kelam tartışmaları itikadı bulandırır.
+    en: Divine attributes are affirmed without anthropomorphism (tashbīh) or stripping away meaning (taʿṭīl); speculative kalām clouds creed.
+    src: [tdv-selefiyye]
+  - who:
+      tr: Eş'arî ve Mâtürîdî kelamı
+      en: Ashʿarī and Māturīdī kalām
+    tr: Akli istidlal ve mecazi tevil, tenzih ilkesini korumak ve inancı felsefi itirazlara karşı savunmak için gereklidir.
+    en: Rational argumentation and figurative interpretation (taʾwīl) are necessary to preserve divine transcendence and defend creed against philosophical objections.
+    src: [tdv-selefiyye]
+sources:
+  tdv-selefiyye:
+    type: encyclopedia
+    title: Selefiyye
+    in: TDV İslâm Ansiklopedisi
+    url: https://islamansiklopedisi.org.tr/selefiyye
+  tdv-ibn-teymiyye:
+    type: encyclopedia
+    title: İbn Teymiyye
+    in: TDV İslâm Ansiklopedisi
+    url: https://islamansiklopedisi.org.tr/ibn-teymiyye
+related: [maturidilik, mutezile, kelam]
+links:
+  - { to: mutezile, rel: opposes }
