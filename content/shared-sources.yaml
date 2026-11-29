@@ -1,23 +1,8 @@
-# Sources cited by many nodes. Cite them with an @ prefix, e.g. src: ['@planck2018']
+# Sources cited by many nodes. Cite them with an @ prefix, e.g. src: ['@cogitate2025']
 sep:
   type: encyclopedia
   title: Stanford Encyclopedia of Philosophy
   url: https://plato.stanford.edu/
-
-planck2018:
-  type: article
-  authors: Planck Collaboration
-  title: 'Planck 2018 results. VI. Cosmological parameters'
-  year: 2020
-  in: Astronomy & Astrophysics 641, A6
-  doi: 10.1051/0004-6361/201833910
-
-saliba2007:
-  type: book
-  authors: Saliba, G.
-  title: Islamic Science and the Making of the European Renaissance
-  year: 2007
-  in: MIT Press, Cambridge MA
 
 ussher1650:
   type: book
@@ -25,21 +10,6 @@ ussher1650:
   title: Annales Veteris Testamenti, a prima mundi origine deducti
   year: 1650
   in: London
-
-clowe2006:
-  type: article
-  authors: Clowe, D. et al.
-  title: A direct empirical proof of the existence of dark matter
-  year: 2006
-  in: The Astrophysical Journal Letters 648, L109–L113
-  doi: 10.1086/508162
-
-lavoisier1789:
-  type: book
-  authors: Lavoisier, A.-L.
-  title: Traité élémentaire de chimie
-  year: 1789
-  in: Cuchet, Paris
 
 cogitate2025:
   type: article

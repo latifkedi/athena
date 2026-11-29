@@ -56,11 +56,6 @@ evidence:
     tr: 740 süpernovalık JLA kataloğunun farklı bir istatistiksel yöntemle yeniden analizi, hızlanan genişlemenin kanıtının 3 sigmanın altında, yani "sınırda" kaldığını ileri sürdü.
     en: A re-analysis of the 740-supernova JLA catalogue with a different statistical method argued that the evidence for accelerating expansion is below 3 sigma, that is, "marginal".
     src: [nielsen2016]
-  - kind: critique
-    stance: against
-    tr: Bağımsız analizler, DESI DR2'deki dinamik karanlık enerji sinyalinin süpernova kataloglarındaki sistematik seçime ve veri setleri arasındaki gerilimlere duyarlı olabileceğini savundu.
-    en: Independent analyses argued that the dynamical dark energy signal in DESI DR2 may be sensitive to systematic choices across supernova catalogues and tensions between datasets.
-    src: [wangmota2025]
   - kind: statistical
     stance: for
     tr: Aynı veriler, süpernova özelliklerinin kırmızıya kaymayla değişimi hesaba katılarak incelendiğinde hızlanmanın lehine güçlü bir sonuç bulundu. Diğer kozmolojik verilerle birleştirildiğinde de hızlanma yüksek güvenle destekleniyor.
