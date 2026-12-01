@@ -525,6 +525,10 @@
       "snapshot": "https://web.archive.org/web/20260916024327/https://www.nature.com/articles/s41586-025-09413-0",
       "checked": "2026-09-27T22:18:18.559Z"
     },
+    "https://doi.org/10.1038/s41586-026-11247-3": {
+      "snapshot": "https://web.archive.org/web/20261124201213/https://www.nature.com/articles/s41586-026-11247-3",
+      "checked": "2026-12-01T22:42:48.274Z"
+    },
     "https://doi.org/10.1038/s41591-019-0375-9": {
       "snapshot": "https://web.archive.org/web/20261010032023/https://www.nature.com/articles/s41591-019-0375-9",
       "checked": "2026-11-01T11:21:20.887Z"
@@ -616,6 +620,10 @@
     "https://doi.org/10.1073/pnas.44.7.671": {
       "snapshot": "https://web.archive.org/web/20250710072115/https://www.pnas.org/doi/full/10.1073/pnas.44.7.671",
       "checked": "2026-09-27T21:19:07.208Z"
+    },
+    "https://doi.org/10.1073/pnas.87.24.9868": {
+      "snapshot": "https://web.archive.org/web/20261125152705/https://pnas.org/doi/full/10.1073/pnas.87.24.9868",
+      "checked": "2026-12-01T22:44:12.698Z"
     },
     "https://doi.org/10.1080/00031305.2016.1154108": {
       "snapshot": "https://web.archive.org/web/20250619034900/https://www.tandfonline.com/doi/full/10.1080/00031305.2016.1154108",
@@ -949,6 +957,10 @@
       "snapshot": "https://web.archive.org/web/20231205055350/https://anthrosource.onlinelibrary.wiley.com/doi/10.1525/aa.1947.49.4.02a00020",
       "checked": "2026-09-27T21:30:18.481Z"
     },
+    "https://doi.org/10.21111/jios.v3i2.79": {
+      "snapshot": "https://web.archive.org/web/20260516063129/https://ejournal.ciosunidagontor.com/index.php/jios/article/view/79",
+      "checked": "2026-12-01T22:44:19.063Z"
+    },
     "https://doi.org/10.2307/1930070": {
       "snapshot": "https://web.archive.org/web/20250531103832/https://esajournals.onlinelibrary.wiley.com/doi/10.2307/1930070",
       "checked": "2026-10-01T11:01:29.386Z"
@@ -1001,9 +1013,17 @@
       "snapshot": "https://web.archive.org/web/20260729070454/https://academic.oup.com/jimmunol/article/155/3/1151/8068613",
       "checked": "2026-09-27T21:52:31.531Z"
     },
+    "https://doi.org/10.46222/pharosjot.107.222": {
+      "snapshot": "https://web.archive.org/web/20260526150906/https://www.pharosjot.com/uploads/7/1/6/3/7163688/article_22_107_2__2026.pdf",
+      "checked": "2026-12-01T22:43:45.430Z"
+    },
     "https://doi.org/10.7326/M18-2101": {
       "snapshot": "https://web.archive.org/web/20260420090004/https://www.acpjournals.org/doi/10.7326/M18-2101",
       "checked": "2026-09-27T21:50:35.797Z"
+    },
+    "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_10/Hymn_129": {
+      "snapshot": "https://web.archive.org/web/20261201224453/https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_10/Hymn_129",
+      "checked": "2026-12-01T22:45:09.055Z"
     },
     "https://en.wikisource.org/wiki/The_Rig_Veda/Mandala_10/Hymn_129": {
       "snapshot": "https://web.archive.org/web/20231008071041/https://en.wikisource.org/wiki/The_Rig_Veda/Mandala_10/Hymn_129",
@@ -1280,6 +1300,10 @@
     "https://plato.stanford.edu/entries/mysticism/": {
       "snapshot": "https://web.archive.org/web/20260927225225/https://plato.stanford.edu/entries/mysticism/",
       "checked": "2026-09-27T22:52:40.935Z"
+    },
+    "https://plato.stanford.edu/entries/nietzsche/": {
+      "snapshot": "https://web.archive.org/web/20261201224524/https://plato.stanford.edu/entries/nietzsche/",
+      "checked": "2026-12-01T22:45:45.355Z"
     },
     "https://plato.stanford.edu/entries/occasionalism/": {
       "snapshot": "https://web.archive.org/web/20260927231617/https://plato.stanford.edu/entries/occasionalism/",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T03:34:37.520Z",
+  "generated": "2026-12-01T22:42:44.165Z",
   "branches": {
     "astronomi": [
       {
@@ -11,7 +11,7 @@
         "url": "https://doi.org/10.1103/nnlj-gyr2",
         "source": "Physical review. D/Physical review. D.",
         "category": "",
-        "cited": 153
+        "cited": 154
       },
       {
         "kind": "journal",
@@ -22,18 +22,18 @@
         "url": "https://doi.org/10.1103/x55b-1cfv",
         "source": "Physical review. D/Physical review. D.",
         "category": "",
-        "cited": 92
+        "cited": 93
       },
       {
         "kind": "journal",
         "via": "OpenAlex",
-        "title": "Little red dots as obscured little blue dots: A super-Eddington unification model",
-        "authors": "Piero Madau, R. Maiolino",
-        "date": "2026-10-01",
-        "url": "https://doi.org/10.1051/0004-6361/202659606",
+        "title": "Inside the cocoon: A comprehensive explanation of the spectra of little red dots",
+        "authors": "Albert Sneppen, Darach Watson, James Matthews et al.",
+        "date": "2026-11-03",
+        "url": "https://doi.org/10.1051/0004-6361/202662819",
         "source": "Astronomy and Astrophysics",
         "category": "",
-        "cited": 84
+        "cited": 85
       },
       {
         "kind": "journal",
@@ -49,17 +49,6 @@
       {
         "kind": "journal",
         "via": "OpenAlex",
-        "title": "Inside the cocoon: A comprehensive explanation of the spectra of little red dots",
-        "authors": "Albert Sneppen, D. Watson, James Matthews et al.",
-        "date": "2026-11-03",
-        "url": "https://doi.org/10.1051/0004-6361/202662819",
-        "source": "Astronomy and Astrophysics",
-        "category": "",
-        "cited": 82
-      },
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
         "title": "Evolving dark sector and the dark dimension scenario",
         "authors": "Alek Bedroya, Georges Obied, Cumrun Vafa et al.",
         "date": "2026-11-04",
@@ -69,78 +58,78 @@
         "cited": 72
       },
       {
+        "kind": "journal",
+        "via": "OpenAlex",
+        "title": "Union3.1: Reducing Systematics in Supernova Cosmology with Self-consistent Measurements of Host Galaxy Properties for 2000 Type Ia Supernovae",
+        "authors": "Taylor J. Hoyt, David Rubin, Greg Aldering et al.",
+        "date": "2026-11-18",
+        "url": "https://doi.org/10.3847/1538-4357/aeb099",
+        "source": "The Astrophysical Journal",
+        "category": "",
+        "cited": 55
+      },
+      {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "A comparison of two- and one-fluid dust solvers for dusty, supersonic turbulence",
-        "authors": "Narges Vadood, Terrence S. Tricco",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34910v1",
+        "title": "LAGO Detection of the January 2026 Forbush Decrease in Antarctica and Near the Tropic of Capricorn",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38093",
         "source": "arXiv",
         "category": "astro-ph"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "The Splash population confined to the Milky Way bar region",
-        "authors": "Aakash Pandey, Ortwin Gerhard",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34890v1",
+        "title": "The Cosmic Himalayas Extended Field (CHEF). I. A Multiwavelength Master Catalog Centered on an Extreme Quasar Concentration and Its Extended Environment",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38140",
         "source": "arXiv",
         "category": "astro-ph"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "The oxygen cold trap in protoplanetary discs",
-        "authors": "Peter Woitke",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34867v1",
+        "title": "LIGHTS. At the edge of Source Confusion with new ultra-deep optical imaging surveys: A modern view of the Olbers' paradox",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38146",
         "source": "arXiv",
         "category": "astro-ph"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Screening of New Abelian Long-Range Forces",
-        "authors": "Marco Costa, Andrey Shkerin, Ananda Thomlinson",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34838v1",
+        "title": "Extreme, but not impossible: Self-consistent stellar population models alleviate the implausibly efficient formation of a massive quiescent galaxy at $z=4.9$",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38147",
         "source": "arXiv",
         "category": "astro-ph"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Azimuth Pointing and Momentum Management for a Lightweight High-Altitude Balloon Payload",
-        "authors": "Yorgo Abou Haidar, James Richard Forbes, Andrew Higgins et al.",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34817v1",
+        "title": "Hunting arcsecond-scale dual and lensed quasars in wide-field surveys",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38152",
         "source": "arXiv",
         "category": "astro-ph"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Tipping the scales in Blue Jay: Dust energy balance overpredicts IR luminosity in galaxies at $z\\sim2$",
-        "authors": "Benjamin P. Collins, Sirio Belli, Letizia Bugiani et al.",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34802v1",
+        "title": "QUELLS: Detecting Strong-Lensing Echoes in Unresolved Quasar Light Curves",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38153",
         "source": "arXiv",
         "category": "astro-ph"
       }
     ],
     "bilisim": [
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
-        "title": "An open vision-language model for diverse medical applications",
-        "authors": "Andrew Sellergren, Sahar Kazemzadeh, Fereshteh Mahvar et al.",
-        "date": "2026-10-01",
-        "url": "https://doi.org/10.1038/s41591-026-04626-w",
-        "source": "Nature Medicine",
-        "category": "",
-        "cited": 1102
-      },
       {
         "kind": "journal",
         "via": "OpenAlex",
@@ -150,7 +139,18 @@
         "url": "https://doi.org/10.1145/3769676",
         "source": "ACM Transactions on Software Engineering and Methodology",
         "category": "",
-        "cited": 517
+        "cited": 521
+      },
+      {
+        "kind": "journal",
+        "via": "OpenAlex",
+        "title": "Rethinking On-Policy Distillation of Large Language Models: Phenomenology, Mechanism, and Recipe",
+        "authors": "Yaxuan Li, Yuxin Zuo, Bingxiang He et al.",
+        "date": "2026-11-01",
+        "url": "https://doi.org/10.48550/arxiv.2604.13016",
+        "source": "Transactions on machine learning research",
+        "category": "",
+        "cited": 387
       },
       {
         "kind": "journal",
@@ -161,7 +161,7 @@
         "url": "https://doi.org/10.1126/sciadv.aec1912",
         "source": "Science Advances",
         "category": "",
-        "cited": 300
+        "cited": 308
       },
       {
         "kind": "journal",
@@ -172,7 +172,7 @@
         "url": "https://doi.org/10.1145/3845797",
         "source": "ACM Computing Surveys",
         "category": "",
-        "cited": 243
+        "cited": 245
       },
       {
         "kind": "journal",
@@ -194,65 +194,65 @@
         "url": "https://doi.org/10.1145/3863973",
         "source": "ACM Computing Surveys",
         "category": "",
-        "cited": 201
+        "cited": 202
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Spectrum Adaptation of AI-Native Autoencoder Communications with Transfer Learning",
-        "authors": "Yalin E. Sagduyu, Tugba Erpek",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34942v1",
+        "title": "TextCanvasBench: A Comprehensive Benchmark for Complex and Long-Text Image Generation",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38066",
         "source": "arXiv",
         "category": "cs.AI"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Attack Policy Selection can Mislead Monitor Evaluators",
-        "authors": "Charlie Griffin, Oliver Makins, Asa Cooper Stickland et al.",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34934v1",
+        "title": "Monitoring Untrusted Cyber-Offense Agents: A Control Evaluation on Real-Vulnerability Reproduction Tasks",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38092",
         "source": "arXiv",
         "category": "cs.AI"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Diverse Alternative Reasoning Traces for Hard Math Problems",
-        "authors": "Lukas Aichberger, Adam Golinski, Arno Blaas et al.",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34928v1",
+        "title": "Beyond Group Size: The Spectral Geometry of Plackett-Luce Supervision",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38105",
         "source": "arXiv",
         "category": "cs.AI"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "$μ$-Bench: Benchmarking Multi-User Task Completion in Shared Interaction Voice Agents",
-        "authors": "Qihao Lin, Guanxu Chen, Shuhang Zheng et al.",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34920v1",
+        "title": "Weaving 3D Physics and Property Models on a Self-Improving Molecular Loom",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38107",
         "source": "arXiv",
         "category": "cs.AI"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Enhancing Maritime Domain Awareness using Latent Space Representations",
-        "authors": "Rikard Vinge, Miguel A. Belenguer-Plomer, Isabelle Wittmann et al.",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34899v1",
+        "title": "StateForge: Synthesizing Verifiable Long-Horizon Data for Tool-Using Agents via State-Change Supervision",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38108",
         "source": "arXiv",
         "category": "cs.AI"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Interpretable and Accurate Hybrid Decision Trees with Selective Case-Based Splits",
-        "authors": "Cristiano Landi, Alessio Cascione, Riccardo Guidotti",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34887v1",
+        "title": "Rethinking Decomposition: A Controlled Pilot Study of Agentic Text-to-SQL",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38183",
         "source": "arXiv",
         "category": "cs.AI"
       }
@@ -268,17 +268,6 @@
         "source": "Nature",
         "category": "",
         "cited": 48
-      },
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
-        "title": "Somatic epimutations cap genetic determinism in the human diploid chromatin epigenome",
-        "authors": "Mitchell Robert Vollger, Elliott G. Swanson, Shane J. Neph et al.",
-        "date": "2026-10-01",
-        "url": "https://doi.org/10.1016/j.cell.2026.09.034",
-        "source": "Cell",
-        "category": "",
-        "cited": 45
       },
       {
         "kind": "journal",
@@ -316,6 +305,17 @@
       {
         "kind": "journal",
         "via": "OpenAlex",
+        "title": "MapMyCells: High-performance mapping of cell-by-gene data to reference brain taxonomies",
+        "authors": "Scott F. Daniel, Changkyu Lee, Tyler S. Mollenkopf et al.",
+        "date": "2026-11-01",
+        "url": "https://doi.org/10.1016/j.crmeth.2026.101650",
+        "source": "Cell Reports Methods",
+        "category": "",
+        "cited": 37
+      },
+      {
+        "kind": "journal",
+        "via": "OpenAlex",
         "title": "Tangermeme: a toolkit for understanding cis-regulatory logic using deep learning models",
         "authors": "Jacob Matthew Schreiber",
         "date": "2026-10-08",
@@ -326,63 +326,63 @@
       },
       {
         "kind": "preprint",
-        "via": "bioRxiv",
-        "title": "Severity of Addiction-like Behaviors and Sex Distinctly Promote Oxycodone-Related Behaviors in Heterogeneous Stock Rats",
-        "authors": "Foroutani, S., Sneddon, E., Mosquera, J. et al.",
-        "date": "2026-11-25",
-        "url": "https://www.biorxiv.org/content/10.64898/2026.11.24.768451v1",
-        "source": "bioRxiv",
-        "category": "neuroscience"
+        "via": "arXiv",
+        "title": "A spatio-temporal hybrid approach for mathematical epidemiological metapopulation models: Combining stochastic ensemble simulations with moment-closure approximations",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.37989",
+        "source": "arXiv",
+        "category": "q-bio"
       },
       {
         "kind": "preprint",
-        "via": "bioRxiv",
-        "title": "Supplier-associated variation in motor performance and cerebrospinal fluid-contacting neuron anatomy in C57BL/6 mice",
-        "authors": "Luther, M. J., Stanchak, K. E., Perkel, D. J.",
-        "date": "2026-11-25",
-        "url": "https://www.biorxiv.org/content/10.64898/2026.11.24.769017v1",
-        "source": "bioRxiv",
-        "category": "neuroscience"
+        "via": "arXiv",
+        "title": "ChemGuard-MS: Decoupling Action Classification from Molecular Screening to Prevent Dual-Use Chemical Misuse in Language Models",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.37991",
+        "source": "arXiv",
+        "category": "q-bio"
       },
       {
         "kind": "preprint",
-        "via": "bioRxiv",
-        "title": "Sex differences in corticostriatal regulation of alcohol drinking following chronic intermittent alcohol exposure",
-        "authors": "Hewitt, K. A., Nicholson, S. E., Logan, D. et al.",
-        "date": "2026-11-25",
-        "url": "https://www.biorxiv.org/content/10.64898/2026.11.24.769022v1",
-        "source": "bioRxiv",
-        "category": "neuroscience"
+        "via": "arXiv",
+        "title": "Learning Interaction Kernels for Nonlocal Bacterial Growth Models",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.37992",
+        "source": "arXiv",
+        "category": "q-bio"
       },
       {
         "kind": "preprint",
-        "via": "bioRxiv",
-        "title": "Modelling mouse barrel cortex: from anatomical structure to cortical dynamics",
-        "authors": "Teska, A., Nguyen, T. J., Arnaudon, A. et al.",
-        "date": "2026-11-25",
-        "url": "https://www.biorxiv.org/content/10.64898/2026.11.24.768894v1",
-        "source": "bioRxiv",
-        "category": "neuroscience"
+        "via": "arXiv",
+        "title": "Select-then-Knock: Multi-Split Feature Selection for Compact Biomarker Nomination",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.37993",
+        "source": "arXiv",
+        "category": "q-bio"
       },
       {
         "kind": "preprint",
-        "via": "bioRxiv",
-        "title": "Mapping the invisible: Incidental spatial encoding through haptic exploration",
-        "authors": "Vlachou, M. E., Kasim, S., mouchnino, L. et al.",
-        "date": "2026-11-25",
-        "url": "https://www.biorxiv.org/content/10.64898/2026.11.24.768822v1",
-        "source": "bioRxiv",
-        "category": "neuroscience"
+        "via": "arXiv",
+        "title": "Mapping metabolic aging and disease-associated acceleration using an interpretable NMR-based clock",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.37996",
+        "source": "arXiv",
+        "category": "q-bio"
       },
       {
         "kind": "preprint",
-        "via": "bioRxiv",
-        "title": "Separating robust from fragile cell-type changes in spatial transcriptomics using screening label uncertainty to identify composition effects",
-        "authors": "Sakko, R., Ravi, S., Harris, H. E. et al.",
-        "date": "2026-11-25",
-        "url": "https://www.biorxiv.org/content/10.64898/2026.11.24.768995v1",
-        "source": "bioRxiv",
-        "category": "neuroscience"
+        "via": "arXiv",
+        "title": "Spatiotemporal Graph Contrastive Learning with Dual-Graph Regularized Sparse Canonical Correlation Analysis for Longitudinal Imaging-Multi-Omics Integration in Early Mild Cognitive Impairment",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38058",
+        "source": "arXiv",
+        "category": "q-bio"
       }
     ],
     "dilbilim": [
@@ -395,29 +395,7 @@
         "url": "https://doi.org/10.56201/jhsp.v10.no6.2024.pg195.222",
         "source": "JOURNAL OF HUMANITIES AND SOCIAL POLICY",
         "category": "",
-        "cited": 21
-      },
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
-        "title": "Mestring og trivsel hos elever med minoritetsbakgrunn i skoler der majoritetsspråklige elever er i flertall",
-        "authors": "Marie-Lisbet Amundsen, Per Einar Garmannslund",
-        "date": "2026-10-01",
-        "url": "https://doi.org/10.5617/ntl.13751",
-        "source": "Norsk tidsskrift for logopedi",
-        "category": "",
-        "cited": 13
-      },
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
-        "title": "Beyond the individual: A scoping review of passion in language education through ecological systems theory",
-        "authors": "Hui Chen, Lian Liu, Apisak Sukying",
-        "date": "2026-10-01",
-        "url": "https://doi.org/10.1016/j.actpsy.2026.107936",
-        "source": "Acta Psychologica",
-        "category": "",
-        "cited": 12
+        "cited": 26
       },
       {
         "kind": "journal",
@@ -428,7 +406,18 @@
         "url": "https://doi.org/10.56201/ijssmr.v10.no11.2024.pg.552.578",
         "source": "INTERNATIONAL JOURNAL OF SOCIAL SCIENCES AND MANAGEMENT RESEARCH",
         "category": "",
-        "cited": 11
+        "cited": 12
+      },
+      {
+        "kind": "journal",
+        "via": "OpenAlex",
+        "title": "Teaching Culture as a Dynamic Concept: What Pioneer Teachers Perceive Constitutes Culture Teaching in Foreign Language Education",
+        "authors": "Stef J. Siepel, Petrie J. A. C. van der Zanden, P.A.J.M. Coppen et al.",
+        "date": "2026-10-02",
+        "url": "https://doi.org/10.1177/13621688261487630",
+        "source": "Language Teaching Research",
+        "category": "",
+        "cited": 12
       },
       {
         "kind": "journal",
@@ -444,13 +433,24 @@
       {
         "kind": "journal",
         "via": "OpenAlex",
-        "title": "Teaching Culture as a Dynamic Concept: What Pioneer Teachers Perceive Constitutes Culture Teaching in Foreign Language Education",
-        "authors": "Stef J. Siepel, Petrie J. A. C. van der Zanden, P.A.J.M. Coppen et al.",
-        "date": "2026-10-02",
-        "url": "https://doi.org/10.1177/13621688261487630",
-        "source": "Language Teaching Research",
+        "title": "El aprendizaje del Español en el nivel Medio-Superior. Diagnóstico y propuestas",
+        "authors": "Agustín Rivero Franyutti",
+        "date": "2026-11-10",
+        "url": "https://doi.org/10.36857/resu.2010.156.3990",
+        "source": "Revista de la Educación Superior",
         "category": "",
-        "cited": 9
+        "cited": 8
+      },
+      {
+        "kind": "journal",
+        "via": "OpenAlex",
+        "title": "Eye Tracking–Based Cognitive Evaluation of Automatic Readability Assessment Methods",
+        "authors": "Keren Gruteke Klein, Shachar Frenkel, Omer Shubi et al.",
+        "date": "2026-10-23",
+        "url": "https://doi.org/10.1162/coli.a.649",
+        "source": "Computational Linguistics",
+        "category": "",
+        "cited": 8
       },
       {
         "kind": "journal",
@@ -527,60 +527,60 @@
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Tokenisation is not in APX",
-        "authors": "Violeta Kastreva, Philip Whittington, Dennis Komm et al.",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34938v1",
+        "title": "Time in the Residual Stream: How Language Models Encode Temporal Horizon",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.37970",
         "source": "arXiv",
         "category": "cs.CL"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Can image generation help visual reasoning? An empirical study",
-        "authors": "Xueyang Yu, Yifan Jing, Taiming Lu et al.",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34935v1",
+        "title": "Do Language Models Rethink After Retraction? Characterizing Belief Revision Under Support Withdrawal",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.37980",
         "source": "arXiv",
         "category": "cs.CL"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Diverse Alternative Reasoning Traces for Hard Math Problems",
-        "authors": "Lukas Aichberger, Adam Golinski, Arno Blaas et al.",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34928v1",
+        "title": "Undercurrent: Production-Grade Activation Probing for Live LLM Inference",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.37983",
         "source": "arXiv",
         "category": "cs.CL"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Mixture-of-Loops Transformer",
-        "authors": "Lianghui Zhu, Shijie Wang, Xinggang Wang et al.",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34923v1",
+        "title": "Interactions with large language models increase support for refugees",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.37984",
         "source": "arXiv",
         "category": "cs.CL"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "$μ$-Bench: Benchmarking Multi-User Task Completion in Shared Interaction Voice Agents",
-        "authors": "Qihao Lin, Guanxu Chen, Shuhang Zheng et al.",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34920v1",
+        "title": "Towards Test-Time Adaptation for Emergent Language under Complexity Shifts",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.37985",
         "source": "arXiv",
         "category": "cs.CL"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents",
-        "authors": "Han Huang, Yuchen Yan, Xingyu Wu et al.",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34852v1",
+        "title": "Shared Misses, Individual Extras: Multi-Model Agreement and Document Length in LLM-Based Policy Evidence Analysis",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38035",
         "source": "arXiv",
         "category": "cs.CL"
       }
@@ -607,17 +607,6 @@
         "source": "DINIKA Academic Journal of Islamic Studies",
         "category": "",
         "cited": 13
-      },
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
-        "title": "The Impact of Social Media Algorithms on Religious Belief Formation and Community Engagement",
-        "authors": "Ephraim Makuochukwu Ogugbuaja",
-        "date": "2026-09-30",
-        "url": "https://doi.org/10.56201/jhsp.vol.12.no1.2026.pg137.147",
-        "source": "JOURNAL OF HUMANITIES AND SOCIAL POLICY",
-        "category": "",
-        "cited": 8
       },
       {
         "kind": "journal",
@@ -655,6 +644,17 @@
       {
         "kind": "journal",
         "via": "OpenAlex",
+        "title": "Melanie L. Harris (ed.), ‘Preaching Black Earth: Sermons, Meditations, and Conversations on African American Environmental Justice and Ecowomanist Spirituality’",
+        "authors": "Elizabeth Ann Bartlett",
+        "date": "2026-11-30",
+        "url": "https://doi.org/10.1558/jsrnc.34756",
+        "source": "Journal for the Study of Religion Nature and Culture",
+        "category": "",
+        "cited": 2
+      },
+      {
+        "kind": "journal",
+        "via": "OpenAlex",
         "title": "Hüccetü’l-Kıraât Literatürüne Kronolojik ve Sistematik Bakış",
         "authors": "Recep Koyuncu",
         "date": "2025-12-15",
@@ -662,18 +662,6 @@
         "source": "Şırnak Üniversitesi İlahiyat Fakültesi Dergisi",
         "category": "",
         "cited": 6,
-        "lang": "tr"
-      },
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
-        "title": "Yapay Zeka ve Din: Bireysel Hayatta Yeni Bir Dönüşüm Senaryosu",
-        "authors": "Ali Kemal ACAR",
-        "date": "2025-11-30",
-        "url": "https://doi.org/10.33931/dergiabant.1738284",
-        "source": "Abant İzzet Baysal Üniversitesi İlahiyat Fakültesi Dergisi",
-        "category": "",
-        "cited": 5,
         "lang": "tr"
       },
       {
@@ -723,6 +711,18 @@
         "category": "",
         "cited": 4,
         "lang": "tr"
+      },
+      {
+        "kind": "journal",
+        "via": "OpenAlex",
+        "title": "Basra Tasavvuf Ekolünde İlk Tekke Bânîsi Sûfîler",
+        "authors": "Eyyup AKDAĞ",
+        "date": "2026-07-16",
+        "url": "https://doi.org/10.69576/ihya.1878821",
+        "source": "İhya uluslararası islam araştırmaları dergisi.",
+        "category": "",
+        "cited": 3,
+        "lang": "tr"
       }
     ],
     "enerji": [
@@ -762,6 +762,17 @@
       {
         "kind": "journal",
         "via": "OpenAlex",
+        "title": "Anaerobic co-digestion of sewage sludge and its pyrolysis condensate: Effects on methane production and persistent organic pollutant distribution",
+        "authors": "Gudny Øyre Flatabø, Thea Sauro Indrebø, Oda K. Svennevik et al.",
+        "date": "2026-11-25",
+        "url": "https://doi.org/10.1016/j.heliyon.2026.e45780",
+        "source": "Heliyon",
+        "category": "",
+        "cited": 5
+      },
+      {
+        "kind": "journal",
+        "via": "OpenAlex",
         "title": "AutoSAM: An agentic framework for automating SAM code input-deck construction with multi-modal retrieval augmented generation",
         "authors": "Zaid Abulawi, Zavier Ndum Ndum, Eric Cervi et al.",
         "date": "2026-11-20",
@@ -773,98 +784,76 @@
       {
         "kind": "journal",
         "via": "OpenAlex",
-        "title": "Reconstruction mediated lattice oxygen mechanism on hierarchical LDH/MOF nanoarrays for efficient oxygen evolution",
-        "authors": "Guohao Na, Mingpeng Chen, Yuewen Wu et al.",
-        "date": "2026-10-27",
-        "url": "https://doi.org/10.26599/nr.2026.94908945",
-        "source": "Nano Research",
-        "category": "",
-        "cited": 5
-      },
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
-        "title": "Loss Detection and Integrity Surveying in Liquefaction Header Systems: Flare Hunting, Attribution and Programme Design for Unintended Flow to Flare",
-        "authors": "Oghenekaro Ekelemu",
-        "date": "2026-10-19",
-        "url": "https://doi.org/10.56201/ijemt.vol.11.no8.2025.pg458.487",
-        "source": "INTERNATIONAL JOURNAL OF ENGINEERING AND MODERN TECHNOLOGY",
+        "title": "A reinforcement learning-based coordinated control strategy of multi-electrolyzer system for off-grid renewable energy considering safety operation",
+        "authors": "Zeyu Chen, Yaolong Bo, Yanghong Xia et al.",
+        "date": "2026-10-28",
+        "url": "https://doi.org/10.1016/j.apenergy.2026.129170",
+        "source": "Applied Energy",
         "category": "",
         "cited": 5
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Plasma transport by carrier electrons: Nernst advection beyond the heat-flow analogy due to kinetic stress",
-        "authors": "C. A. Walsh",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34766v1",
+        "title": "Physics-Informed Neural Networks with Adaptive Kernel Correction for Solving Ill-Posed Fredholm Equations",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38198",
         "source": "arXiv",
         "category": "physics.plasm-ph"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "A 2D fluid model in BOUT++/Hermes-3 for simulating detached divertor plasmas in tokamaks",
-        "authors": "Malamas Tsagkaridis, Ben Dudson, Mike Kryjak et al.",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34717v1",
+        "title": "Free-Boundary Multi-Fluid Tokamak Equilibria with Toroidal Rotation and Species Separation",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38335",
         "source": "arXiv",
         "category": "physics.plasm-ph"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Uphill Diffusion in Yukawa Plasmas",
-        "authors": "Matt E. Caplan, Evan B. Bauer, Mohammed Bettioua",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34459v1",
+        "title": "Seeing through plasmoids: the hidden Petschek structure of fast magnetic reconnection",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.39037",
         "source": "arXiv",
         "category": "physics.plasm-ph"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Formation of Electron Velocity Distribution Functions at low-\\{beta} Quasi-Perpendicular Shocks From Physical-Mass-Ratio PIC Simulations",
-        "authors": "Zhoufan Mu, Yao Chen, Hao Ning et al.",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.33989v1",
+        "title": "Scalable Solvers for Implicit Eulerian Models of Magnetized Plasmas",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.40181",
         "source": "arXiv",
         "category": "physics.plasm-ph"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Speckle renewal, not bandwidth alone, mitigates kinetic Raman scattering at moderate bandwidth",
-        "authors": "P. -E Masson-Laborde, G Bouchard, R Capdessus et al.",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.33971v1",
+        "title": "On the kinetic continuous spectrum in toroidal plasmas",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.40557",
         "source": "arXiv",
         "category": "physics.plasm-ph"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Global self-organisation via driven interchange turbulence in a hard-core Z-pinch",
-        "authors": "Jonathan Squire, Christopher Hill, Laoisa Huckle",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.33618v1",
+        "title": "Efficient Single-Stage Stellarator Optimization via a Modified Alternating Direction Method of Multipliers",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.40936",
         "source": "arXiv",
         "category": "physics.plasm-ph"
       }
     ],
     "felsefe": [
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
-        "title": "The trans-cultural geometry of liberation: convergent topologies across independent soteriological traditions Article I of III: the comparative anatomy of liberation structures",
-        "authors": "Swapan Samanta",
-        "date": "2026-09-30",
-        "url": "https://doi.org/10.3389/fpsyg.2026.1871395",
-        "source": "Frontiers in Psychology",
-        "category": "",
-        "cited": 9
-      },
       {
         "kind": "journal",
         "via": "OpenAlex",
@@ -875,6 +864,17 @@
         "source": "Philosophers Imprint",
         "category": "",
         "cited": 8
+      },
+      {
+        "kind": "journal",
+        "via": "OpenAlex",
+        "title": "Cognitive Psychiatry and the epistemology of the internal frame of reference: From inertia and co-praxization to a critique of the mathematization and objectalization of Psychiatry",
+        "authors": "Giovanna Azevedo Rodrigues, Marcelo Eduardo Caixeta",
+        "date": "2026-10-22",
+        "url": "https://doi.org/10.33448/rsd-v15i10.51910",
+        "source": "Research Society and Development",
+        "category": "",
+        "cited": 7
       },
       {
         "kind": "journal",
@@ -890,35 +890,35 @@
       {
         "kind": "journal",
         "via": "OpenAlex",
-        "title": "Althusser against functionalism. Towards the concept of ‘overinterpellation’",
-        "authors": "Stefano Pippa",
-        "date": "2026-11-24",
-        "url": "https://doi.org/10.15517/revfil.2020.16912",
-        "source": "Revista de Filosofía de la Universidad de Costa Rica",
-        "category": "",
-        "cited": 6
-      },
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
-        "title": "Cognitive Psychiatry and the epistemology of the internal frame of reference: From inertia and co-praxization to a critique of the mathematization and objectalization of Psychiatry",
-        "authors": "Giovanna Azevedo Rodrigues, Marcelo Eduardo Caixeta",
-        "date": "2026-10-22",
-        "url": "https://doi.org/10.33448/rsd-v15i10.51910",
-        "source": "Research Society and Development",
-        "category": "",
-        "cited": 6
-      },
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
         "title": "From possession conditions to the genesis of concepts: Peacocke and Cognitive Psychiatry",
         "authors": "Giovanna Azevedo Rodrigues, Marcelo Eduardo Caixeta",
         "date": "2026-10-18",
         "url": "https://doi.org/10.33448/rsd-v15i10.51850",
         "source": "Research Society and Development",
         "category": "",
-        "cited": 6
+        "cited": 7
+      },
+      {
+        "kind": "journal",
+        "via": "OpenAlex",
+        "title": "Cognitive Psychiatry and the genesis of knowledge: From Meno’s paradox to cosmogenetic analyticity",
+        "authors": "Giovanna Azevedo Rodrigues, Marcelo Eduardo Caixeta",
+        "date": "2026-10-17",
+        "url": "https://doi.org/10.33448/rsd-v15i10.51849",
+        "source": "Research Society and Development",
+        "category": "",
+        "cited": 7
+      },
+      {
+        "kind": "journal",
+        "via": "OpenAlex",
+        "title": "Cognitive Psychiatry and the processual refoundation of epistemology: Logos, concept, word, proposition and truth from Plato to analytic philosophy",
+        "authors": "Giovanna Azevedo Rodrigues, Marcelo Eduardo Caixeta",
+        "date": "2026-10-09",
+        "url": "https://doi.org/10.33448/rsd-v15i10.51800",
+        "source": "Research Society and Development",
+        "category": "",
+        "cited": 7
       },
       {
         "kind": "journal",
@@ -942,6 +942,18 @@
         "source": "Sakarya Universitesi Ilahiyat Fakultesi dergisi/Sakarya Üniversitesi İlahiyat Fakültesi dergisi",
         "category": "",
         "cited": 3,
+        "lang": "tr"
+      },
+      {
+        "kind": "journal",
+        "via": "OpenAlex",
+        "title": "Bir Kimliğin İzini Sürmek: Üniversite Öğrencilerinin İlahiyatçı Kavramına İlişkin Metaforik Algıları",
+        "authors": "Münir Ecer",
+        "date": "2026-04-30",
+        "url": "https://doi.org/10.29288/ilted.1822908",
+        "source": "İlahiyat Tetkikleri Dergisi",
+        "category": "",
+        "cited": 2,
         "lang": "tr"
       },
       {
@@ -979,18 +991,6 @@
         "category": "",
         "cited": 2,
         "lang": "tr"
-      },
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
-        "title": "Transhümanizm Bağlamında Gerçekleştirilen Eğitim Makalelerinin Serüveni",
-        "authors": "Gökmen GÜNEŞ, Muhammed Zeki Güz, Orhan Aktaş et al.",
-        "date": "2025-12-01",
-        "url": "https://doi.org/10.47157/jietp.1667349",
-        "source": "Journal of Interdisciplinary Education Theory and Practice",
-        "category": "",
-        "cited": 2,
-        "lang": "tr"
       }
     ],
     "fizik": [
@@ -1003,7 +1003,7 @@
         "url": "https://doi.org/10.1103/nnlj-gyr2",
         "source": "Physical review. D/Physical review. D.",
         "category": "",
-        "cited": 153
+        "cited": 154
       },
       {
         "kind": "journal",
@@ -1014,7 +1014,7 @@
         "url": "https://doi.org/10.1103/jt5n-1x37",
         "source": "Reviews of Modern Physics",
         "category": "",
-        "cited": 123
+        "cited": 124
       },
       {
         "kind": "journal",
@@ -1025,7 +1025,7 @@
         "url": "https://doi.org/10.1103/4121-2r9z",
         "source": "Physical Review Letters",
         "category": "",
-        "cited": 122
+        "cited": 123
       },
       {
         "kind": "journal",
@@ -1036,7 +1036,7 @@
         "url": "https://doi.org/10.21468/scipostphys.21.5.119",
         "source": "SciPost Physics",
         "category": "",
-        "cited": 116
+        "cited": 117
       },
       {
         "kind": "journal",
@@ -1058,65 +1058,65 @@
         "url": "https://doi.org/10.1103/x55b-1cfv",
         "source": "Physical review. D/Physical review. D.",
         "category": "",
-        "cited": 92
+        "cited": 93
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "KEBBABS: Kilometric Enhanced Balloon-Baseline for Axion Birefringence Search",
-        "authors": "Tommaso Feri, Silvia Gasparotto",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34927v1",
+        "title": "Primordial structure from Higgs fluctuations in unimodular gravity",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.37994",
         "source": "arXiv",
         "category": "hep-ph"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Massive Triangle in Cosmological Correlator beyond Conformal Coupling",
-        "authors": "Taushif Ahmed, Syed Mehedi Hasan",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34892v1",
+        "title": "Magnetized Dense Matter in the Nambu-Jona-Lasinio Model and Its Applications to Compact Stars",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38078",
         "source": "arXiv",
         "category": "hep-ph"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "The Look-Elsewhere Effect in Searches for New Physics: from Classical Methods to Machine Learning",
-        "authors": "Gaia Grosso, Sergio Rodriguez-Benitez, Louis Lyons",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34888v1",
+        "title": "Expanding the Polyakov Linear-Sigma Model through Supersymmetric Degrees of Freedom: Incorporation of Squarks and Sgluons and Their Thermodynamic, Chiral, and Deconfinement Signatures",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38095",
         "source": "arXiv",
         "category": "hep-ph"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Time-weighted energy correlators are infrared unsafe in gauge theories",
-        "authors": "Siqing Yu",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34886v1",
+        "title": "Sensitivity of Jet Multiplicity to J/psi Production Channels at RHIC",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38101",
         "source": "arXiv",
         "category": "hep-ph"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Probing the CKM Origin of CP Violation with Paramagnetic EDMs and Rare Kaon Decays",
-        "authors": "Giancarlo D'Ambrosio, Luca Di Luzio",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34856v1",
+        "title": "Heavy-flavor energy correlators and transverse-momentum projections in forward proton-nucleus collisions",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38117",
         "source": "arXiv",
         "category": "hep-ph"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Screening of New Abelian Long-Range Forces",
-        "authors": "Marco Costa, Andrey Shkerin, Ananda Thomlinson",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34838v1",
+        "title": "Quark Mass Dependence in Gauge Theory Bootstrap",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38124",
         "source": "arXiv",
         "category": "hep-ph"
       }
@@ -1131,7 +1131,7 @@
         "url": "https://doi.org/10.56201/wjimt.v8.no6.2024.pg185.203",
         "source": "WORLD JOURNAL OF INNOVATION AND MODERN TECHNOLOGY",
         "category": "",
-        "cited": 29
+        "cited": 30
       },
       {
         "kind": "journal",
@@ -1147,17 +1147,6 @@
       {
         "kind": "journal",
         "via": "OpenAlex",
-        "title": "Constructing AI-Enabled Compliance Automation Models for Real-Time Regulatory Reporting in Energy Systems",
-        "authors": "Ebimor Yinka Gbabo",
-        "date": "2026-10-01",
-        "url": "https://doi.org/10.56201/wjimt.v9.no6.2025.pg27.39",
-        "source": "WORLD JOURNAL OF INNOVATION AND MODERN TECHNOLOGY",
-        "category": "",
-        "cited": 22
-      },
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
         "title": "The Effects of Target Characteristics on Public Support for Hate Speech Laws",
         "authors": "Jesper Sommer Rasmussen",
         "date": "2026-11-01",
@@ -1165,6 +1154,17 @@
         "source": "Political Communication",
         "category": "",
         "cited": 18
+      },
+      {
+        "kind": "journal",
+        "via": "OpenAlex",
+        "title": "How to Count AIs: Individuation and Liability for AI Agents",
+        "authors": "Yonathan A. Arbel, Simon Goldstein, Peter Salib",
+        "date": "2026-11-30",
+        "url": "https://doi.org/10.70167/waig1033",
+        "source": "Boston College Law Review",
+        "category": "",
+        "cited": 17
       },
       {
         "kind": "journal",
@@ -1263,76 +1263,65 @@
       {
         "kind": "preprint",
         "via": "SocArXiv",
-        "title": "Unequal Returns of Education on Functional Limitation and Stroke Risk Among Older Adults in England and the United States",
-        "authors": "Kimson Johnson, Shane D. Burns",
-        "date": "2026-11-28",
-        "url": "https://osf.io/preprints/socarxiv/umzsk_v1/",
+        "title": "Bayesian Statistical Models for Item Count Data",
+        "authors": "Betsy Alafoginis, Michael S. Rendall, Heide Jackson et al.",
+        "date": "2026-12-01",
+        "url": "https://osf.io/preprints/socarxiv/fh5k6_v1/",
         "source": "SocArXiv",
         "category": ""
       },
       {
         "kind": "preprint",
         "via": "SocArXiv",
-        "title": "Rhetoric and Reality in South-South Cooperation: A NeST-Based Evaluation of Brazilian Educational Initiatives",
-        "authors": "CONCEPTA MCMANUS, Abilio Afonso Baeta Neves, Felipe Pimentel et al.",
-        "date": "2026-11-28",
-        "url": "https://osf.io/preprints/socarxiv/f2ds5_v1/",
+        "title": "Estimating Endorsement of Sovereignty-Related Statements in Japan: A List Experiment",
+        "authors": "Takeru Eto",
+        "date": "2026-12-01",
+        "url": "https://osf.io/preprints/socarxiv/nzbq3_v2/",
         "source": "SocArXiv",
         "category": ""
       },
       {
         "kind": "preprint",
         "via": "SocArXiv",
-        "title": "Under what conditions does complexity become unmanageable? A capacity threshold for megaprojects",
-        "authors": "Matthias Huemmer",
-        "date": "2026-11-28",
-        "url": "https://osf.io/preprints/socarxiv/b5wku_v2/",
+        "title": "Towards Operationalization of the Macro-Mythological Dimensions of Digitally-Mediated Communication: The Discourse-Mythocritical Model and the Linguistic Markers of Myth",
+        "authors": "Teodora-Elena Grapă",
+        "date": "2026-12-01",
+        "url": "https://osf.io/preprints/socarxiv/3wxj6_v1/",
         "source": "SocArXiv",
         "category": ""
       },
       {
         "kind": "preprint",
         "via": "SocArXiv",
-        "title": "Continuity on the Land: Territorial Occupancy, Administrative Reclassification, and Living Kinship of the Atakapa-Ishak Nation, 1760–2026",
-        "authors": "Clayton Antwan Williams",
-        "date": "2026-11-28",
-        "url": "https://osf.io/preprints/socarxiv/4vgk7_v1/",
+        "title": "Enhancing the effectiveness of a public enterprise in responding to a changing South Korean society: Improving the organizational project management capability of Gyeonggi Urban Innovation Corporation, South Korea",
+        "authors": "Seungsik Kim",
+        "date": "2026-12-01",
+        "url": "https://osf.io/preprints/socarxiv/6wf9n_v1/",
         "source": "SocArXiv",
         "category": ""
       },
       {
         "kind": "preprint",
         "via": "SocArXiv",
-        "title": "Unintentional Fall Deaths Among Adults Aged 65 and Older in the United States: State Variation in 2023 and National Trends Through 2024",
-        "authors": "Moe Kahok",
-        "date": "2026-11-28",
-        "url": "https://osf.io/preprints/socarxiv/xpejg_v1/",
+        "title": "The First Republic and the Crisis of Nation-Building in Post-Independence Nigeria",
+        "authors": "Olugbemi Eyiowuawi Joseph",
+        "date": "2026-12-01",
+        "url": "https://osf.io/preprints/socarxiv/v9ctr_v1/",
         "source": "SocArXiv",
         "category": ""
       },
       {
         "kind": "preprint",
         "via": "SocArXiv",
-        "title": "Estimating the Size and Selectivity of Emigration from Russia in 2022–2023",
-        "authors": "Alexey Bessudnov",
-        "date": "2026-11-28",
-        "url": "https://osf.io/preprints/socarxiv/yvjf6_v1/",
+        "title": "Cross-language friendship deficits, migration sentiment and radical right support in Great Britain",
+        "authors": "Matt Mason, Francisco Rowe",
+        "date": "2026-12-01",
+        "url": "https://osf.io/preprints/socarxiv/ntdq9_v2/",
         "source": "SocArXiv",
         "category": ""
       }
     ],
     "ilk-bilgiler": [
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
-        "title": "THE IMPACT OF TOURISM DEVELOPMENT DIMENSIONS ON THE EFFECTIVENESS OF CONSERVING MARINE CULTURAL HERITAGE IN THANH HOA PROVINCE, VIETNAM",
-        "authors": "Nguyen Hung, Vu Van TUYEN",
-        "date": "2026-09-30",
-        "url": "https://doi.org/10.30892/gtg.67326-1838",
-        "source": "GeoJournal of Tourism and Geosites",
-        "category": "",
-        "cited": 9
-      },
       {
         "kind": "journal",
         "via": "OpenAlex",
@@ -1380,13 +1369,24 @@
       {
         "kind": "journal",
         "via": "OpenAlex",
-        "title": "The Arch-I-Scan Project's Public Engagement Strategies and Successes",
-        "authors": "Victoria Szafara",
-        "date": "2026-10-01",
-        "url": "https://doi.org/10.11141/ia.74.6",
-        "source": "Internet Archaeology",
+        "title": "Najstarsze relikty kościoła Św. Trójcy oraz kaplicy grobowej Pileckich odkryte przed zachodnią elewacją kościoła Dominikanów w Krakowie",
+        "authors": "Waldemar Niewalda, Halina Rojkowska",
+        "date": "2026-11-09",
+        "url": "https://doi.org/10.32030/krzy.2012.20",
+        "source": "Krzysztofory Zeszyty Naukowe Muzeum Historycznego Miasta Krakowa",
         "category": "",
-        "cited": 4
+        "cited": 3
+      },
+      {
+        "kind": "journal",
+        "via": "OpenAlex",
+        "title": "Fazy budowy kościoła Mariackiego. Modele rekonstrukcyjne dla Muzeum Historycznego Miasta Krakowa",
+        "authors": "Tomasz Węcławowicz",
+        "date": "2026-10-29",
+        "url": "https://doi.org/10.32030/krzy.2010.02.04",
+        "source": "Krzysztofory Zeszyty Naukowe Muzeum Historycznego Miasta Krakowa",
+        "category": "",
+        "cited": 3
       },
       {
         "kind": "journal",
@@ -1427,6 +1427,18 @@
       {
         "kind": "journal",
         "via": "OpenAlex",
+        "title": "GÜMÜŞHANE İLİ KÜLTÜREL MİRASI: SARIÇİÇEK KÖY ODALARI",
+        "authors": "Ayşegül ÇELENK, Şule Sinem Sürdem",
+        "date": "2025-12-31",
+        "url": "https://doi.org/10.31765/karen.1650080",
+        "source": "Karadeniz Araştırmaları Enstitüsü Dergisi",
+        "category": "",
+        "cited": 3,
+        "lang": "tr"
+      },
+      {
+        "kind": "journal",
+        "via": "OpenAlex",
         "title": "Side Doğu Nekropol Üretim Alanları: Seramik Buluntular ve Kullanım Evrelerine Dair Ön Değerlendirmeler",
         "authors": "Serap Akca, Dilek Şen",
         "date": "2025-12-30",
@@ -1444,18 +1456,6 @@
         "date": "2026-08-18",
         "url": "https://doi.org/10.35674/kent.1904797",
         "source": "Kent Akademisi",
-        "category": "",
-        "cited": 2,
-        "lang": "tr"
-      },
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
-        "title": "Kentleşme Olgusu Üzerine Bir Değerlendirme: Sintaşta-Petrovka Örneği ve İç Batı Anadolu Karşılaştırması",
-        "authors": "Okan Sezer",
-        "date": "2026-06-30",
-        "url": "https://doi.org/10.22520/tubaar.1720633",
-        "source": "Türkiye Bilimler Akademisi Arkeoloji Dergisi",
         "category": "",
         "cited": 2,
         "lang": "tr"
@@ -1512,7 +1512,7 @@
         "title": "Islamic Education Internalisasi Nilai Kekhalifahan dalam Pengelolaan Lingkungan: Perspektif Teologi Islam terhadap Keadilan Ekologis: Internalization of the Values of Khalīfah (Stewardship) in Environmental Management: An Islamic Theological Perspective on Ecological Justice",
         "authors": "Luthfia Hanifatus Saiyidah, Imam Syafii, Baharudin et al.",
         "date": "2026-01-06",
-        "url": "https://doi.org/10.23969/jp.v10i04.34718",
+        "url": "https://journal.unpas.ac.id/index.php/pendas/article/view/34718",
         "source": "Pendas Jurnal Ilmiah Pendidikan Dasar",
         "category": "",
         "cited": 4
@@ -1627,17 +1627,6 @@
       {
         "kind": "journal",
         "via": "OpenAlex",
-        "title": "Owl-inspired dual-ended asymmetric lithium niobate tuning fork for high-sensitivity dual-gas laser spectroscopic sensing",
-        "authors": "botao liu, Guowei Han, Ying He et al.",
-        "date": "2026-09-30",
-        "url": "https://doi.org/10.1364/prj.609154",
-        "source": "Photonics Research",
-        "category": "",
-        "cited": 15
-      },
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
         "title": "Single-nucleus proteomics reveals proteins regulating LPS-induced nucleocytoplasmic transport in macrophages",
         "authors": "Jason Derks, Tobias Jonson, Andrew Leduc et al.",
         "date": "2026-11-24",
@@ -1655,7 +1644,7 @@
         "url": "https://doi.org/10.1021/acscentsci.6c01143",
         "source": "ACS Central Science",
         "category": "",
-        "cited": 12
+        "cited": 13
       },
       {
         "kind": "journal",
@@ -1669,64 +1658,75 @@
         "cited": 11
       },
       {
-        "kind": "preprint",
-        "via": "ChemRxiv",
-        "title": "Automated error assessment for density functional theory calculations of hydrocarbons",
-        "authors": "Jiaqiang Wen, Stefan Kurth, Mattia Salomone et al.",
-        "date": "2026-11-27",
-        "url": "https://doi.org/10.26434/chemrxiv.15012909/v1",
-        "source": "ChemRxiv",
-        "category": ""
+        "kind": "journal",
+        "via": "OpenAlex",
+        "title": "Características físicas y antioxidantes de semillas y productos de mostaza negra (Brassica nigra) y amarilla (Brassica alba)",
+        "authors": "Beatriz Mejía-Garibay, José Ángel Guerrero-Beltrán, Enrique Palou et al.",
+        "date": "2026-10-28",
+        "url": "https://doi.org/10.37527/2015.65.2.008",
+        "source": "Archivos Latinoamericanos de Nutrición",
+        "category": "",
+        "cited": 11
       },
       {
         "kind": "preprint",
-        "via": "ChemRxiv",
-        "title": "Bimolecular 1,3-Difunctionalization of m-Arynes with Ethynylbenziodoxoles",
-        "authors": "Yanchuang Zhao, Kazunori Miyamoto, Masanobu Uchiyama et al.",
-        "date": "2026-11-27",
-        "url": "https://doi.org/10.26434/chemrxiv.15012908/v1",
-        "source": "ChemRxiv",
-        "category": ""
+        "via": "arXiv",
+        "title": "Prediction targets and surrogate models for active learning of spinel oxygen carriers",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38088",
+        "source": "arXiv",
+        "category": "physics.chem-ph"
       },
       {
         "kind": "preprint",
-        "via": "ChemRxiv",
-        "title": "CP2Ksol: A Poisson–Boltzmann Implicit Electrolyte for Constant-Potential and Hybrid-Solvent Simulations in CP2K",
-        "authors": "Leshen Zhang, Yong Rui Poh, Anastassia N. Alexandrova",
-        "date": "2026-11-27",
-        "url": "https://doi.org/10.26434/chemrxiv.15012907/v1",
-        "source": "ChemRxiv",
-        "category": ""
+        "via": "arXiv",
+        "title": "Agentic Construction of Aqueous Transition States",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38099",
+        "source": "arXiv",
+        "category": "physics.chem-ph"
       },
       {
         "kind": "preprint",
-        "via": "ChemRxiv",
-        "title": "Differentiable Coarse-Graining of Phase Equilibria: Learning a Crystallizable Water Model",
-        "authors": "Zhenghao Wu",
-        "date": "2026-11-27",
-        "url": "https://doi.org/10.26434/chemrxiv.15012906/v1",
-        "source": "ChemRxiv",
-        "category": ""
+        "via": "arXiv",
+        "title": "Helicity of Stationary Chiral Molecules",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38149",
+        "source": "arXiv",
+        "category": "physics.chem-ph"
       },
       {
         "kind": "preprint",
-        "via": "ChemRxiv",
-        "title": "Hierarchical symmetry breaking in bilateral paper wasp forewings: vibrational circular dichroism reveals hidden chirality upon folding",
-        "authors": "Hisako Sato, Jun Yoshida, Sayako Inoué et al.",
-        "date": "2026-11-27",
-        "url": "https://doi.org/10.26434/chemrxiv.15012905/v1",
-        "source": "ChemRxiv",
-        "category": ""
+        "via": "arXiv",
+        "title": "Learning to SHINE: Semiempirical Hamiltonians Informed by Machine-Learned Neighborhood Environments for Excited States",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38322",
+        "source": "arXiv",
+        "category": "physics.chem-ph"
       },
       {
         "kind": "preprint",
-        "via": "ChemRxiv",
-        "title": "Self-assembly of monovalent anion pillared metal-organic frameworks: linker functionalization matters",
-        "authors": "Martina Bucci, Matous Kloda, Jan Demel et al.",
-        "date": "2026-11-27",
-        "url": "https://doi.org/10.26434/chemrxiv.15012904/v1",
-        "source": "ChemRxiv",
-        "category": ""
+        "via": "arXiv",
+        "title": "Mechanistic Modeling of mRNA Precipitation in Batch and Continuous Operation via Population Balance Models (PBMs)",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38367",
+        "source": "arXiv",
+        "category": "physics.chem-ph"
+      },
+      {
+        "kind": "preprint",
+        "via": "arXiv",
+        "title": "Rank-adaptive basis-update and Galerkin solvers for the random phase approximation and coupled-cluster theory",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38569",
+        "source": "arXiv",
+        "category": "physics.chem-ph"
       }
     ],
     "matematik": [
@@ -1739,7 +1739,7 @@
         "url": "https://doi.org/10.1007/s41549-026-00137-2",
         "source": "Journal of Business Cycle Research",
         "category": "",
-        "cited": 1337
+        "cited": 1347
       },
       {
         "kind": "journal",
@@ -1777,82 +1777,82 @@
       {
         "kind": "journal",
         "via": "OpenAlex",
-        "title": "Differentiable Programming for Differential Equations: A Review",
-        "authors": "Facundo Sapienza, Jordi Bolíbar, Frank Schäfer et al.",
-        "date": "2026-11-12",
-        "url": "https://doi.org/10.1137/24m1669062",
-        "source": "SIAM Review",
+        "title": "A causal inference framework for spatial confounding",
+        "authors": "Brian Gilbert, Abhirup Datta, Joan A. Casey et al.",
+        "date": "2026-11-30",
+        "url": "https://doi.org/10.1093/jrsssa/qnag126",
+        "source": "Journal of the Royal Statistical Society Series A (Statistics in Society)",
         "category": "",
-        "cited": 63
+        "cited": 67
       },
       {
         "kind": "journal",
         "via": "OpenAlex",
-        "title": "Deep Learning for Individual Heterogeneity*",
-        "authors": "Max H. Farrell, Tengyuan Liang, Sanjog Misra",
-        "date": "2026-11-20",
-        "url": "https://doi.org/10.1080/01621459.2026.2763634",
-        "source": "Journal of the American Statistical Association",
+        "title": "Skeins on branes",
+        "authors": "Tobias Ekholm, Vivek Shende",
+        "date": "2026-11-30",
+        "url": "https://doi.org/10.5802/pmihes.30",
+        "source": "Publications mathématiques de l IHÉS",
         "category": "",
-        "cited": 60
+        "cited": 66
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Invariance of log plurigenera in families of compact Kähler manifolds",
-        "authors": "Zhengyu Hu, Kefeng Liu",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34933v1",
+        "title": "Statistical Fixed-Point Approximation and Cluster Dynamics in Fuzzy Partial Metric Spaces",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.37978",
         "source": "arXiv",
         "category": "math"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "An algebraic quantization of gravity from the null cone",
-        "authors": "Venkatesa Chandrasekaran",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34924v1",
+        "title": "Hallucination detection in retrieval-augmented language models by Z-number evidence fusion on concept networks",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.37979",
         "source": "arXiv",
         "category": "math"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Vacuum correlation measures as CFT partition functions",
-        "authors": "Hewei Frederic Jia",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34922v1",
+        "title": "The rational Picard group of simple Hurwitz spaces",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.37988",
         "source": "arXiv",
         "category": "math"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Monoidal analog of cluster-tilting theory and monoidal reachability of acyclic cluster algebras",
-        "authors": "Heizo Sakamoto",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34918v1",
+        "title": "Improving the Round Taylor Method and an automatic procedure to solve ODEs with polynomial vector fields",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.37990",
         "source": "arXiv",
         "category": "math"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Sums of Kloosterman fractions and applications",
-        "authors": "Alexandru Pascadi",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34917v1",
+        "title": "McKay quivers of Hopf algebras",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.37995",
         "source": "arXiv",
         "category": "math"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "On the Distribution of Prime Factors of $\\lfloor αn^2 \\rfloor$",
-        "authors": "Cati Alexandru, Johannes Borgwardt, Benjamin Faltin et al.",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34913v1",
+        "title": "A cubic form on a cubic threefold-hyperplane pair",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38017",
         "source": "arXiv",
         "category": "math"
       }
@@ -1889,7 +1889,7 @@
         "url": "https://doi.org/10.3390/rel17020155",
         "source": "Religions",
         "category": "",
-        "cited": 5
+        "cited": 6
       },
       {
         "kind": "journal",
@@ -2069,46 +2069,13 @@
       {
         "kind": "journal",
         "via": "OpenAlex",
-        "title": "Automated scoring of creative problem solving with large language models: A comparison of originality and quality ratings.",
-        "authors": "Simone A Luchini, Nadine T. Maliakkal, Paul V. DiStefano et al.",
-        "date": "2026-10-01",
-        "url": "https://doi.org/10.1037/aca0000736",
-        "source": "Psychology of Aesthetics Creativity and the Arts",
-        "category": "",
-        "cited": 71
-      },
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
-        "title": "Extended artificial intelligence aversion: People deny humanness to artificial intelligence users.",
-        "authors": "Jianning Dang, Li Liu",
-        "date": "2026-10-01",
-        "url": "https://doi.org/10.1037/pspi0000480",
-        "source": "Journal of Personality and Social Psychology",
-        "category": "",
-        "cited": 66
-      },
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
         "title": "Eating disorders and body image satisfaction among Brazilian undergraduate nutrition students and dietitians",
         "authors": "Natacha Toral, Muriel Bauermann Gubert, Ana Maria Spaniol et al.",
         "date": "2026-10-16",
         "url": "https://doi.org/10.37527/2016.66.2.005",
         "source": "Archivos Latinoamericanos de Nutrición",
         "category": "",
-        "cited": 55
-      },
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
-        "title": "Is visual perception WEIRD? The Müller-Lyer illusion and the cultural byproduct hypothesis.",
-        "authors": "Dorsa Amir, Chaz Firestone",
-        "date": "2026-10-01",
-        "url": "https://doi.org/10.1037/rev0000549",
-        "source": "Psychological Review",
-        "category": "",
-        "cited": 40
+        "cited": 57
       },
       {
         "kind": "journal",
@@ -2131,6 +2098,39 @@
         "source": "Nature Neuroscience",
         "category": "",
         "cited": 32
+      },
+      {
+        "kind": "journal",
+        "via": "OpenAlex",
+        "title": "Cross-cultural comparison of fear, sadness and anger: British English versus Polish",
+        "authors": "Paul A. Wilson, Barbara Lewandowska‐Tomaszczyk",
+        "date": "2026-10-30",
+        "url": "https://doi.org/10.1017/langcog.2026.10101",
+        "source": "Language and Cognition",
+        "category": "",
+        "cited": 28
+      },
+      {
+        "kind": "journal",
+        "via": "OpenAlex",
+        "title": "Análisis de la práctica docente en el salón de clase desde la aplicación del instrumento de Estrategias Discursivas (ESTDI)",
+        "authors": "Edgardo Ruiz Carrillo, Patricia Suárez Castillo, Samuel Meraz Martínez et al.",
+        "date": "2026-11-10",
+        "url": "https://doi.org/10.36857/resu.2010.154.4005",
+        "source": "Revista de la Educación Superior",
+        "category": "",
+        "cited": 27
+      },
+      {
+        "kind": "journal",
+        "via": "OpenAlex",
+        "title": "Bayesian efficient coding",
+        "authors": "Il Memming Park, Jonathan W. Pillow",
+        "date": "2026-11-04",
+        "url": "https://doi.org/10.1371/journal.pcbi.1014894",
+        "source": "PLoS Computational Biology",
+        "category": "",
+        "cited": 26
       },
       {
         "kind": "journal",
@@ -2159,23 +2159,23 @@
       {
         "kind": "journal",
         "via": "OpenAlex",
-        "title": "Dijital Yorgunluk ve Örgütsel Yalnızlığın Çalışan Performansı Üzerine Etkisinde Bilgi Paylaşımının Rolü",
-        "authors": "Hasan Saltuk DURAK",
-        "date": "2026-01-25",
-        "url": "https://doi.org/10.54600/igdirsosbilder.1719540",
-        "source": "Iğdır üniversitesi sosyal bilimler dergisi",
-        "category": "",
-        "cited": 5,
-        "lang": "tr"
-      },
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
         "title": "Farklılaştırılmış Öğretim ve Türkiye Yüzyılı Maarif Modeli",
         "authors": "Fatih Pala",
         "date": "2025-12-31",
         "url": "https://doi.org/10.47994/usbad.1735156",
         "source": "Uluslararası Sosyal Bilimler Akademi Dergisi",
+        "category": "",
+        "cited": 6,
+        "lang": "tr"
+      },
+      {
+        "kind": "journal",
+        "via": "OpenAlex",
+        "title": "Dijital Yorgunluk ve Örgütsel Yalnızlığın Çalışan Performansı Üzerine Etkisinde Bilgi Paylaşımının Rolü",
+        "authors": "Hasan Saltuk DURAK",
+        "date": "2026-01-25",
+        "url": "https://doi.org/10.54600/igdirsosbilder.1719540",
+        "source": "Iğdır üniversitesi sosyal bilimler dergisi",
         "category": "",
         "cited": 5,
         "lang": "tr"
@@ -2195,72 +2195,72 @@
       {
         "kind": "journal",
         "via": "OpenAlex",
-        "title": "ChatGPT ile tasarlanan matematiksel oyunların 4. sınıf öğrencilerinin matematik motivasyon ve tutumlarına etkisi",
-        "authors": "Ramazan Divrik, Ömer Çelik, Zeynep Elmas",
-        "date": "2025-11-30",
-        "url": "https://doi.org/10.33400/kuje.1722769",
-        "source": "Kocaeli Üniversitesi Eğitim Dergisi",
+        "title": "İstihdamda Geçiş Sürecinde Gençler: Kariyer Farkındalığı ve İşsizlik Kaygısına Yönelik Bir Araştırma",
+        "authors": "Seda Tekelı",
+        "date": "2026-03-26",
+        "url": "https://doi.org/10.52791/aksarayiibd.1762556",
+        "source": "Aksaray Üniversitesi İktisadi ve İdari Bilimler Fakültesi Dergisi",
         "category": "",
-        "cited": 5,
+        "cited": 4,
         "lang": "tr"
       },
       {
         "kind": "preprint",
         "via": "PsyArXiv",
-        "title": "Psychometric Validation of a Deep Learning-based Foreground Speech Detection Algorithm for Everyday Conversation Detection",
-        "authors": "Amanda M. Bernal, Johannes Leonhard Klinz, Valeria Pfeifer et al.",
-        "date": "2026-11-27",
-        "url": "https://osf.io/preprints/psyarxiv/xca5j_v4/",
+        "title": "Adaptación y evaluación psicométrica de una medida de quiet quitting académico en estudiantes de enseñanza media en Chile",
+        "authors": "Ariane Alvarez-Alvarez, Juan Francisco Cabrera-Ramos, Alexander López-Padrón et al.",
+        "date": "2026-12-01",
+        "url": "https://osf.io/preprints/psyarxiv/eqhgb_v1/",
         "source": "PsyArXiv",
         "category": ""
       },
       {
         "kind": "preprint",
         "via": "PsyArXiv",
-        "title": "Replicating patterns of Issue Alignment and Issue Asymmetry",
-        "authors": "Bart de Bruin, Yijing Chen, Philip Warncke et al.",
-        "date": "2026-11-27",
-        "url": "https://osf.io/preprints/psyarxiv/3fa8c_v2/",
+        "title": "How Online Social Norms Influence Adolescents’ Risk Perception and Risk-Taking",
+        "authors": "Marlene Hecht, Thorsten Pachur, Ralph Hertwig et al.",
+        "date": "2026-12-01",
+        "url": "https://osf.io/preprints/psyarxiv/5nkws_v1/",
         "source": "PsyArXiv",
         "category": ""
       },
       {
         "kind": "preprint",
         "via": "PsyArXiv",
-        "title": "Business-size bias in consumer dishonesty: People are less likely to cheat small businesses than big ones",
-        "authors": "Jareef Martuza, Hallgeir Sjåstad, Helge Thorbjørnsen",
-        "date": "2026-11-27",
-        "url": "https://osf.io/preprints/psyarxiv/aujfy_v10/",
+        "title": "A Systematic Review and Psychometric Synthesis of Adolescent Antisocial Behaviour Scales",
+        "authors": "Punita Panchal, Kenny Chiu, Sharon A.S. Neufeld",
+        "date": "2026-12-01",
+        "url": "https://osf.io/preprints/psyarxiv/ah3q2_v1/",
         "source": "PsyArXiv",
         "category": ""
       },
       {
         "kind": "preprint",
         "via": "PsyArXiv",
-        "title": "Flavour through the lens of conflict",
-        "authors": "Alice Albertini Drew, Massimiliano Zampini, Salvador Soto-Faraco",
-        "date": "2026-11-27",
-        "url": "https://osf.io/preprints/psyarxiv/hd6xj_v5/",
+        "title": "A Commentary on McCarthy et al. (2026): Relational Bypass of Human Connection in AI-Enabled Workplaces",
+        "authors": "Justin Bruce Keeler, Pierre Andrieux, Norma Juma et al.",
+        "date": "2026-12-01",
+        "url": "https://osf.io/preprints/psyarxiv/t62sc_v1/",
         "source": "PsyArXiv",
         "category": ""
       },
       {
         "kind": "preprint",
         "via": "PsyArXiv",
-        "title": "Fifty Shades of Well-Being: Addressing an Overlooked Source of Confusion in the Science of Well-Being.",
-        "authors": "Joffrey Fuhrer",
-        "date": "2026-11-27",
-        "url": "https://osf.io/preprints/psyarxiv/xg2hn_v2/",
+        "title": "Embodied Emotions in Finnish language",
+        "authors": "Saana Svärd, Heidi Jauhiainen, Aatu Liimatta et al.",
+        "date": "2026-12-01",
+        "url": "https://osf.io/preprints/psyarxiv/745wa_v2/",
         "source": "PsyArXiv",
         "category": ""
       },
       {
         "kind": "preprint",
         "via": "PsyArXiv",
-        "title": "From Preprocessing to Interpretation: Current Practices of Machine Learning in Psychological Research",
-        "authors": "Jan Radek, Carolin Strobl, Rosa Lavelle-Hill et al.",
-        "date": "2026-11-27",
-        "url": "https://osf.io/preprints/psyarxiv/rwg8s_v1/",
+        "title": "Distanced Language is a Correlate, Not a Cause, of Reappraisal Success",
+        "authors": "Claire Whiting, Chris Rozek, David C. Rozek et al.",
+        "date": "2026-12-01",
+        "url": "https://osf.io/preprints/psyarxiv/gy2zx_v2/",
         "source": "PsyArXiv",
         "category": ""
       }
@@ -2335,6 +2335,30 @@
       {
         "kind": "journal",
         "via": "OpenAlex",
+        "title": "Geleneksel Motiflerin Teknolojik Yeniden Üretiminde “Aura”nın Dönüşümü",
+        "authors": "Duygu Aktaş Durmuş",
+        "date": "2026-03-31",
+        "url": "https://doi.org/10.31592/aeusbed.1878421",
+        "source": "Ahi Evran Üniversitesi Sosyal Bilimler Enstitüsü Dergisi",
+        "category": "",
+        "cited": 3,
+        "lang": "tr"
+      },
+      {
+        "kind": "journal",
+        "via": "OpenAlex",
+        "title": "Yapay zekâ, estetik ve duygu: Sosyal medyada üretilen dijital sanatın kodları üzerine bir araştırma",
+        "authors": "Şerif Arslan",
+        "date": "2025-12-31",
+        "url": "https://doi.org/10.48070/erciyesakademi.1767798",
+        "source": "Erciyes Akademi",
+        "category": "",
+        "cited": 3,
+        "lang": "tr"
+      },
+      {
+        "kind": "journal",
+        "via": "OpenAlex",
         "title": "Grand Budapeşte Oteli Filmindeki Otelin İki Döneme ait Tasarım Anlayışı Üzerinden Yapay Zeka Desteği ile İncelenmesi",
         "authors": "S Aydin, Semanur Koçak, Melike Yenice Yıldız et al.",
         "date": "2025-12-31",
@@ -2379,30 +2403,6 @@
         "category": "",
         "cited": 2,
         "lang": "tr"
-      },
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
-        "title": "ALGORİTMİK KÜRASYON VE YARATICI ÜRETİM: SOSYAL MEDYA PLATFORMLARININ SANAT ÜZERİNDEKİ ETKİLERİ",
-        "authors": "Necati Vardar, Çağrı GÜMÜŞ",
-        "date": "2026-04-01",
-        "url": "https://doi.org/10.7456/tojdac.1857269",
-        "source": "The Turkish Online Journal of Design Art and Communication",
-        "category": "",
-        "cited": 2,
-        "lang": "tr"
-      },
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
-        "title": "AESTHETIC AND TECHNICAL EVALUATION OF AI-BASED VISUAL ARTS PRODUCTIONS: A QUALITATIVE ANALYSIS THROUGH SELECTED CASES",
-        "authors": "Güliz BOYRAZ",
-        "date": "2026-04-01",
-        "url": "https://doi.org/10.7456/tojdac.1857162",
-        "source": "The Turkish Online Journal of Design Art and Communication",
-        "category": "",
-        "cited": 2,
-        "lang": "tr"
       }
     ],
     "tasavvuf": [
@@ -2415,7 +2415,7 @@
         "url": "https://doi.org/10.48161/qaj.v6n1a2127",
         "source": "Qubahan Academic Journal",
         "category": "",
-        "cited": 34
+        "cited": 35
       },
       {
         "kind": "journal",
@@ -2511,6 +2511,18 @@
       {
         "kind": "journal",
         "via": "OpenAlex",
+        "title": "Tasavvufta Tevhid Düşüncesine Dair Tarihsel Bir Çerçeve Önerisi: Erken Dönem Sûfî Tecrübesine Giriş",
+        "authors": "Gülsüm Rüveyda Gül, Mehmet Uyar",
+        "date": "2026-09-25",
+        "url": "https://doi.org/10.33415/daad.1961081",
+        "source": "Dinbilimleri Akademik Araştırma Dergisi",
+        "category": "",
+        "cited": 1,
+        "lang": "tr"
+      },
+      {
+        "kind": "journal",
+        "via": "OpenAlex",
         "title": "Bilinen ve Bilinmeyen Yönleriyle Muhaddis-Sûfî Ebû Bekr el-Kelâbâzî",
         "authors": "Ayşe GÜLTEKİN",
         "date": "2026-06-30",
@@ -2523,23 +2535,11 @@
       {
         "kind": "journal",
         "via": "OpenAlex",
-        "title": "From Fragmented Identity to Sufi Essence: The Postmodern Crisis and the Synthesis of Religion and the Individual",
-        "authors": "Sevda Aktulga Gürbüz",
-        "date": "2026-05-15",
-        "url": "https://doi.org/10.51702/esoguifd.1858121",
-        "source": "Eskişehir Osmangazi Üniversitesi İlahiyat Fakültesi Dergisi",
-        "category": "",
-        "cited": 1,
-        "lang": "tr"
-      },
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
-        "title": "Hümanistik Psikoloji ve Tasavvuf Psikolojisi Perspektifinden ‘Model İnsan’ Tasarımı: Karşılaştırmalı Semantik Analizler",
-        "authors": "Mustafa Koç",
-        "date": "2026-01-15",
-        "url": "https://doi.org/10.53683/gifad.1766391",
-        "source": "Gumushane Universitesi Ilahiyat Fakultesi Dergisi (GIFAD)",
+        "title": "Tasavvufun Teşekkül Döneminde Bağdat’ta Sâmerrâ’lı Bir Sufi: Hayr en-Nessâc’ın Hayatı ve Tasavvufi Portresi",
+        "authors": "Halil Bozkurt",
+        "date": "2026-06-15",
+        "url": "https://doi.org/10.62297/idrak.1808326",
+        "source": "İdrak dini araştırmalar dergisi.",
         "category": "",
         "cited": 1,
         "lang": "tr"
@@ -2571,35 +2571,13 @@
       {
         "kind": "journal",
         "via": "OpenAlex",
-        "title": "Toward a future space-based, highly scalable AI infrastructure system design",
-        "authors": "Blaise Agüera y Arcas, Travis Roland Beals, Maria Biggs et al.",
-        "date": "2026-10-01",
-        "url": "https://doi.org/10.1016/j.joule.2026.102678",
-        "source": "Joule",
+        "title": "3D bioprinting of tissues and organs for systemic diseases and localized injuries",
+        "authors": "W Ng, Paulo Bártolo",
+        "date": "2026-12-01",
+        "url": "https://doi.org/10.1016/j.mmr.2026.100006",
+        "source": "Military Medical Research",
         "category": "",
-        "cited": 61
-      },
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
-        "title": "Satellite–6G and Geospatial Sensor Fusion for Quantum-Secure Carbon Measurement, Environmental Digital Twins and Global Climate Intelligence",
-        "authors": "Murali Krishna Pasupuleti",
-        "date": "2026-09-30",
-        "url": "https://doi.org/10.62311/nesx/rp5sep-30092026",
-        "source": "International Journal of Academic and Industrial Research Innovations(IJAIRI)",
-        "category": "",
-        "cited": 59
-      },
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
-        "title": "Hybrid Quantum-AI Scheduling and Adaptive Robotic Skill Transfer for Photonic-Neuromorphic Industrial Autonomous Systems",
-        "authors": "Murali Krishna Pasupuleti",
-        "date": "2026-09-30",
-        "url": "https://doi.org/10.62311/nesx/rp2sep-30092026",
-        "source": "International Journal of Academic and Industrial Research Innovations(IJAIRI)",
-        "category": "",
-        "cited": 50
+        "cited": 35
       },
       {
         "kind": "journal",
@@ -2611,6 +2589,28 @@
         "source": "IEEE Robotics and Automation Letters",
         "category": "",
         "cited": 33
+      },
+      {
+        "kind": "journal",
+        "via": "OpenAlex",
+        "title": "Test Automation in Wireless Hardware Engineering: A Comprehensive Review of Scripting Frameworks and Instrument Control Strategies",
+        "authors": "Robert Quainoo",
+        "date": "2026-10-21",
+        "url": "https://doi.org/10.56201/ijemt.vol.11.no10.2025.pg405.464",
+        "source": "INTERNATIONAL JOURNAL OF ENGINEERING AND MODERN TECHNOLOGY",
+        "category": "",
+        "cited": 26
+      },
+      {
+        "kind": "journal",
+        "via": "OpenAlex",
+        "title": "Ultrasound neuromodulation hypotheses on the directionality of effects and community resource",
+        "authors": "Hugo Caffaratti, Ben Slater, Nour Shaheen et al.",
+        "date": "2026-10-28",
+        "url": "https://doi.org/10.7554/elife.100827.4",
+        "source": "eLife",
+        "category": "",
+        "cited": 25
       },
       {
         "kind": "journal",
@@ -2651,10 +2651,10 @@
       {
         "kind": "journal",
         "via": "OpenAlex",
-        "title": "Polymer additive manufacturing in stereolithography (SLA) and masked stereolithography (mSLA) methods: a review of advantages, limitations, and current applications",
-        "authors": "Mustafa Üstündağ, Mehmet Kır",
-        "date": "2025-12-15",
-        "url": "https://doi.org/10.17714/gumusfenbil.1593073",
+        "title": "Investigation of the effect of stabilizing subgrade soils with recycled glass powder on freeze–thaw resistance",
+        "authors": "Tacettin GEÇKİL, Talha Sarıcı, Bahadır Karabaş",
+        "date": "2026-02-26",
+        "url": "https://doi.org/10.17714/gumusfenbil.1802171",
         "source": "Gümüşhane Üniversitesi Fen Bilimleri Enstitüsü Dergisi",
         "category": "",
         "cited": 5,
@@ -2663,11 +2663,11 @@
       {
         "kind": "journal",
         "via": "OpenAlex",
-        "title": "Elektrikli Araçlar İçin Şarj İstasyonu Lokasyon Seçimi",
-        "authors": "Melis İzgi Erce, Berke Buğra Dönmez, Yusuf Bera Sanlı et al.",
-        "date": "2025-11-30",
-        "url": "https://doi.org/10.35193/bseufbd.1631523",
-        "source": "Bilecik Şeyh Edebali Üniversitesi Fen Bilimleri Dergisi",
+        "title": "Polymer additive manufacturing in stereolithography (SLA) and masked stereolithography (mSLA) methods: a review of advantages, limitations, and current applications",
+        "authors": "Mustafa Üstündağ, Mehmet Kır",
+        "date": "2025-12-15",
+        "url": "https://doi.org/10.17714/gumusfenbil.1593073",
+        "source": "Gümüşhane Üniversitesi Fen Bilimleri Enstitüsü Dergisi",
         "category": "",
         "cited": 5,
         "lang": "tr"
@@ -2687,60 +2687,60 @@
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Adaptive Control Barrier Functions for Nonlinear Singularly Perturbed Systems",
-        "authors": "Prashanth Krishnamurthy, Farshad Khorrami",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34866v1",
+        "title": "Zonotents: Densities on Robust Sets Enable Probabilistic Order Reduction",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38308",
         "source": "arXiv",
         "category": "eess.SY"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Provably Efficient Offline Discounted Reinforcement Learning under Recursive Entropic Risk",
-        "authors": "Amirparsa Bahrami, Oliver Mortensen, Mohammad Sadegh Talebi",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34840v1",
+        "title": "RA-PI-DeepONet: A Physics-Informed Neural Operator for Reach-Avoid Differential Games",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38428",
         "source": "arXiv",
         "category": "eess.SY"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Azimuth Pointing and Momentum Management for a Lightweight High-Altitude Balloon Payload",
-        "authors": "Yorgo Abou Haidar, James Richard Forbes, Andrew Higgins et al.",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34817v1",
+        "title": "Decentralized stability analysis for networks of 2D one-port elements",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38581",
         "source": "arXiv",
         "category": "eess.SY"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Adaptive Reliability Reserves for Residential Battery Fleets",
-        "authors": "Maruthi Vemula, Neeraj Praneeth Gajula",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34779v1",
+        "title": "Characterization of Stable RKHSs with Sobolev Spaces: From Change of Variables to Modulation of Amplitude",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38602",
         "source": "arXiv",
         "category": "eess.SY"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Gaussian Processes for Optimal Space-Filling Input Design",
-        "authors": "Máté Kiss, Yuhan Liu, Maarten Schoukens et al.",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34712v1",
+        "title": "Learning Integral Quadratic Constraints with Applications to Observer Design",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38790",
         "source": "arXiv",
         "category": "eess.SY"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "$μ$MPC: Microsecond-Scale Nonlinear and World Model Control from Edge to GPU via Koopman-Linearized Precompilation",
-        "authors": "Devesh Nath, Glen Chou",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34597v1",
+        "title": "Economic Fairness of Operating Envelopes for Distributed Energy Resource Aggregations",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.39060",
         "source": "arXiv",
         "category": "eess.SY"
       }
@@ -2755,7 +2755,7 @@
         "url": "https://doi.org/10.1126/science.aeh7930",
         "source": "Science",
         "category": "",
-        "cited": 197
+        "cited": 200
       },
       {
         "kind": "journal",
@@ -2766,7 +2766,7 @@
         "url": "https://doi.org/10.1007/bf03657733",
         "source": "Acta veterinaria Scandinavica Supplementum",
         "category": "",
-        "cited": 185
+        "cited": 186
       },
       {
         "kind": "journal",
@@ -2777,7 +2777,7 @@
         "url": "https://doi.org/10.37527/2016.66.2.001",
         "source": "Archivos Latinoamericanos de Nutrición",
         "category": "",
-        "cited": 181
+        "cited": 183
       },
       {
         "kind": "journal",
@@ -2851,18 +2851,6 @@
       {
         "kind": "journal",
         "via": "OpenAlex",
-        "title": "Hemşirelikte Teknoloji Kullanımı: Yenilikler ve Gelecek Perspektifleri",
-        "authors": "Tuğçe Kaplan, Meryem Yavuz Van Gıersbergen",
-        "date": "2025-11-30",
-        "url": "https://doi.org/10.59312/ebshealth.1663790",
-        "source": "Doğu Karadeniz Sağlık Bilimleri Dergisi",
-        "category": "",
-        "cited": 5,
-        "lang": "tr"
-      },
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
         "title": "Hemşirelik Bakımında İnovatif Yaklaşımlar: Bilişim, Yapay Zekâ ve Robot Teknolojileri",
         "authors": "Naciye Esra Koyuncu, Ayşenur DEMİR KÜÇÜKKÖSELER, Serap Sayar",
         "date": "2026-07-01",
@@ -2885,64 +2873,76 @@
         "lang": "tr"
       },
       {
-        "kind": "preprint",
-        "via": "medRxiv",
-        "title": "Synthetic Magnetic Resonance Spectra Generation using convex NMF in Neuro-Oncology",
-        "authors": "Mac Carthaigh, M., Toth, L. F., Vellido, A. et al.",
-        "date": "2026-11-25",
-        "url": "https://www.medrxiv.org/content/10.64898/2026.11.24.26368829v1",
-        "source": "medRxiv",
-        "category": "radiology and imaging"
+        "kind": "journal",
+        "via": "OpenAlex",
+        "title": "Role of Executive Functions in Substance Use Disorder",
+        "authors": "Esma Nur Ucar, Derya Durusu Emek‐Savaş",
+        "date": "2026-04-04",
+        "url": "https://doi.org/10.18863/pgy.1682854",
+        "source": "Psikiyatride Guncel Yaklasimlar - Current Approaches in Psychiatry",
+        "category": "",
+        "cited": 4,
+        "lang": "tr"
       },
       {
         "kind": "preprint",
         "via": "medRxiv",
-        "title": "Electronic Nicotine Delivery Systems Use and Reduced Days of Cigarette Smoking: A Causal Bayesian Additive Regression Tree Analysis of Population Assessment of Tobacco and Health Study Waves 4 to 6",
-        "authors": "Xu, S., Hill, J., Cui, L. et al.",
-        "date": "2026-11-25",
-        "url": "https://www.medrxiv.org/content/10.64898/2026.11.23.26368803v1",
+        "title": "MedDx, a training-free AI phenotyping model, identifies alcohol use disorder in cirrhosis with hepatologist-level agreement",
+        "authors": "Wang, H., Chen, Y., Arif, M. et al.",
+        "date": "2026-11-27",
+        "url": "https://www.medrxiv.org/content/10.64898/2026.11.25.26368618v1",
         "source": "medRxiv",
-        "category": "public and global health"
+        "category": "health informatics"
       },
       {
         "kind": "preprint",
         "via": "medRxiv",
-        "title": "The use and impact of community Care (Education) and Treatment Reviews (C(E)TRs) in people with intellectual disability and autistic people: a cohort and case-control study using electronic health records",
-        "authors": "McCoy, B., Ali, A., Bell, L. et al.",
-        "date": "2026-11-25",
-        "url": "https://www.medrxiv.org/content/10.64898/2026.11.24.26368824v1",
+        "title": "How many large language models does title-abstract screening need? Theory, two replications and an evaluation at real prevalence",
+        "authors": "Quinelen, E., Neumann, I., Contreras, M.",
+        "date": "2026-11-27",
+        "url": "https://www.medrxiv.org/content/10.64898/2026.11.25.26369001v1",
         "source": "medRxiv",
-        "category": "psychiatry and clinical psychology"
+        "category": "health informatics"
       },
       {
         "kind": "preprint",
         "via": "medRxiv",
-        "title": "The Non-Linear Metabolic Architecture of Depression Risk: A Cross-Phenotypic Hybrid Modelling Analysis in Genes and Health Cohort.",
-        "authors": "Thareja, G., Bass, N., Breen, G.",
-        "date": "2026-11-25",
-        "url": "https://www.medrxiv.org/content/10.64898/2026.11.24.26368843v1",
+        "title": "Potential public health and economic impact of influenza and COVID-19 multicomponent vaccination (mRNA-1083) for adults aged 65 years and older in France",
+        "authors": "Mehta, D., Biron, L., Carette, J. et al.",
+        "date": "2026-11-27",
+        "url": "https://www.medrxiv.org/content/10.64898/2026.11.25.26368982v1",
         "source": "medRxiv",
-        "category": "psychiatry and clinical psychology"
+        "category": "health economics"
       },
       {
         "kind": "preprint",
         "via": "medRxiv",
-        "title": "The impact of adherence to the Australian social media ban on adolescents' psychological distress and daily functioning: an emulated trial",
-        "authors": "Baggio, S., Gautier, M., Radunz, M. et al.",
-        "date": "2026-11-25",
-        "url": "https://www.medrxiv.org/content/10.64898/2026.11.24.26368812v1",
+        "title": "Cost-effectiveness of generic semaglutide for Status First Nations adults with obesity and prediabetes under British Columbia's Plan W",
+        "authors": "Curry, T. E., Kovalko, I., Stockdale, J. E. et al.",
+        "date": "2026-11-27",
+        "url": "https://www.medrxiv.org/content/10.64898/2026.11.24.26368896v1",
         "source": "medRxiv",
-        "category": "epidemiology"
+        "category": "health economics"
       },
       {
         "kind": "preprint",
         "via": "medRxiv",
-        "title": "Longitudinal changes of health-related quality of life, digital media use, and physical activity in children between 4-17 years during the COVID-19 pandemic in Germany",
-        "authors": "Lazarides, C., Fiedler, J., Klos, L. et al.",
-        "date": "2026-11-25",
-        "url": "https://www.medrxiv.org/content/10.64898/2026.11.24.26368819v1",
+        "title": "Osteosarcopenia and its impact on falls in older patients in Vietnam",
+        "authors": "Nguyen, T. V., Mai, D. T. T. B., Dao, M. T. et al.",
+        "date": "2026-11-27",
+        "url": "https://www.medrxiv.org/content/10.64898/2026.11.25.26369005v1",
         "source": "medRxiv",
-        "category": "epidemiology"
+        "category": "geriatric medicine"
+      },
+      {
+        "kind": "preprint",
+        "via": "medRxiv",
+        "title": "Feasibility of the Oldenburg phrase test (OLPHRA) in cochlear-implant users",
+        "authors": "Urban, A., Holube, I., Ibelings, S. et al.",
+        "date": "2026-11-27",
+        "url": "https://www.medrxiv.org/content/10.64898/2026.11.27.26368847v1",
+        "source": "medRxiv",
+        "category": "otolaryngology"
       }
     ],
     "toplum": [
@@ -2955,7 +2955,18 @@
         "url": "https://doi.org/10.1111/fima.70074",
         "source": "Financial Management",
         "category": "",
-        "cited": 320
+        "cited": 322
+      },
+      {
+        "kind": "journal",
+        "via": "OpenAlex",
+        "title": "AI-Augmented Surveys: Leveraging Large Language Models and Surveys for Opinion Prediction",
+        "authors": "Junsol Kim, Byungkyu Lee",
+        "date": "2026-11-28",
+        "url": "https://doi.org/10.1177/00811750261506352",
+        "source": "Sociological Methodology",
+        "category": "",
+        "cited": 188
       },
       {
         "kind": "journal",
@@ -2994,21 +3005,10 @@
         "kind": "journal",
         "via": "OpenAlex",
         "title": "LLM-D12: A Dual-Dimensional Scale of Instrumental and Relational Dependencies on Large Language Models",
-        "authors": "Ala Yankouskaya, Areej Babiker, Syeda Rizvi et al.",
+        "authors": "Ala Yankouskaya, Areej Babiker, Syeda W. F. Rizvi et al.",
         "date": "2026-11-15",
         "url": "https://doi.org/10.1145/3765895",
         "source": "ACM Transactions on the Web",
-        "category": "",
-        "cited": 52
-      },
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
-        "title": "Educación, mercado de trabajo y satisfacción laboral: el problema de las teorías del capital humano y señalización de mercado",
-        "authors": "Grace Margarita Angulo Pico, Raúl Quejada Pérez, Martha Yáñez Contreras",
-        "date": "2026-11-10",
-        "url": "https://doi.org/10.36857/resu.2012.163.3922",
-        "source": "Revista de la Educación Superior",
         "category": "",
         "cited": 52
       },
@@ -3051,18 +3051,6 @@
       {
         "kind": "journal",
         "via": "OpenAlex",
-        "title": "Dijital Politik Dezenformasyonda Kullanılan Görsellerin Analizi: Sednaya Hapishanesi Örneği",
-        "authors": "Fatih Ceylan",
-        "date": "2025-11-30",
-        "url": "https://doi.org/10.11616/asbi.1742664",
-        "source": "Abant Sosyal Bilimler Dergisi",
-        "category": "",
-        "cited": 5,
-        "lang": "tr"
-      },
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
         "title": "Finansal Gelişme Gelir Eşitsizliği İlişkisi: Saklı Panel Eşbütünleşme İlişkisi",
         "authors": "Mustafa Çalışır, Nurullah Altıntaş",
         "date": "2026-08-03",
@@ -3085,89 +3073,79 @@
         "lang": "tr"
       },
       {
-        "kind": "preprint",
-        "via": "SocArXiv",
-        "title": "Unequal Returns of Education on Functional Limitation and Stroke Risk Among Older Adults in England and the United States",
-        "authors": "Kimson Johnson, Shane D. Burns",
-        "date": "2026-11-28",
-        "url": "https://osf.io/preprints/socarxiv/umzsk_v1/",
-        "source": "SocArXiv",
-        "category": ""
+        "kind": "journal",
+        "via": "OpenAlex",
+        "title": "Kültürel Tamamlanma Süreci Olarak Sekülerleşme: Moderniteden Dijitalleşmeye Doğru Dinin Dönüşümü ve Yeniden Üretimi",
+        "authors": "Halit Yeşilmen",
+        "date": "2026-01-31",
+        "url": "https://doi.org/10.53791/imgelem.1828255",
+        "source": "İmgelem",
+        "category": "",
+        "cited": 4,
+        "lang": "tr"
       },
       {
         "kind": "preprint",
-        "via": "SocArXiv",
-        "title": "Rhetoric and Reality in South-South Cooperation: A NeST-Based Evaluation of Brazilian Educational Initiatives",
-        "authors": "CONCEPTA MCMANUS, Abilio Afonso Baeta Neves, Felipe Pimentel et al.",
-        "date": "2026-11-28",
-        "url": "https://osf.io/preprints/socarxiv/f2ds5_v1/",
-        "source": "SocArXiv",
-        "category": ""
+        "via": "arXiv",
+        "title": "Majority Voting with Multidimensional Single-Crossing Preferences",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38030",
+        "source": "arXiv",
+        "category": "econ"
       },
       {
         "kind": "preprint",
-        "via": "SocArXiv",
-        "title": "Under what conditions does complexity become unmanageable? A capacity threshold for megaprojects",
-        "authors": "Matthias Huemmer",
-        "date": "2026-11-28",
-        "url": "https://osf.io/preprints/socarxiv/b5wku_v2/",
-        "source": "SocArXiv",
-        "category": ""
+        "via": "arXiv",
+        "title": "Strictly Speaking: Log-Supermodularity, Single Crossing, and Transversality",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38103",
+        "source": "arXiv",
+        "category": "econ"
       },
       {
         "kind": "preprint",
-        "via": "SocArXiv",
-        "title": "Continuity on the Land: Territorial Occupancy, Administrative Reclassification, and Living Kinship of the Atakapa-Ishak Nation, 1760–2026",
-        "authors": "Clayton Antwan Williams",
-        "date": "2026-11-28",
-        "url": "https://osf.io/preprints/socarxiv/4vgk7_v1/",
-        "source": "SocArXiv",
-        "category": ""
+        "via": "arXiv",
+        "title": "Which Policy Effects Do Causal Estimators Recover? Evidence from an Agent-Based Cournot Market with Learning Firms",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38133",
+        "source": "arXiv",
+        "category": "econ"
       },
       {
         "kind": "preprint",
-        "via": "SocArXiv",
-        "title": "Unintentional Fall Deaths Among Adults Aged 65 and Older in the United States: State Variation in 2023 and National Trends Through 2024",
-        "authors": "Moe Kahok",
-        "date": "2026-11-28",
-        "url": "https://osf.io/preprints/socarxiv/xpejg_v1/",
-        "source": "SocArXiv",
-        "category": ""
+        "via": "arXiv",
+        "title": "Coarse Agents and Intergroup Phenomena",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38204",
+        "source": "arXiv",
+        "category": "econ"
       },
       {
         "kind": "preprint",
-        "via": "SocArXiv",
-        "title": "Estimating the Size and Selectivity of Emigration from Russia in 2022–2023",
-        "authors": "Alexey Bessudnov",
-        "date": "2026-11-28",
-        "url": "https://osf.io/preprints/socarxiv/yvjf6_v1/",
-        "source": "SocArXiv",
-        "category": ""
+        "via": "arXiv",
+        "title": "Too fast to adjust: AI adoption speed and finite adjustment capacity",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38254",
+        "source": "arXiv",
+        "category": "econ"
+      },
+      {
+        "kind": "preprint",
+        "via": "arXiv",
+        "title": "Dynamic PES with MPEC",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38387",
+        "source": "arXiv",
+        "category": "econ"
       }
     ],
     "uzay-kesfi": [
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
-        "title": "Toward a future space-based, highly scalable AI infrastructure system design",
-        "authors": "Blaise Agüera y Arcas, Travis Roland Beals, Maria Biggs et al.",
-        "date": "2026-10-01",
-        "url": "https://doi.org/10.1016/j.joule.2026.102678",
-        "source": "Joule",
-        "category": "",
-        "cited": 61
-      },
-      {
-        "kind": "journal",
-        "via": "OpenAlex",
-        "title": "Satellite–6G and Geospatial Sensor Fusion for Quantum-Secure Carbon Measurement, Environmental Digital Twins and Global Climate Intelligence",
-        "authors": "Murali Krishna Pasupuleti",
-        "date": "2026-09-30",
-        "url": "https://doi.org/10.62311/nesx/rp5sep-30092026",
-        "source": "International Journal of Academic and Industrial Research Innovations(IJAIRI)",
-        "category": "",
-        "cited": 59
-      },
       {
         "kind": "journal",
         "via": "OpenAlex",
@@ -3188,7 +3166,7 @@
         "url": "https://doi.org/10.1115/1.4046912",
         "source": "Journal of Mechanisms and Robotics",
         "category": "",
-        "cited": 20
+        "cited": 21
       },
       {
         "kind": "journal",
@@ -3204,6 +3182,17 @@
       {
         "kind": "journal",
         "via": "OpenAlex",
+        "title": "Non-Gaussian Distribution Steering in Nonlinear Dynamics with Conjugate Unscented Transformation",
+        "authors": "Daniel C. Qi, Kenshiro Oguri, Puneet Singla et al.",
+        "date": "2026-11-28",
+        "url": "https://doi.org/10.2514/1.g009665",
+        "source": "Journal of Guidance Control and Dynamics",
+        "category": "",
+        "cited": 12
+      },
+      {
+        "kind": "journal",
+        "via": "OpenAlex",
         "title": "Short-term prediction of avian hazard risk across airfields using machine learning and weather data",
         "authors": "Jason Powell, Dahai Liu, Yongxin Liu et al.",
         "date": "2026-11-21",
@@ -3213,62 +3202,73 @@
         "cited": 11
       },
       {
+        "kind": "journal",
+        "via": "OpenAlex",
+        "title": "MonoRace: Robust monocular AI for champion-level drone racing",
+        "authors": "Stavrow A. Bahnam, Robin Ferede, T. Blaha et al.",
+        "date": "2026-10-14",
+        "url": "https://doi.org/10.1126/scirobotics.aee9250",
+        "source": "Science Robotics",
+        "category": "",
+        "cited": 10
+      },
+      {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "The oxygen cold trap in protoplanetary discs",
-        "authors": "Peter Woitke",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34867v1",
+        "title": "Beyond Nested Sampling: Amortized Bayesian Model Comparison for Exoplanet Atmospheres",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38159",
         "source": "arXiv",
         "category": "astro-ph.EP"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "A Bayesian Approach to Prioritizing the Follow-Up of Near-Earth Objects",
-        "authors": "Devanshi Singh, Mario Jurić, Željko Ivezić",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34790v1",
+        "title": "Discovery of Externally Irradiated \"Molecular Proplyds\" in the Low-FUV Upper Scorpius star-forming region",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38181",
         "source": "arXiv",
         "category": "astro-ph.EP"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "periapsis: A Comprehensive Orbital Fitting Package",
-        "authors": "Evan Kerr, Matthew Whitaker, Anil Seth et al.",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34753v1",
+        "title": "Reduction of Multiplexer Amplification Noise in Dawn VIR Spectrometer Data",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38406",
         "source": "arXiv",
         "category": "astro-ph.EP"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "NASA's Pandora SmallSat Mission: Gaussian Processes for Simulated Stellar Heterogeneity Corrections under Imperfect Stellar Models",
-        "authors": "Zoe Ko, Peter McGill, Benjamin V. Rackham et al.",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34720v1",
+        "title": "Superionic Helium in Mg2SiO4He2 at Ultrahigh Pressure: Implicationsfor Delayed Cooling of HotJupiters",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38493",
         "source": "arXiv",
         "category": "astro-ph.EP"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "A Large Envelope Can Explain Super-Puffs",
-        "authors": "Xiumin Huang, Darius Modirrousta-Galian, Dong Lai et al.",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34674v1",
+        "title": "End-of-life Disposal Dynamics Assessment for Lunar Distant Retrograde Orbits",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38797",
         "source": "arXiv",
         "category": "astro-ph.EP"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Discovery of Trailing Spiral Dust Alignment in the Dust Polarization of HL Tau at $λ= 2.1$ mm",
-        "authors": "Yi-Wei Jerry Xu, Leslie W. Looney, Ian W. Stephens et al.",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34613v1",
+        "title": "Precovering Rubin Trans-Neptunian Discoveries in Thirteen Years of DECam Archival Data",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38833",
         "source": "arXiv",
         "category": "astro-ph.EP"
       }
@@ -3283,7 +3283,7 @@
         "url": "https://tidsskrift.dk/meddrgroenland/article/view/171783",
         "source": "Meddelelser om Grønland",
         "category": "",
-        "cited": 58
+        "cited": 61
       },
       {
         "kind": "journal",
@@ -3327,7 +3327,7 @@
         "url": "https://doi.org/10.1126/sciadv.ady9406",
         "source": "Science Advances",
         "category": "",
-        "cited": 20
+        "cited": 21
       },
       {
         "kind": "journal",
@@ -3343,62 +3343,62 @@
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Full-waveform inversion with adaptive anisotropic Gaussian primitives",
-        "authors": "Pu Yang, Yuxin Liu, Zhengyang Fang et al.",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34441v1",
+        "title": "Rock-bridge failure criteria",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.38392",
         "source": "arXiv",
         "category": "physics.geo-ph"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "LatENSO v1.0: a learned latent state of the tropical Pacific for seasonal ENSO operators and forecasting",
-        "authors": "Milad Panahi, Annalisa Bracco",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34296v1",
+        "title": "Rock-bridge mechanics: A review",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.39086",
         "source": "arXiv",
         "category": "physics.geo-ph"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Ion and electron temperature recovery for Irkutsk incoherent scatter measurements",
-        "authors": "V. P. Tashlykov, A. V. Medvedev, V. P. Lebedev et al.",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.33902v1",
+        "title": "The Human Guarantee: An open letter from emerging geoscientists on adapting to the generative AI revolution",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.39869",
         "source": "arXiv",
         "category": "physics.geo-ph"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "ENSO-linked redistribution of post-monsoon tropical cyclone energy between the Arabian Sea and the Bay of Bengal: 1982--2025",
-        "authors": "Prashant Saini, Rishikesh Yadav, Sarita Azad",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34718v1",
+        "title": "Nowcasting earthquakes with QuakeGPT off Hokkaido and Tohoku, Japan",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.40228",
         "source": "arXiv",
-        "category": "physics.ao-ph"
+        "category": "physics.geo-ph"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "CLM-JAX v3.2.46: a differentiable, GPU-accelerated land surface model numerically indistinguishable from the Community Land Model 5.0",
-        "authors": "Shijin Yuan, Zhen Wei, Tianyu Shen et al.",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.34574v1",
+        "title": "A kinematic rupture generator for multi-segment fault geometries",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.40280",
         "source": "arXiv",
-        "category": "physics.ao-ph"
+        "category": "physics.geo-ph"
       },
       {
         "kind": "preprint",
         "via": "arXiv",
-        "title": "Skysail: Altitude Control of Long-Duration Weather Balloons by Extracting Work from Wind Shear",
-        "authors": "Michal Adamkiewicz, Andrey Sushko",
-        "date": "2026-11-25",
-        "url": "https://arxiv.org/abs/2611.33882v1",
+        "title": "Earthquake magnitude dependence: Scale invariance through local broken scaling",
+        "authors": "",
+        "date": "2026-12-01",
+        "url": "https://arxiv.org/abs/2611.41350",
         "source": "arXiv",
-        "category": "physics.ao-ph"
+        "category": "physics.geo-ph"
       }
     ]
   }
