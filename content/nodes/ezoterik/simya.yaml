@@ -70,12 +70,16 @@ sources:
     title: The Secrets of Alchemy
     year: 2013
     in: University of Chicago Press
+    doi: 10.7208/chicago/9780226923789.001.0001
+    isbn: 978-0226682952
   newman2002:
     type: book
     authors: Newman, W. R.; Principe, L. M.
     title: 'Alchemy Tried in the Fire: Starkey, Boyle, and the Fate of Helmontian Chymistry'
     year: 2002
     in: University of Chicago Press
+    doi: 10.7208/chicago/9780226577050.001.0001
+    isbn: 978-0226577111
   tdv-simya:
     type: encyclopedia
     title: Simya
@@ -87,12 +91,14 @@ sources:
     title: Psychologie und Alchemie
     year: 1944
     in: Rascher, Zürich
+    url: https://lccn.loc.gov/46018151
   ghazali-kimiya:
     type: book
     authors: Gazzâlî / al-Ghazālī; Field, C. (trans.)
     title: The Alchemy of Happiness
     year: 1910
     in: John Murray, London
+    url: https://lccn.loc.gov/a10001752
   aleklett1981:
     type: article
     authors: Aleklett, K.; Morrissey, D. J.; Loveland, W.; McGaughey, P. L.; Seaborg, G. T.
@@ -113,4 +119,5 @@ sources:
     title: Traité élémentaire de chimie
     year: 1789
     in: Cuchet, Paris
+    url: https://archive.org/details/b28777050_0001
 related: [kimya, nukleer-donusum, kimya-yi-saadet, boyle, hermetizm]

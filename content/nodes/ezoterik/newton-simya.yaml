@@ -52,12 +52,15 @@ sources:
     title: "The Foundations of Newton's Alchemy, or 'The Hunting of the Greene Lyon'"
     year: 1975
     in: Cambridge University Press
+    isbn: 978-0521207867
   newman2019:
     type: book
     authors: Newman, W. R.
     title: 'Newton the Alchemist: Science, Enigma, and the Quest for Nature''s "Secret Fire"'
     year: 2019
     in: Princeton University Press
+    doi: 10.23943/princeton/9780691174877.001.0001
+    isbn: 978-0691174877
   newton-project:
     type: web
     title: The Newton Project

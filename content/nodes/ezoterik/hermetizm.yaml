@@ -49,12 +49,15 @@ sources:
     title: 'Hermetica: The Greek Corpus Hermeticum and the Latin Asclepius'
     year: 1992
     in: Cambridge University Press
+    doi: 10.1017/cbo9781107050075
+    isbn: 978-0521361446
   grafton1983:
     type: article
     authors: Grafton, A.
     title: "Protestant versus prophet: Isaac Casaubon on Hermes Trismegistus"
     year: 1983
     in: Journal of the Warburg and Courtauld Institutes 46, 78–93
+    doi: 10.2307/751115
   tdv-idris:
     type: encyclopedia
     title: İdrîs
