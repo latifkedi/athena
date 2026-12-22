@@ -55,6 +55,7 @@ sources:
     title: 'The Genesis Flood: The Biblical Record and its Scientific Implications'
     year: 1961
     in: Presbyterian and Reformed Publishing, Philadelphia
+    url: https://lccn.loc.gov/60013463
   genesis-1:
     type: scripture
     title: Tekvin / Genesis 1:11–25
@@ -72,6 +73,7 @@ sources:
     title: 'The Creationists: From Scientific Creationism to Intelligent Design'
     year: 2006
     in: Harvard University Press, expanded edition
+    isbn: 978-0674023390
 positions:
   - who:
       tr: Yaratılışçılığın tarihçisi Ronald Numbers

@@ -223,6 +223,7 @@ sources:
     title: 'The Cosmic Connection: An Extraterrestrial Perspective'
     year: 1973
     in: Doubleday, New York
+    isbn: 978-0385004572
   llnl2025:
     type: web
     title: Target breakthrough enabled fusion record at NIF
@@ -386,3 +387,4 @@ sources:
     title: 'The Trouble with Physics: The Rise of String Theory, the Fall of a Science, and What Comes Next'
     year: 2006
     in: Houghton Mifflin, Boston
+    isbn: 978-0618551057

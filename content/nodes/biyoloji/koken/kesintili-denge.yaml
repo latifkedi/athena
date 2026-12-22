@@ -52,6 +52,7 @@ sources:
     title: 'Punctuated equilibria: an alternative to phyletic gradualism'
     year: 1972
     in: Schopf, T. J. M. (ed.), Models in Paleobiology, Freeman, Cooper & Co., San Francisco, 82–115
+    isbn: 978-0877353256
   gould1977:
     type: article
     authors: Gould, S. J.; Eldredge, N.
@@ -65,9 +66,11 @@ sources:
     title: Tempo of evolution in a Neogene bryozoan
     year: 1986
     in: Paleobiology 12(2), 190–202
+    doi: 10.1017/s0094837300013658
   dawkins1986:
     type: book
     authors: Dawkins, R.
     title: The Blind Watchmaker
     year: 1986
     in: Longman, London (chapter 9)
+    isbn: 978-0582446946
