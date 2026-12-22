@@ -76,6 +76,7 @@ sources:
     title: "Lunar Sourcebook: A User's Guide to the Moon"
     year: 1991
     in: Cambridge University Press
+    isbn: 978-0521334440
 related: [artemis-2]
 links:
   - { to: sputnik, rel: influenced-by }
