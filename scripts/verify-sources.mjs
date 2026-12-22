@@ -9,6 +9,7 @@ import { readFileSync, readdirSync, statSync, writeFileSync, existsSync, appendF
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
+import { expectedYear } from './lib/sources.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const UA = 'athena-verify/1.0 (+https://github.com/latifkedi/athena)';
@@ -114,8 +115,8 @@ for (const { file, key, s } of entries) {
   const notes = [];
   if (r.title !== null && r.title !== undefined && similar(r.title, s.title) < 0.5)
     notes.push(`title differs / başlık farklı: “${r.title}”`);
-  const y = Number(s.year);
-  if (r.year && y && Math.abs(r.year - y) > 1) notes.push(`year ${r.year} (ours ${s.year})`);
+  const y = expectedYear(s);
+  if (r.year && y && Math.abs(r.year - y) > 1) notes.push(`year ${r.year} (ours ${s.doi_year ?? s.year})`);
   if (notes.length) problems.push({ file, key, kind, id, note: notes.join('; ') });
   else ok++;
 }
