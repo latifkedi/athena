@@ -63,6 +63,18 @@ positions:
     tr: "Yakın ölüm deneyimleri sırasında algılandığı bildirilen olayların kanıt gücünü değerlendirmek için sekiz ölçütlü, yapılandırılmış bir ölçek (vNDE) geliştirildi. Ölçek 13 uzmanla Delphi yöntemiyle oluşturuldu; 17 olguda insan ve yapay zekâ değerlendiriciler arasındaki uyum 14 olguda %75'in üzerindeydi. Ölçek olguları derecelendirmeye yarayan bir araçtır; olgular hakkında hüküm vermez."
     en: "A structured eight-criterion scale (vNDE) was developed to rate the evidential strength of perceptions reported during near-death experiences. It was built with 13 experts using the Delphi method; across 17 cases, agreement between human and AI raters exceeded 75% in 14 cases. The scale is a tool for rating cases; it does not itself rule on the cases."
     src: [greyson2025vnde]
+  - who:
+      tr: Pehlivanova ve çalışma arkadaşları (2026)
+      en: Pehlivanova and colleagues (2026)
+    tr: Yakın ölüm deneyimi yaşadığını bildiren 705 kişi iki ayrı ölçeği doldurdu. İki ölçek aynı yapıyı ölçtü (düzeltilmiş r = 0,98) ve maddelerin sıralaması özgün Greyson ölçeğindekiyle aynı kaldı. Yazarlar, bu deneyimleri tanımlamak için özgün ölçeğin kullanılmasını önerdi. Çalışma deneyimlerin nedenini değil, nasıl ölçüldüğünü inceler.
+    en: A total of 705 people who reported a near-death experience completed two different scales. The scales measured the same construct (disattenuated r = 0.98), and the order of items matched that of the original Greyson scale. The authors recommended the original scale for identifying these experiences. The study concerns how the experiences are measured, not what causes them.
+    src: [pehlivanova2026]
+  - who:
+      tr: Thomas ve O'Connor (2026)
+      en: Thomas and O'Connor (2026)
+    tr: 1983–2024 arasında yayımlanan çalışmaları tarayan derlemeye göre, çocukların doğrudan katıldığı araştırma azdır. Yazarlar, yetişkinler için hazırlanmış ölçütlerin çocuklara uyarlanması gerekebileceğini belirtir; örneğin önceki çalışmalarda çocuklar, yetişkinlerin anlattığı "hayatını gözden geçirme" deneyimini bildirmemiştir.
+    en: According to a review of studies published between 1983 and 2024, little research has directly involved children. The authors note that criteria developed for adults may need adapting for children; in earlier studies, for example, children did not report the "life review" that adults describe.
+    src: [thomas2026]
 sources:
   greyson2025vnde:
     type: article
@@ -92,4 +104,18 @@ sources:
     year: 2002
     in: Nature 419, 269–270
     doi: 10.1038/419269a
+  pehlivanova2026:
+    type: article
+    authors: Pehlivanova, M.; Lange, R.; Greyson, B.; Houran, J.
+    title: 'Operationalizing near-death experiences: Stability of the NDE Rasch hierarchy over two decades'
+    year: 2026
+    in: Consciousness and Cognition 139, 103979
+    doi: 10.1016/j.concog.2025.103979
+  thomas2026:
+    type: article
+    authors: Thomas, D. M.; O'Connor, G.
+    title: "Children's near-death experiences: A narrative review and future directions for investigating near-death experiences with children"
+    year: 2026
+    in: 'Psychology of Consciousness: Theory, Research, and Practice (advance online publication)'
+    doi: 10.1037/cns0000465
 related: [bilinc, tasavvuf, dinler]

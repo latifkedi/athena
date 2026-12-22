@@ -51,6 +51,13 @@ sources:
     title: The Philosophy of the Kalam
     year: 1976
     in: Harvard University Press
+  simsek2025:
+    type: article
+    authors: Şimşek, Ö.
+    title: Felâsife’nin Kelâm Algısı ve Klasik Kelâm Yöntemine Eleştirileri
+    year: 2025
+    in: Şırnak Üniversitesi İlahiyat Fakültesi Dergisi 38, 88–120
+    doi: 10.35415/sirnakifd.1738601
 positions:
   - who:
       tr: Kelamın tarihçisi H. A. Wolfson
@@ -64,4 +71,10 @@ positions:
     tr: "Yunan mirası kelama pasif biçimde devralınmadı; özümseme, reddetme ve yaratıcı bütünleştirme arasında gidip gelen bir tartışma doğurdu. Muʿtezile Aristocu mantık şemalarını benimsedi; Eşʿarîlik ve Mâtürîdîlik ise vahyi katı mantıksal sınırlar içinde yerleştiren bir dil kurdu. Gazzâlî'nin eleştirileri bu sürecin dönüm noktası olarak sunulur."
     en: "The Greek legacy was not passively inherited by kalām; it provoked a dialogue oscillating between assimilation, rejection and creative integration. The Muʿtazila adopted Aristotelian logical schemata, while the Ashʿarīs and Māturīdīs built an idiom that places revelation within strict logical limits. Al-Ghazālī's refutations are presented as a historical turning point."
     src: [saputra2026]
+  - who:
+      tr: Meşşâî filozoflar (Fârâbî, Âmirî, İbn Sina)
+      en: Peripatetic philosophers (al-Fārābī, al-ʿĀmirī, Ibn Sīnā)
+    tr: Kelamın yöntemi kesin ispat (burhân) düzeyine ulaşmaz, çünkü öncülleri çoğunlukla yaygın kabul gören önermelerdir. Fârâbî ve Âmirî yine de kelama dini savunmada bir işlev tanıdı. İbn Sina ise yöntemin kesin bilgi değil zan verdiğini savundu. Bu eleştirileri karşılaştıran Şimşek (2025), onların sonraki dönem kelamının yöntem değişikliğinde etkili olduğunu ileri sürer.
+    en: The method of kalām does not reach the level of demonstration (burhān), since its premises are mostly commonly accepted propositions. Al-Fārābī and al-ʿĀmirī still granted kalām a role in defending religion, while Ibn Sīnā argued that its method yields conjecture rather than certainty. Şimşek (2025), who compares these criticisms, argues that they influenced the methodological change in later kalām.
+    src: [simsek2025]
 related: [islam-felsefesi, islam]
