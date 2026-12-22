@@ -8,6 +8,7 @@
     "dev": "astro dev",
     "build": "node scripts/check-content.mjs && astro build && pagefind --site dist",
     "preview": "astro preview",
+    "test": "node --test \"tests/unit/*.test.mjs\"",
     "check": "node scripts/check-content.mjs",
     "feed": "node scripts/fetch-latest.mjs",
     "archive": "node scripts/archive-sources.mjs",
