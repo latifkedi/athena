@@ -52,24 +52,33 @@ sources:
     title: String Theory (2 vols.)
     year: 1998
     in: Cambridge University Press
+    doi: 10.1017/cbo9780511816079
+    isbn: 978-0521633031
+    note:
+      tr: "DOI ve ISBN Cilt 1'e aittir; Cilt 2: doi.org/10.1017/cbo9780511618123."
+      en: "The DOI and ISBN are those of Vol. 1; Vol. 2: doi.org/10.1017/cbo9780511618123."
   rovelli2004:
     type: book
     authors: Rovelli, C.
     title: Quantum Gravity
     year: 2004
     in: Cambridge University Press
+    doi: 10.1017/cbo9780511755804
+    isbn: 978-0521837330
   smolin2006:
     type: book
     authors: Smolin, L.
     title: 'The Trouble with Physics: The Rise of String Theory, the Fall of a Science, and What Comes Next'
     year: 2006
     in: Houghton Mifflin, Boston
+    isbn: 978-0618551057
   woit2006:
     type: book
     authors: Woit, P.
-    title: 'Not Even Wrong: The Failure of String Theory and the Search for Unity in Physical Law'
+    title: 'Not Even Wrong: The Failure of String Theory & the Continuing Challenge to Unify the Laws of Physics'
     year: 2006
     in: Jonathan Cape, London
+    isbn: 978-0224076050
 open:
   - tr: Kara deliklerin içindeki tekillikler ve bilgi kaybı paradoksu nasıl çözülür?
     en: How are the singularities inside black holes and the information-loss paradox resolved?

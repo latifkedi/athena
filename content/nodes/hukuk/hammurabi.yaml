@@ -52,10 +52,13 @@ sources:
     title: Law Collections from Mesopotamia and Asia Minor
     year: 1997
     in: Scholars Press, Atlanta (SBL Writings from the Ancient World 6), 2nd edition
+    doi: 10.2307/jj.25577265
+    isbn: 978-0788503788
   westbrook1989:
     type: article
     authors: Westbrook, R.
     title: Cuneiform law codes and the origins of legislation
     year: 1989
     in: Zeitschrift für Assyriologie 79, 201–222
+    doi: 10.1515/za-1989-790231
 related: [yazi]

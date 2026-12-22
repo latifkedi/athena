@@ -46,6 +46,7 @@ sources:
     title: Traité élémentaire de chimie
     year: 1789
     in: Cuchet, Paris
+    url: https://archive.org/details/b28777050_0001
 related: [flojiston, dalton]
 links:
   - to: flojiston
