@@ -4,12 +4,13 @@ import Cite from '../components/Cite.astro';
 import SourceList from '../components/SourceList.astro';
 import type { Lang, NodeData } from '../lib/data';
 import { ancestors, getNode, relatedTo, nodeSources, descendantCount, typedLinks, REL_KINDS } from '../lib/data';
-import { personSlug, people } from '../lib/people';
+import { personSlug, people, nameLang } from '../lib/people';
 import { journeysThrough } from '../lib/journeys';
 import { canCompare } from '../lib/compare';
 import { latestFor, splitPapers } from '../lib/feed';
 import { literatureLinks } from '../lib/scholar';
 import { datesOf } from '../lib/history';
+import { clipDescription } from '../lib/text';
 import {
   ui,
   t,
@@ -71,7 +72,8 @@ const para = (s: string) => esc(s.trim()).split(/\n\s*\n/).join('</p><p>');
 // page history and a ready-made citation
 const dates = datesOf(node.file);
 const branch = chain.find((a) => a.depth === 1) ?? (node.depth === 1 ? node : undefined);
-const pageUrl = (Astro.site?.toString().replace(/\/$/, '') ?? '') + url(nodePath(node.id, lang));
+const siteRoot = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const pageUrl = siteRoot + url(nodePath(node.id, lang));
 const year = (dates?.changed ?? new Date().toISOString()).slice(0, 4);
 const today = new Date().toISOString().slice(0, 10);
 const human = (d?: string) => {
@@ -91,6 +93,37 @@ const bibtex = `@misc{athena_${node.id.replace(/-/g, '_')},
   howpublished = {\\url{${pageUrl}}},
   note         = {${siteName}. ${lang === 'tr' ? 'Erişim' : 'Accessed'}: ${today}}
 }`;
+
+// the same facts for search engines
+const crumbs = [...chain, node];
+const org = { '@type': 'Organization', name: 'Athena', url: REPO };
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description: clipDescription(t(node.summary, lang), 300),
+    inLanguage: lang,
+    url: pageUrl,
+    mainEntityOfPage: pageUrl,
+    image: siteRoot + url(`/og/${lang}/${node.id}.png`),
+    ...(dates && { datePublished: dates.created, dateModified: dates.changed }),
+    author: org,
+    publisher: org,
+    license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    isPartOf: { '@type': 'WebSite', name: 'Athena', url: siteRoot + url(routes.home[lang]) },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((n, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: t(n.title, lang),
+      item: siteRoot + url(nodePath(n.id, lang)),
+    })),
+  },
+];
 ---
 
 <Base
@@ -101,6 +134,7 @@ const bibtex = `@misc{athena_${node.id.replace(/-/g, '_')},
   nodeId={node.id}
   nodeTitle={title}
   ogImage={`/og/${lang}/${node.id}.png`}
+  jsonLd={jsonLd}
 >
   <main class="wrap node" id="main-content" data-pagefind-body>
     {branch && <span hidden data-pagefind-filter={lang === 'tr' ? 'Dal' : 'Branch'}>{t(branch.title, lang)}</span>}
@@ -131,7 +165,7 @@ const bibtex = `@misc{athena_${node.id.replace(/-/g, '_')},
           {node.people.map((p, i) => (
             <>
               {i > 0 && ', '}
-              <a href={url(personPath(personSlug(p), lang))}>{t(people.get(personSlug(p))?.name, lang) || p}</a>
+              <a href={url(personPath(personSlug(p), lang))} lang={nameLang(people.get(personSlug(p)), lang)}>{t(people.get(personSlug(p))?.name, lang) || p}</a>
             </>
           ))}
         </p>
@@ -312,12 +346,24 @@ const bibtex = `@misc{athena_${node.id.replace(/-/g, '_')},
             <h3>{t(relLabels[g.rel][g.dir], lang)}</h3>
             <div class="chips">
               {g.items.map((l) => (
-                <a class={`chip rel ${g.rel}`} href={url(nodePath(l.node.id, lang))} title={l.note ? t(l.note, lang) : undefined}>
+                <a class={`chip rel ${g.rel}`} href={url(nodePath(l.node.id, lang))}>
                   <span class={`dot ${l.node.side}`} />
                   {t(l.node.title, lang)}
                 </a>
               ))}
             </div>
+            {g.items.some((l) => l.note) && (
+              <ul class="rel-notes small">
+                {g.items
+                  .filter((l) => l.note)
+                  .map((l) => (
+                    <li>
+                      {g.items.length > 1 && <strong>{t(l.node.title, lang)}: </strong>}
+                      {t(l.note, lang)}
+                    </li>
+                  ))}
+              </ul>
+            )}
           </div>
         ))}
         {
@@ -769,6 +815,16 @@ const bibtex = `@misc{athena_${node.id.replace(/-/g, '_')},
     letter-spacing: 0;
     color: var(--text-3);
     margin: 12px 0 8px;
+  }
+  .rel-notes {
+    list-style: none;
+    padding: 0;
+    margin: 6px 0 0;
+    color: var(--text-2);
+    max-width: 68ch;
+  }
+  .rel-notes strong {
+    font-weight: 600;
   }
   .chips {
     display: flex;

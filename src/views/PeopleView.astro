@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import type { Lang } from '../lib/data';
-import { allPeople } from '../lib/people';
+import { allPeople, nameLang } from '../lib/people';
 import { ui, t, url, personPath } from '../lib/i18n';
 import { fold } from '../lib/norm';
 
@@ -37,7 +37,7 @@ const most = [...allPeople].sort((a, b) => b.nodes.length - a.nodes.length).filt
       most.length > 0 && (
         <div class="most">
           {most.map((p) => (
-            <a class="chip" href={url(personPath(p.slug, lang))}>
+            <a class="chip" href={url(personPath(p.slug, lang))} lang={nameLang(p, lang)}>
               {name(p)} <span class="n">{p.nodes.length}</span>
             </a>
           ))}
@@ -66,7 +66,7 @@ const most = [...allPeople].sort((a, b) => b.nodes.length - a.nodes.length).filt
             <ul>
               {groups.get(l)!.map((p) => (
                 <li data-name={fold(`${p.name.tr} ${p.name.en}`, lang)}>
-                  <a href={url(personPath(p.slug, lang))}>{name(p)}</a>
+                  <a href={url(personPath(p.slug, lang))} lang={nameLang(p, lang)}>{name(p)}</a>
                   <span class="muted small">
                     {' '}
                     {p.nodes.length}
