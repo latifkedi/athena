@@ -6,7 +6,7 @@
   "description": "Athena — insanlığın bilgi ağacı / the tree of human knowledge",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-content.mjs && astro build && pagefind --site dist",
+    "build": "node scripts/check-content.mjs && astro build && pagefind --site dist && node scripts/search-words.mjs",
     "preview": "astro preview",
     "test": "node --test \"tests/unit/*.test.mjs\"",
     "test:site": "node --test \"tests/built/*.test.mjs\" && playwright test",

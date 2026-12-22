@@ -25,8 +25,8 @@ test('internal links, images and anchors lead somewhere', () => {
   const broken = new Set();
   let checked = 0;
   for (const [f, text] of html)
-    // without <script>…</script>, where addresses are data
-    for (const [, raw] of text.replace(/<script[^>]*>[\s\S]*?<\/script>/g, '').matchAll(/\s(?:href|src)="([^"]*)"/g)) {
+    // the code inside <script>…</script> is left out, for addresses are data there; the tag itself stays
+    for (const [, raw] of text.replace(/(<script[^>]*>)[\s\S]*?<\/script>/g, '$1').matchAll(/\s(?:href|src)="([^"]*)"/g)) {
       let to = unescape(raw);
       if (to.startsWith(SITE + BASE)) to = to.slice(SITE.length);
       if (to.startsWith('#')) to = `${BASE}/${f.replace(/index\.html$/, '')}${to}`;
@@ -62,8 +62,16 @@ test('every page names itself and both language versions, and they agree', () =>
   }
   for (const [self, alt] of alternates) for (const other of Object.values(JSON.parse(alt))) assert.equal(alternates.get(other), alt, `${self} ↔ ${other}`);
   const map = readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8');
-  for (const [, url, rest] of map.matchAll(/<url><loc>([^<]+)<\/loc>(.*?)<\/url>/g))
-    for (const other of Object.values(JSON.parse(alternates.get(url)))) assert.ok(rest.includes(`href="${other}"`), `sitemap: ${url} → ${other}`);
+  const listed = new Map(
+    [...map.matchAll(/<url>\s*<loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g)].map(([, url, rest]) => [
+      url,
+      Object.fromEntries(
+        [...rest.matchAll(/<xhtml:link\s([^>]*)>/g)].map(([, a]) => [a.match(/hreflang="([^"]+)"/)?.[1], a.match(/href="([^"]+)"/)?.[1]]),
+      ),
+    ]),
+  );
+  assert.deepEqual([...alternates.keys()].filter((u) => !listed.has(u)), [], 'pages missing from the sitemap');
+  for (const [url, alt] of listed) assert.deepEqual(alt, JSON.parse(alternates.get(url) ?? '{}'), `sitemap: ${url}`);
 });
 
 test('descriptions are short and structured data is valid', () => {

@@ -125,4 +125,8 @@ test('search reads capital letters the Turkish way where that is right', async (
   expect(await hits('IŞIK')).toBe(isik);
   expect(await hits('EINSTEIN')).toBe(await hits('einstein'));
   expect(await hits('LIGO')).toBe(await hits('ligo'));
+  for (const q of ['ibn sina', 'insanlık', 'adımlar', 'kısaca', 'atıflar', 'artemis i', 'kararlılık'])
+    expect(await hits(q.toLocaleUpperCase('tr').replace('ARTEMİS İ', 'ARTEMIS I')), q).toBe(await hits(q));
+  await page.goto('ara/?q=LIGO');
+  await expect(message).toHaveText(/^LIGO için 1 sonuç$/);
 });

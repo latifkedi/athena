@@ -1,8 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { allNodes, type Lang } from '../lib/data';
+import type { Lang } from '../lib/data';
 import { ui, t, url, routes } from '../lib/i18n';
-import { dotlessPrefixes } from '../lib/norm';
 
 interface Props {
   lang: Lang;
@@ -36,15 +35,15 @@ const strings =
         search_suggestion: 'No results for [SEARCH_TERM]. Try one of the following:',
         searching: 'Searching for [SEARCH_TERM]…',
       };
-// lets the Turkish page read a capital I as ı or i, whichever the site's own words use
-const dotless = lang === 'tr' ? dotlessPrefixes(allNodes.map((n) => JSON.stringify(n)).join(' ').replace(/\\n/g, ' ')) : [];
+// lets the Turkish page read a capital I as ı or i, whichever the site's own words use (scripts/search-words.mjs)
+const words = lang === 'tr' ? url('/pagefind/words.tr.txt') : undefined;
 ---
 
 <Base lang={lang} title={t(ui.searchTitle, lang)} route="search">
   <main class="wrap search-page" id="main-content">
     <h1>{t(ui.searchTitle, lang)}</h1>
     <p>{t(ui.searchIntro, lang)}</p>
-    <div id="search" data-strings={JSON.stringify(strings)} data-dotless={dotless.join(' ') || undefined}></div>
+    <div id="search" data-strings={JSON.stringify(strings)} data-words={words}></div>
     <noscript>
       <p class="muted">
         {t(ui.searchNoJs, lang)} <a href={url(routes.list[lang])}>{t(ui.nav.list, lang)}</a>
@@ -61,19 +60,29 @@ const dotless = lang === 'tr' ? dotlessPrefixes(allNodes.map((n) => JSON.stringi
   const PagefindUI = (window as any).PagefindUI;
   if (el && PagefindUI) {
     const strings = JSON.parse(el.dataset.strings || '{}');
-    const dotless = el.dataset.dotless?.split(' ');
+    let words: string[] = [];
     const ui = new PagefindUI({
       element: '#search',
       showSubResults: true,
       showImages: false,
       resetStyles: false,
       translations: strings,
-      ...(dotless && { processTerm: (s: string) => turkishTerm(s, dotless) }),
+      ...(el.dataset.words && { processTerm: (s: string) => turkishTerm(s, words) }),
     });
     // Pagefind names the box with a title only, which some screen readers skip
-    el.querySelector('.pagefind-ui__search-input')?.setAttribute('aria-label', strings.search_label);
+    const box = el.querySelector<HTMLInputElement>('.pagefind-ui__search-input');
+    box?.setAttribute('aria-label', strings.search_label);
     const q = new URLSearchParams(location.search).get('q');
     if (q) ui.triggerSearch(q);
+    if (el.dataset.words)
+      fetch(el.dataset.words)
+        .then((r) => (r.ok ? r.text() : ''))
+        .then((text) => {
+          words = text ? text.split('\n') : [];
+          // a search with a capital I that came before the words is read again
+          if (box?.value.includes('I')) ui.triggerSearch(box.value);
+        })
+        .catch(() => {}); // without the words a capital I is read as ı
   }
 </script>
 
