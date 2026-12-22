@@ -86,9 +86,9 @@ sections:
       - title: { tr: Küresel sıcaklık artışı (2026), en: Global warming (2026) }
         value: { tr: '≈ 1,47 °C', en: '≈ 1.47 °C' }
         text:
-          tr: WMO COP31 (Ocak–Eylül 2026) sanayi öncesi (1850–1900) ortalamaya göre; 2015–2026 en sıcak 12 yıl, Copernicus 2023–2026 ortalaması > 1,5 °C.
-          en: WMO COP31 (Jan–Sep 2026) relative to pre-industrial (1850–1900); 2015–2026 are the 12 warmest years on record and the 2023–2026 average exceeds 1.5 °C.
-        src: [wmo2026]
+          tr: WMO COP31 (Ocak–Eylül 2026) sanayi öncesi (1850–1900) ortalamaya göre; 2015–2026 en sıcak 12 yıl, Copernicus, 2023–2026 ortalamasının 1,5 °C'yi aşmasını bekliyor.
+          en: WMO COP31 (Jan–Sep 2026) relative to pre-industrial (1850–1900); 2015–2026 are the 12 warmest years on record and Copernicus expects the 2023–2026 average to exceed 1.5 °C.
+        src: [wmo2026, copernicus2026]
         node: kuresel-isinma
       - title: { tr: Atmosferdeki CO₂, en: Atmospheric CO₂ }
         value: { tr: '≈ 427 ppm (2025 ort.)', en: '≈ 427 ppm (2025 mean)' }
@@ -329,10 +329,17 @@ sources:
   wmo2026:
     type: report
     authors: World Meteorological Organization
-    title: State of the Global Climate Update for COP31
+    title: State of the Climate Update for COP31
     year: 2026
     in: WMO, Geneva
     url: https://library.wmo.int/idurl/4/69998
+  copernicus2026:
+    type: web
+    authors: Copernicus Climate Change Service (C3S), ECMWF
+    title: 2026 and the 4-year global temperature average on track to exceed 1.5°C above pre-industrial levels
+    year: 2026
+    in: 11 November 2026
+    url: https://climate.copernicus.eu/2026-and-4-year-global-temperature-average-track-exceed-15degc-above-pre-industrial-levels
   nobel-phys-2026:
     type: web
     authors: Nobel Prize Outreach

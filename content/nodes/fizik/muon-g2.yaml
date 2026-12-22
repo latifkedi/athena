@@ -20,24 +20,39 @@ summary:
 technical:
   tr: >-
     Deney a_μ = 116 592 070 5(148) × 10⁻¹² (127 ppb) değerini buldu. Yeni dünya ortalaması 116 592 071 5(145) × 10⁻¹²'dir.
-    2020 Kuram Girişimi tahmini hadronik vakum polarizasyonunu e⁺e⁻ → hadron verilerinden hesaplıyordu ve yaklaşık 5σ
-    fark veriyordu. 2025 güncellemesi kafes QCD hesaplarına dayanır ve deneyle uyumludur. Veri tabanlı ve kafes tabanlı
+    2020 Kuram Girişimi tahmini hadronik vakum polarizasyonunu e⁺e⁻ → hadron verilerinden hesaplıyordu. Bu tahminle
+    Brookhaven ölçümü arasındaki fark 3,7σ, Fermilab'ın 2023 sonucuyla arasındaki fark 5,0σ idi. 2025 güncellemesi bu
+    katkı için kafes QCD hesaplarına dayanır ve deneyle uyumludur. Veri tabanlı ve kafes tabanlı
     hesaplar arasındaki gerilim ise açık bir sorudur.
   en: >-
     The experiment found a_μ = 116 592 070 5(148) × 10⁻¹² (127 ppb); the new world average is 116 592 071 5(145) × 10⁻¹².
-    The 2020 Theory Initiative prediction computed hadronic vacuum polarisation from e⁺e⁻ → hadrons data and gave a
-    discrepancy of about 5σ. The 2025 update relies on lattice QCD and agrees with experiment. The tension between
+    The 2020 Theory Initiative prediction computed hadronic vacuum polarisation from e⁺e⁻ → hadrons data; it differed from
+    the Brookhaven measurement by 3.7σ and from Fermilab's 2023 result by 5.0σ. The 2025 update relies on lattice QCD for
+    this contribution and agrees with experiment. The tension between
     data-driven and lattice-based calculations is itself an open question.
 claims:
   - tr: Müonun anormal manyetik momenti 127 ppb hassasiyetle ölçülmüştür.
     en: The muon anomalous magnetic moment has been measured to 127 ppb.
     src: [g2-2025]
+  - tr: Güncellenen Standart Model tahmini ile deney ortalaması arasında, bugünkü hassasiyet düzeyinde bir gerilim yoktur.
+    en: At the current level of precision there is no tension between the updated Standard Model prediction and the experimental average.
+    src: [theory2025]
 evidence:
   - kind: measurement
     stance: for
     tr: 2020–2023 verileri, daha önce yayımlanan 2021 ve 2023 sonuçlarıyla uyumlu çıktı ve birleştirildi.
     en: The 2020–2023 data agreed with the previously published 2021 and 2023 results and were combined.
     src: [g2-2025]
+  - kind: theoretical
+    stance: for
+    tr: Hadronik vakum polarizasyonu için kafes QCD ortalamasını kullanan 2025 tahmini, deney ortalamasından (38 ± 63) × 10⁻¹¹ farklıdır.
+    en: The 2025 prediction, which uses a lattice-QCD average for hadronic vacuum polarisation, differs from the experimental average by (38 ± 63) × 10⁻¹¹.
+    src: [theory2025]
+  - kind: measurement
+    stance: against
+    tr: Fermilab'ın 2023 sonucu, e⁺e⁻ verilerine dayanan 2020 kuram tahmininden 5,0σ farklıydı. Yazarlar, güncel verilerle yapılacak bir tahminin daha küçük bir fark vermesinin beklendiğini de belirtti.
+    en: Fermilab's 2023 result differed by 5.0σ from the 2020 theory prediction based on e⁺e⁻ data; the authors also noted that an updated prediction would likely give a smaller discrepancy.
+    src: [theory2020, g2-2023]
 open:
   - tr: Hadronik katkının veri tabanlı ve kafes QCD hesapları neden farklı sonuç veriyor?
     en: Why do data-driven and lattice-QCD calculations of the hadronic contribution disagree?
@@ -49,3 +64,27 @@ sources:
     year: 2025
     in: Physical Review Letters 135, 101802
     arxiv: '2506.03069'
+  g2-2023:
+    type: article
+    authors: Muon g-2 Collaboration
+    title: Measurement of the positive muon anomalous magnetic moment to 0.20 ppm
+    year: 2023
+    in: Physical Review Letters 131, 161802
+    doi: 10.1103/PhysRevLett.131.161802
+    arxiv: '2308.06230'
+  theory2020:
+    type: article
+    authors: Aoyama, T. et al.
+    title: The anomalous magnetic moment of the muon in the Standard Model
+    year: 2020
+    in: Physics Reports 887, 1–166
+    doi: 10.1016/j.physrep.2020.07.006
+    arxiv: '2006.04822'
+  theory2025:
+    type: article
+    authors: Aliberti, R. et al.
+    title: 'The anomalous magnetic moment of the muon in the Standard Model: an update'
+    year: 2025
+    in: Physics Reports 1143, 1–158
+    doi: 10.1016/j.physrep.2025.08.002
+    arxiv: '2505.21476'
