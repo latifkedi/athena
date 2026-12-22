@@ -60,6 +60,7 @@ sources:
     title: Primitive Culture
     year: 1871
     in: John Murray, London
+    url: https://archive.org/details/primitiveculture0171tylo
   bird-david1999:
     type: article
     authors: Bird-David, N.
@@ -73,6 +74,7 @@ sources:
     title: 'Animism: Respecting the Living World'
     year: 2005
     in: Hurst, London
+    isbn: 978-1850657583
   undrip2007:
     type: report
     authors: United Nations General Assembly

@@ -90,10 +90,13 @@ sources:
     title: 'The Science of Low Energy Nuclear Reaction: A Comprehensive Compilation of Evidence and Explanations about Cold Fusion'
     year: 2007
     in: World Scientific, Singapore
+    doi: 10.1142/6425
+    isbn: 978-9812706201
   doe2004:
     type: report
     authors: US Department of Energy, Office of Science
     title: Report of the Review of Low Energy Nuclear Reactions
     year: 2004
     in: US DOE, Washington DC
+    url: https://web.archive.org/web/20061231030330/http://www.science.doe.gov/Sub/Newsroom/News_Releases/DOE-SC/2004/low_energy/CF_Final_120104.pdf
 related: [fuzyon]
