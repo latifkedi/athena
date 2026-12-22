@@ -426,6 +426,8 @@ export function initTree(): void {
    * the tooltip give it in full) and, on a phone, broken into lines when it would run off the screen; see fit().
    */
   const lineCount = new Map<string, number>();
+  /** on a phone: the scale at which the whole tree is shown and the edges of the screen there, in tree units */
+  let wholeTree: { k: number; range: [number, number] } | null = null;
   const nameLines = (id: string): string[] =>
     breakLines(byId.get(id)!.t.replace(/\s*\(.*\)$/, ''), lineCount.get(id) ?? 1);
   function drawName(txt: SVGTextElement, id: string, x: number, y: number): void {
@@ -470,7 +472,9 @@ export function initTree(): void {
       });
   }
   function resolveLv1Collisions(k = zoomTransform(svgEl!).k): void {
-    const shifts = placeLabels(lv1Labels(k), 1.5 / k);
+    // closer in, the names may run off the screen: the reader moves the tree
+    const range = wholeTree && k < wholeTree.k * 1.05 ? wholeTree.range : undefined;
+    const shifts = placeLabels(lv1Labels(k), 1.5 / k, range);
     gNodes.selectAll<SVGGElement, Placed>('g.t-node.lv1').each(function (d) {
       const base = labelTransform(d);
       const shift = shifts.get(d.id);
@@ -1025,10 +1029,13 @@ export function initTree(): void {
     // names keep their size on the screen, so the smaller the tree the more room they need; on a phone they
     // would leave no room for the tree, so the long ones are broken into lines instead
     lineCount.clear();
+    wholeTree = null;
     if (w < 720) {
       const mid = bb.x + bb.width / 2;
+      const half = (w / 2 - 4) / k;
+      wholeTree = { k, range: [mid - half, mid + half] };
       const outside = () =>
-        lv1Labels(k).filter((l) => corners(boxOf(l)).some(([x]) => Math.abs(x - mid) * k > w / 2 - 4)).map((l) => l.id);
+        lv1Labels(k).filter((l) => corners(boxOf(l)).some(([x]) => Math.abs(x - mid) > half)).map((l) => l.id);
       for (const n of [2, 3]) for (const id of outside()) lineCount.set(id, n);
     } else {
       const least = k * 0.85; // a long name may reach under the toolbar rather than shrink the tree further

@@ -10,7 +10,13 @@ test.beforeEach(async ({ page }) => {
   await page.waitForTimeout(300);
 });
 
-test('the names of the main branches are shown and none covers another', async ({ page }, info) => {
+for (const lang of ['', 'en/']) test(`the names of the main branches are shown and inside the screen (/${lang})`, async ({ page }, info) => {
+  if (lang) {
+    await page.goto(lang);
+    await expect(page.locator('g.t-node.lv1')).not.toHaveCount(0);
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(300);
+  }
   const all = await page.locator('g.t-node.lv1').count();
   const hidden = await page.locator('g.t-node.lv1.lv1-hidden').count();
   if (phone(info)) expect(hidden).toBeLessThanOrEqual(all / 4);
