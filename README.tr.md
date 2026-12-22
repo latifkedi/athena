@@ -49,6 +49,7 @@ npm run dev       # yerel geliştirme sunucusu
 npm run check     # içerik denetimi: şema, kaynaklar, söz seçimi
 npm test          # betiklerin birim testleri
 npm run build     # denetim + statik site (dist/) + arama dizini
+npm run test:site # dist/ bağlantıları ve sayfa başlıkları, ardından tarayıcı testi (bir kez: npx playwright install chromium)
 npm run preview   # derlenmiş siteyi sun
 ```
 

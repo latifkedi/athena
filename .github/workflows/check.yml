@@ -28,3 +28,13 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - run: npx playwright install --with-deps --only-shell chromium
+      - name: Check the built site (links, page heads) and its main pages in a browser
+        run: npm run test:site
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: smoke-test-screenshots
+          path: test-results
+          if-no-files-found: ignore
+          retention-days: 7

@@ -49,6 +49,7 @@ npm run dev       # local development server
 npm run check     # validate content: schema, sources, wording
 npm test          # unit tests of the scripts
 npm run build     # check + static site in dist/ + search index
+npm run test:site # links and page heads in dist/, then a browser smoke test (once: npx playwright install chromium)
 npm run preview   # serve the built site
 ```
 

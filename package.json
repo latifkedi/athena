@@ -9,6 +9,7 @@
     "build": "node scripts/check-content.mjs && astro build && pagefind --site dist",
     "preview": "astro preview",
     "test": "node --test \"tests/unit/*.test.mjs\"",
+    "test:site": "node --test \"tests/built/*.test.mjs\" && playwright test",
     "check": "node scripts/check-content.mjs",
     "feed": "node scripts/fetch-latest.mjs",
     "archive": "node scripts/archive-sources.mjs",
@@ -30,6 +31,8 @@
     "satori": "^0.33.5"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@types/d3": "^7.4.3",
     "pagefind": "^1.5.2"
   }
