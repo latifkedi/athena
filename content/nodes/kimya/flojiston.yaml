@@ -57,6 +57,7 @@ sources:
     title: Physica subterranea (with Specimen Beccherianum)
     year: 1703
     in: Leipzig
+    url: https://archive.org/details/bub_gb_covAIw32HC4C
   chang2012:
     type: book
     authors: Chang, H.
@@ -70,4 +71,5 @@ sources:
     title: Traité élémentaire de chimie
     year: 1789
     in: Cuchet, Paris
+    url: https://archive.org/details/b28777050_0001
 related: [lavoisier]

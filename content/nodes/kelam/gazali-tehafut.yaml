@@ -54,6 +54,7 @@ sources:
     title: The Incoherence of the Philosophers
     year: 2000
     in: Brigham Young University Press, Provo
+    isbn: 978-0842524667
   tdv-tehafut:
     type: encyclopedia
     title: Tehâfütü'l-felâsife
@@ -65,18 +66,23 @@ sources:
     title: 'Islam and Science: Religious Orthodoxy and the Battle for Rationality'
     year: 1991
     in: Zed Books, London
+    isbn: 978-1856490245
   griffel2009:
     type: book
     authors: Griffel, F.
     title: "Al-Ghazālī's Philosophical Theology"
     year: 2009
     in: Oxford University Press
+    doi: 10.1093/acprof:oso/9780195331622.001.0001
+    isbn: 978-0195331622
   saliba2007:
     type: book
     authors: Saliba, G.
     title: Islamic Science and the Making of the European Renaissance
     year: 2007
     in: MIT Press, Cambridge MA
+    doi: 10.7551/mitpress/3981.001.0001
+    isbn: 978-0262195577
 related: [ibn-rusd, ibn-sina, esarilik]
 links:
   - { to: ibn-sina, rel: opposes }

@@ -59,12 +59,14 @@ sources:
     title: The Incoherence of the Philosophers
     year: 2000
     in: Brigham Young University Press, Provo (Discussion 17)
+    isbn: 978-0842524667
   vandenbergh1954:
     type: book
     authors: İbn Rüşd / Ibn Rushd; van den Bergh, S. (trans.)
     title: "Averroes' Tahafut al-Tahafut (The Incoherence of the Incoherence)"
     year: 1954
     in: E. J. W. Gibb Memorial Trust / Oxford University Press
+    url: https://lccn.loc.gov/55004157
 related: [gazali-tehafut, ibn-rusd, teistik-evrim, islam-ve-evrim]
 links:
   - { to: mutezile, rel: opposes }

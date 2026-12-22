@@ -55,6 +55,7 @@ sources:
     title: A New System of Chemical Philosophy, Part I
     year: 1808
     in: R. Bickerstaff, Manchester
+    doi: 10.5479/sil.324338.39088000885681
   einstein1905c:
     type: article
     authors: Einstein, A.
@@ -68,12 +69,17 @@ sources:
     title: Mouvement brownien et réalité moléculaire
     year: 1909
     in: Annales de Chimie et de Physique 18, 5–114
+    url: https://archive.org/details/brownianmovement00perr
+    note:
+      tr: "Bağlantı, F. Soddy'nin 1910 tarihli İngilizce çevirisine gider."
+      en: "The link leads to F. Soddy's English translation of 1910."
   nye1972:
     type: book
     authors: Nye, M. J.
     title: "Molecular Reality: A Perspective on the Scientific Work of Jean Perrin"
     year: 1972
     in: Macdonald, London
+    isbn: 978-0444195968
 related: [kelam-atomculugu, mendeleyev]
 links:
   - { to: lavoisier, rel: builds-on }
