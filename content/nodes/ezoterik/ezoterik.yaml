@@ -39,12 +39,16 @@ sources:
     title: Access to Western Esotericism
     year: 1994
     in: SUNY Press, Albany
+    doi: 10.1515/9781438402239
+    isbn: 978-0791421772
   hanegraaff2012:
     type: book
     authors: Hanegraaff, W. J.
     title: 'Esotericism and the Academy: Rejected Knowledge in Western Culture'
     year: 2012
     in: Cambridge University Press
+    doi: 10.1017/cbo9781139048064
+    isbn: 978-0521196215
 positions:
   - who:
       tr: Wouter Hanegraaff

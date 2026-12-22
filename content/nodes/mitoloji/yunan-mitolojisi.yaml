@@ -43,10 +43,12 @@ sources:
     title: Theogony and Works and Days
     year: 1988
     in: Oxford University Press
+    isbn: 978-0192817884
   burkert1985:
     type: book
     authors: Burkert, W.
     title: Greek Religion
     year: 1985
     in: Harvard University Press, Cambridge MA
+    isbn: 978-0674362802
 related: [mitoloji, yaratilis-anlatilari]
