@@ -78,6 +78,7 @@ sources:
     title: 'The Faith and Practice of al-Ghazālī (translation of al-Munqidh min al-Ḍalāl)'
     year: 1953
     in: George Allen & Unwin, London
+    url: https://lccn.loc.gov/53008071
   sep-mysticism:
     type: encyclopedia
     authors: Gellman, J.
@@ -90,4 +91,6 @@ sources:
     title: 'Islamic Mysticism: A Short History'
     year: 2000
     in: Brill, Leiden
+    doi: 10.1163/ej.9789004194625.i-358
+    isbn: 978-9004107175
 related: [bilinc, islam]
