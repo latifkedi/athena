@@ -73,18 +73,21 @@ sources:
     title: The Complete Pyramids
     year: 1997
     in: Thames & Hudson, London
+    isbn: 978-0500050842
   tallet2017:
     type: book
     authors: Tallet, P.
     title: 'Les papyrus de la mer Rouge I: le « journal de Merer » (Papyrus Jarf A et B)'
     year: 2017
     in: Institut français d'archéologie orientale, Le Caire
+    isbn: 978-2724707069
   houdin2006:
     type: book
     authors: Houdin, J.-P.
     title: 'Khufu: The Secrets Behind the Building of the Great Pyramid'
     year: 2006
     in: Farid Atiya Press, Cairo
+    isbn: 978-9771730613
   morishima2017:
     type: article
     authors: Morishima, K. et al.

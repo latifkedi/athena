@@ -59,6 +59,8 @@ sources:
     title: Foundations of the Neuron Doctrine
     year: 1991
     in: Oxford University Press
+    doi: 10.1093/oso/9780195064919.001.0001
+    isbn: 978-0195064919
   nobel1906:
     type: web
     authors: Nobel Prize Outreach

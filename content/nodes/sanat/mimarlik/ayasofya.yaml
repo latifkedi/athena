@@ -45,12 +45,14 @@ sources:
     title: "Hagia Sophia: Architecture, Structure and Liturgy of Justinian's Great Church"
     year: 1988
     in: Thames & Hudson, London
+    isbn: 978-0500340981
   procopius-buildings:
     type: book
     authors: Prokopios / Procopius; Dewing, H. B. (trans.)
     title: Buildings
     year: 1940
     in: Loeb Classical Library, Harvard University Press
+    doi: 10.4159/dlcl.procopius-buildings.1940
   unesco-istanbul:
     type: web
     authors: UNESCO World Heritage Centre
