@@ -2,7 +2,7 @@ id: sokrates-oncesi
 parent: felsefe
 type: tradition
 date: { year: -585, approx: true }
-people: [Thales, Anaksimandros, Herakleitos, Parmenides, Demokritos]
+people: [Thales, Anaksimandros / Anaximander, Herakleitos / Heraclitus, Parmenides, Demokritos / Democritus]
 title:
   tr: Sokrates öncesi filozoflar ve antik atomculuk
   en: The Presocratics and ancient atomism
