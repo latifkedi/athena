@@ -159,7 +159,7 @@ for (const n of nodes.values()) {
   if (n.parent && nodes.get(n.parent)?.parent == null && !['canopy', 'roots'].includes(n.side))
     err(f, 'top-level nodes need side: canopy | roots');
   // a recent study named in the text should be in the source list (one line per node, both languages)
-  const citedSources = { ...local, ...Object.fromEntries(cited.map(([k]) => [k, shared[k.slice(1)]]).filter(([, s]) => s)) };
+  const citedSources = { ...local, ...Object.fromEntries(cited.filter(([k]) => k.startsWith('@')).map(([k]) => [k, shared[k.slice(1)]]).filter(([, s]) => s)) };
   const mentions = [n.summary, n.technical].flatMap((x) => ['tr', 'en'].flatMap((l) => uncitedMentions(x?.[l], citedSources)));
   if (mentions.length) warn(f, `named in the text but not in the sources: ${[...new Set(mentions)].join(', ')}`);
   for (const field of ['summary', 'technical']) {

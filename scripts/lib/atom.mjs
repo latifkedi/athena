@@ -12,7 +12,11 @@ export const decode = (s) =>
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
+    .replace(/&apos;/g, "'")
+    .replace(/&#(?:x([0-9a-f]+)|(\d+));/gi, (all, hex, dec) => {
+      const code = hex ? parseInt(hex, 16) : Number(dec);
+      return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : all;
+    })
     .replace(/&amp;/g, '&');
 
 const ACCENTS = { "'": '\u0301', '`': '\u0300', '^': '\u0302', '"': '\u0308', '~': '\u0303', '=': '\u0304', '.': '\u0307', u: '\u0306', v: '\u030C', H: '\u030B', c: '\u0327', k: '\u0328', r: '\u030A' };
@@ -28,21 +32,36 @@ export const untex = (s) =>
     .normalize('NFC');
 
 /** "A. Author, B. Author (Some University, City)" → names only */
-const splitCreators = (s) =>
-  untex(s)
-    .replace(/\([^()]*\)/g, '')
-    .split(/,|\s+and\s+/);
+const splitCreators = (s) => {
+  let names = untex(s);
+  // from the inside out: "(University of California (UCLA), Los Angeles)"
+  for (let before = ''; before !== names; ) {
+    before = names;
+    names = names.replace(/\([^()]*\)/g, '');
+  }
+  return names.split(/,|\s+and\s+/);
+};
 
+/** The address of the abstract page; the attributes of <link> come in any order. */
+function pageOf(entry) {
+  const links = [...entry.matchAll(/<link\s([^>]*)>/g)].map((m) => ({
+    rel: m[1].match(/rel="([^"]*)"/)?.[1] ?? 'alternate', // the default in Atom
+    href: decode(m[1].match(/href="([^"]*)"/)?.[1] ?? ''),
+  }));
+  return links.find((l) => l.rel === 'alternate' && l.href)?.href;
+}
+
+/** Throws when arXiv reports a failure: it does so with HTTP 200 and an entry named "Error". */
 export function parseAtom(xml, source, category) {
   const entries = xml.split(/<entry[\s>]/).slice(1);
   return entries.map((e) => {
     const pick = (re) => decode(clean((e.match(re) || [])[1]));
+    if (/arxiv\.org\/api\/errors/.test(pick(/<id>([\s\S]*?)<\/id>/)))
+      throw new Error(`arXiv: ${pick(/<summary[^>]*>([\s\S]*?)<\/summary>/) || 'error'}`);
     let authors = [...e.matchAll(/<name>([\s\S]*?)<\/name>/g)].map((m) => decode(m[1]));
     if (!authors.length)
       authors = [...e.matchAll(/<dc:creator[^>]*>([\s\S]*?)<\/dc:creator>/g)].flatMap((m) => splitCreators(decode(m[1])));
-    const link =
-      (e.match(/<link[^>]*rel="alternate"[^>]*href="([^"]+)"/) || e.match(/<link[^>]*href="([^"]+)"/) || [])[1] ||
-      pick(/<id>([\s\S]*?)<\/id>/);
+    const link = pageOf(e) || pick(/<id>([\s\S]*?)<\/id>/);
     return {
       title: pick(/<title[^>]*>([\s\S]*?)<\/title>/),
       authors: shortAuthors(authors),

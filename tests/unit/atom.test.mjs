@@ -34,6 +34,28 @@ test('the daily listing form: authors in <dc:creator>, with TeX accents and affi
   assert.equal(p.url, 'https://arxiv.org/abs/2612.00002');
 });
 
+test('an error that arXiv sends as an entry is a failure, not a paper', () => {
+  const error = `<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>http://arxiv.org/api/errors#max_results_must_be_an_integer</id>
+<title>Error</title><summary>max_results must be an integer</summary><author><name>arXiv api core</name></author></entry></feed>`;
+  assert.throws(() => parseAtom(error, 'arXiv', 'math'), /max_results must be an integer/);
+});
+
+test('the page of the paper is found in any order of links and attributes', () => {
+  const entry = (links) => parseAtom(`<feed><entry><id>http://arxiv.org/abs/9</id>${links}</entry></feed>`, 'arXiv', '')[0].url;
+  const pdf = '<link title="pdf" href="http://arxiv.org/pdf/1" rel="related" type="application/pdf"/>';
+  assert.equal(entry(`${pdf}<link href="http://arxiv.org/abs/1" rel="alternate"/>`), 'https://arxiv.org/abs/1');
+  assert.equal(entry(`${pdf}<link rel="alternate" href="http://arxiv.org/abs/1?a=1&amp;b=2"/>`), 'https://arxiv.org/abs/1?a=1&b=2');
+  assert.equal(entry(pdf), 'https://arxiv.org/abs/9');
+});
+
+test('character references and nested affiliations', () => {
+  const e = `<feed><entry><title>Bell&apos;s &#x3B1; &#945; &amp;#39;</title>
+<dc:creator>Ann Author (University of California (UCLA), Los Angeles), Bo Two</dc:creator></entry></feed>`;
+  const [p] = parseAtom(e, 'arXiv', '');
+  assert.equal(p.title, "Bell's α α &#39;");
+  assert.equal(p.authors, 'Ann Author, Bo Two');
+});
+
 test('an entry without authors gives an empty string, an empty feed gives nothing', () => {
   assert.equal(parseAtom('<feed><entry><title>T</title></entry></feed>', 'arXiv', '')[0].authors, '');
   assert.deepEqual(parseAtom('<feed></feed>', 'arXiv', ''), []);

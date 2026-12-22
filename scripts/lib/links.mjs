@@ -5,7 +5,10 @@ const REFUSED = [401, 403, 429, 503];
 
 export const answered = (code) => typeof code === 'number' && code >= 200 && code < 400;
 
-/** Many servers answer HEAD with an error although the page is there, so every bad answer is retried with GET. */
+/** Asking again at once would not help: the server slows us down or is slow itself. Neither is reported (see judge). */
+const NO_RETRY = [429, 503, 'TimeoutError'];
+
+/** Many servers answer HEAD with an error although the page is there, so a bad answer is retried with GET. */
 export async function probe(url, { fetchImpl = fetch, userAgent = 'athena-linkcheck', timeout = 25000 } = {}) {
   let last = { code: 'unknown' };
   for (const method of ['HEAD', 'GET']) {
@@ -22,6 +25,7 @@ export async function probe(url, { fetchImpl = fetch, userAgent = 'athena-linkch
     } catch (e) {
       last = { code: e.cause?.code ?? e.name, network: true };
     }
+    if (NO_RETRY.includes(last.code)) return last;
   }
   return last;
 }
@@ -34,6 +38,7 @@ export function judge(result, before, today) {
   const { code, network } = result;
   const gone = code === 404 || code === 410 || code === 'ENOTFOUND';
   const serverError = typeof code === 'number' && code >= 500 && !REFUSED.includes(code);
+  // a slow answer is not reported; a server that cannot even be connected to is
   const failing = gone || serverError || (network && code !== 'TimeoutError');
   if (!failing) return null;
   const count = (before?.count ?? 0) + 1;

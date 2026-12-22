@@ -113,7 +113,8 @@ const jsonLd = [
     license: 'https://creativecommons.org/licenses/by-sa/4.0/',
     isPartOf: { '@type': 'WebSite', name: 'Athena', url: siteRoot + url(routes.home[lang]) },
   },
-  {
+  // the root has nothing above it, and a path of one step is not valid for search engines
+  crumbs.length > 1 && {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: crumbs.map((n, i) => ({
@@ -123,7 +124,7 @@ const jsonLd = [
       item: siteRoot + url(nodePath(n.id, lang)),
     })),
   },
-];
+].filter((x) => !!x);
 ---
 
 <Base

@@ -6,6 +6,7 @@ const node = (id, parent, en, extra = {}) => [id, { id, parent, type: 'idea', ti
 const nodes = new Map([
   node('bilisim', 'insanlik', 'Computing', { type: 'field' }),
   node('turing', 'bilisim', 'The Turing machine and computability', { people: ['Alan Turing'] }),
+  node('bohr', 'bilisim', 'The atom', { people: ['Niels Bohr'] }),
   node('kelam', 'insanlik', 'Kalam', { type: 'field' }),
   node('gazali', 'kelam', 'The Incoherence', { people: ['Gazzâlî / al-Ghazālī (Algazel)'] }),
   node('felasife', 'kelam', 'Peripatetic thought', { keywords: ['felâsife'] }),

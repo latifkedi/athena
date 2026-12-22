@@ -34,6 +34,18 @@ test('HEAD fails on the network, GET decides', async () => {
   });
 });
 
+test('a server that slows us down is not asked twice', async () => {
+  for (const [answer, code] of [[429, 429], [503, 503], [Object.assign(new Error('slow'), { name: 'TimeoutError' }), 'TimeoutError']]) {
+    const s = server({ HEAD: answer, GET: 200 });
+    const res = await probe('https://x', s);
+    assert.equal(res.code, code);
+    assert.deepEqual(s.seen, ['HEAD']);
+    assert.equal(judge(res, { count: 5 }, 'd'), null);
+  }
+  // a host that takes no connection at all, month after month, is reported
+  assert.equal(judge({ code: 'UND_ERR_CONNECT_TIMEOUT', network: true }, { count: 1 }, 'd').show, true);
+});
+
 test('refusals and slow answers are not reported', () => {
   for (const code of [200, 301, 401, 403, 429, 503]) assert.equal(judge({ code }, { count: 5 }, 'd'), null);
   assert.equal(judge({ code: 'TimeoutError', network: true }, { count: 5 }, 'd'), null);

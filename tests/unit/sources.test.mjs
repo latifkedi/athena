@@ -7,6 +7,8 @@ test('yearOf reads numbers, ranges and years before the common era', () => {
   assert.equal(yearOf('1905–1906'), 1905);
   assert.equal(yearOf('MÖ 350'), -350);
   assert.equal(yearOf('c. 350 BCE'), -350);
+  assert.equal(yearOf('2. baskı, 1995'), 1995);
+  assert.equal(yearOf('MÖ 44'), -44);
   assert.equal(yearOf(undefined), undefined);
   assert.equal(yearOf('t.y.'), undefined);
 });
@@ -32,5 +34,6 @@ test('uncitedMentions finds recent works named in the text but missing from the 
     'Welbanks et al. (2025)',
   ]);
   assert.deepEqual(uncitedMentions('Muller (1999) ve Darwin (1859) anılır; Artemis I (2022) uçtu.', sources), []);
+  assert.deepEqual(uncitedMentions('Yıldız (2024) gösterdi.', { a: { authors: 'Yildiz, M.' } }), []);
   assert.deepEqual(uncitedMentions(undefined, {}), []);
 });

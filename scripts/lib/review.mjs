@@ -85,7 +85,7 @@ export function matchPapers(nodes, branches, cited = new Set()) {
       for (const id of pool) {
         const shared = [...words.get(id)].filter((w) => pw.has(w));
         const strong = shared.filter((w) => df.get(w) <= 3 && w.length >= 5);
-        const named = shared.filter((w) => names.get(id).has(w) && w.length >= 5);
+        const named = shared.filter((w) => names.get(id).has(w));
         if (!(named.length || (strong.length && shared.length >= 2))) continue;
         const score = (strong.length + named.length) * 2 + shared.length;
         if (!best || score > best.score) best = { id, score, shared };

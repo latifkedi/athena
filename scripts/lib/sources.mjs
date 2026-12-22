@@ -3,7 +3,8 @@
 /** The first year written in a source: 1965, "1905–1906" → 1905, "MÖ 350" and "c. 350 BCE" → -350. */
 export function yearOf(value) {
   if (typeof value === 'number') return value;
-  const m = String(value ?? '').match(/\d{1,4}/);
+  // "2. baskı, 1995" is 1995; a shorter number counts only when there is no other ("MÖ 44")
+  const m = String(value ?? '').match(/\d{3,4}/) ?? String(value ?? '').match(/\d{1,2}/);
   if (!m) return undefined;
   return /MÖ|BCE|\bBC\b/i.test(String(value)) ? -Number(m[0]) : Number(m[0]);
 }
@@ -25,7 +26,7 @@ export const expectedYear = (s) => yearOf(s.doi_year ?? s.year);
 
 /** Mentions such as "Taylor (2025)" or "Welbanks et al. (2025)" whose name appears in none of the sources. */
 export function uncitedMentions(text, sources) {
-  const fold = (x) => String(x).normalize('NFD').replace(/[\u0300-\u036F]/g, '').toLowerCase();
+  const fold = (x) => String(x).normalize('NFD').replace(/[\u0300-\u036F]/g, '').toLowerCase().replace(/ı/g, 'i');
   const known = fold(Object.values(sources).map((s) => `${s?.authors ?? ''} ${s?.title ?? ''} ${s?.in ?? ''}`).join(' '));
   const re = /(\p{Lu}[\p{L}-]{2,})(?:,? (?:et al\.|vd\.|ve arkadaşları|and colleagues|(?:ve|and|&) \p{Lu}[\p{L}-]+))? \(((?:19|20)\d\d)\)/gu;
   return [...String(text ?? '').matchAll(re)]
