@@ -88,12 +88,14 @@ sources:
     title: 'A History of the Theories of Aether and Electricity, Vol. 2: The Modern Theories 1900–1926'
     year: 1953
     in: Thomas Nelson, London
+    url: https://lccn.loc.gov/a52009378
   pais1982:
     type: book
     authors: Pais, A.
     title: "'Subtle is the Lord...': The Science and the Life of Albert Einstein"
     year: 1982
     in: Oxford University Press
+    isbn: 978-0198539070
 related: [eter, maxwell, nukleer-fisyon]
 links:
   - { to: maxwell, rel: builds-on }

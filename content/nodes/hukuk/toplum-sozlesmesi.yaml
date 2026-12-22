@@ -60,10 +60,12 @@ sources:
     title: Du contrat social
     year: 1762
     in: Marc-Michel Rey, Amsterdam
+    url: https://archive.org/details/ducontratsoc00rous
   hume1748b:
     type: book
     authors: Hume, D.
     title: Of the Original Contract
     year: 1748
     in: Essays, Moral and Political (3rd edition), A. Millar, London
+    url: https://archive.org/details/Essays-moral-and-political-By-David-Hume-PHAIDRA_o_143723
 related: [kuvvetler-ayriligi]

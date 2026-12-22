@@ -63,6 +63,7 @@ sources:
     title: Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätstheorie
     year: 1915
     in: Sitzungsberichte der Preußischen Akademie der Wissenschaften, 831–839
+    url: https://archive.org/details/SitzungsberichtePreussAkad19152
 related: [kalkulus, genel-gorelilik, kepler]
 links:
   - { to: kepler, rel: builds-on }

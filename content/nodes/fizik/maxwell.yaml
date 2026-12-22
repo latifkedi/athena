@@ -50,6 +50,7 @@ sources:
     title: Electric Waves
     year: 1893
     in: Macmillan, London (translation of Untersuchungen über die Ausbreitung der elektrischen Kraft, 1892)
+    url: https://archive.org/details/b2172457x
 related: [induksiyon, eter, ozel-gorelilik]
 links:
   - { to: induksiyon, rel: builds-on }
