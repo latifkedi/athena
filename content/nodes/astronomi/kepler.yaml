@@ -44,6 +44,7 @@ sources:
     title: Astronomia Nova
     year: 1609
     in: Gotthard Vögelin, Heidelberg
+    doi: 10.5479/sil.126675.39088002685477
 related: [newton-principia, astroloji]
 links:
   - { to: kopernik, rel: builds-on }

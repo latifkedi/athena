@@ -57,22 +57,29 @@ sources:
     title: 'The Language of God: A Scientist Presents Evidence for Belief'
     year: 2006
     in: Free Press, New York
+    isbn: 978-0743286398
   jp2-1996:
     type: report
     authors: John Paul II
     title: 'Message to the Pontifical Academy of Sciences: On Evolution (22 October 1996)'
     year: 1996
     in: "L'Osservatore Romano (English edition), 30 October 1996"
+    url: https://www.vatican.va/content/john-paul-ii/fr/messages/pont_messages/1996/documents/hf_jp-ii_mes_19961022_evoluzione.html
+    note:
+      tr: "Bağlantı, mesajın Vatikan sitesindeki Fransızca metnine gider."
+      en: "The link leads to the French text of the message on the Vatican website."
   numbers2006:
     type: book
     authors: Numbers, R. L.
     title: 'The Creationists: From Scientific Creationism to Intelligent Design'
     year: 2006
     in: Harvard University Press, expanded edition
+    isbn: 978-0674023390
   dawkins2006:
     type: book
     authors: Dawkins, R.
     title: The God Delusion
     year: 2006
     in: Bantam Press, London
+    isbn: 978-0593055489
 related: [esarilik, islam-ve-evrim]
