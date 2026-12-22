@@ -53,12 +53,17 @@ sources:
     title: Die Ätiologie der Milzbrand-Krankheit, begründet auf die Entwicklungsgeschichte des Bacillus Anthracis
     year: 1876
     in: Beiträge zur Biologie der Pflanzen 2, 277–310
+    doi: 10.25646/5064
+    note:
+      tr: "DOI, Robert Koch Enstitüsü'nün 2010'da yayımladığı dijital kopyaya gider."
+      en: "The DOI leads to the digital copy published by the Robert Koch Institute in 2010."
   semmelweis1861:
     type: book
     authors: Semmelweis, I.
     title: Die Ätiologie, der Begriff und die Prophylaxis des Kindbettfiebers
     year: 1861
     in: Hartleben, Pest–Wien–Leipzig
+    url: https://www.deutschestextarchiv.de/semmelweis_kindbettfieber_1861
   fredricks1996:
     type: article
     authors: Fredricks, D. N.; Relman, D. A.
