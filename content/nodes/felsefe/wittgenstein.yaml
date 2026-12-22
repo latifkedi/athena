@@ -54,12 +54,14 @@ sources:
     title: Tractatus Logico-Philosophicus
     year: 1922
     in: Kegan Paul, Trench, Trubner & Co., London
+    url: https://lccn.loc.gov/23006615
   pi1953:
     type: book
     authors: Wittgenstein, L.; Anscombe, G. E. M. (trans.)
     title: Philosophische Untersuchungen / Philosophical Investigations
     year: 1953
     in: Blackwell, Oxford
+    url: https://lccn.loc.gov/53003007
   sep-wittgenstein:
     type: encyclopedia
     authors: Biletzki, A.; Matar, A.

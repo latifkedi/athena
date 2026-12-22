@@ -133,12 +133,15 @@ sources:
     title: Free Will and Predestination in Early Islam
     year: 1948
     in: Luzac, London
+    url: https://lccn.loc.gov/50020361
   rudolph2015:
     type: book
     authors: Rudolph, U.
     title: Al-Māturīdī and the Development of Sunnī Theology in Samarqand
     year: 2015
     in: Brill, Leiden
+    doi: 10.1163/9789004261846
+    isbn: 978-9004234154
 open:
   - tr: Bilinçli bir kararın beyin etkinliğiyle zamanlaması, sorumluluk ve özgürlük tartışmasında ne kadar belirleyicidir?
     en: How much does the timing of a conscious decision relative to brain activity matter for the debate on responsibility and freedom?

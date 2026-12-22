@@ -52,18 +52,21 @@ sources:
     title: Die fröhliche Wissenschaft
     year: 1882
     in: Ernst Schmeitzner, Chemnitz
+    url: https://openlibrary.org/books/OL2982796M
   nietzsche1887:
     type: book
     authors: Nietzsche, F.
     title: 'Zur Genealogie der Moral: Eine Streitschrift'
     year: 1887
     in: C. G. Naumann, Leipzig
+    url: https://openlibrary.org/books/OL19132882M
   kaufmann1950:
     type: book
     authors: Kaufmann, W.
     title: 'Nietzsche: Philosopher, Psychologist, Antichrist'
     year: 1950
     in: Princeton University Press
+    url: https://lccn.loc.gov/50010754
   sep-nietzsche:
     type: encyclopedia
     authors: Anderson, R. L.
