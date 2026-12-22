@@ -1,19 +1,30 @@
-# Validates content on pull requests and non-default branches (no deploy).
+# Validates content, scripts and the built site. It never deploys: on the default branch it runs next to the
+# Deploy workflow, which does not wait for it.
 name: Check content
 
 on:
   pull_request:
   push:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
-    if: github.event_name == 'pull_request' || github.ref_name != github.event.repository.default_branch
+    # a branch of this repository is already checked by its push; pull requests are checked when they come from a fork
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm test
       - run: npm run build
