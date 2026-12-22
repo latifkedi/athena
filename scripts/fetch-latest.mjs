@@ -24,6 +24,7 @@ import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
+import { parseAtom, shortAuthors } from './lib/atom.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const PER_FEED = 8;
@@ -40,6 +41,8 @@ function walk(dir) {
   return out;
 }
 
+// shown as an annotation on the run in GitHub Actions
+const warn = (m) => console.warn(process.env.GITHUB_ACTIONS ? `::warning title=Feed::${m}` : `  warn  ${m}`);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function get(url, as = 'text') {
@@ -57,36 +60,6 @@ async function get(url, as = 'text') {
 }
 
 const clean = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
-const shortAuthors = (list) => {
-  const a = list.map(clean).filter(Boolean);
-  return a.length > 3 ? `${a.slice(0, 3).join(', ')} et al.` : a.join(', ');
-};
-const decode = (s) =>
-  s
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&amp;/g, '&');
-
-function parseAtom(xml, source, category) {
-  const entries = xml.split(/<entry[\s>]/).slice(1);
-  return entries.map((e) => {
-    const pick = (re) => decode(clean((e.match(re) || [])[1]));
-    const authors = [...e.matchAll(/<name>([\s\S]*?)<\/name>/g)].map((m) => decode(m[1]));
-    const link =
-      (e.match(/<link[^>]*rel="alternate"[^>]*href="([^"]+)"/) || e.match(/<link[^>]*href="([^"]+)"/) || [])[1] ||
-      pick(/<id>([\s\S]*?)<\/id>/);
-    return {
-      title: pick(/<title[^>]*>([\s\S]*?)<\/title>/),
-      authors: shortAuthors(authors),
-      date: (pick(/<published>([\s\S]*?)<\/published>/) || pick(/<updated>([\s\S]*?)<\/updated>/)).slice(0, 10),
-      url: link.replace(/^http:/, 'https:'),
-      source,
-      category,
-    };
-  });
-}
 
 async function arxiv(cat) {
   const q = cat.includes('.') ? `cat:${cat}` : `cat:${cat}*`;
@@ -94,8 +67,8 @@ async function arxiv(cat) {
   let items = [];
   try {
     items = parseAtom(await get(url), 'arXiv', cat);
-  } catch {
-    /* fall back to the listing feed below */
+  } catch (e) {
+    warn(`arXiv API failed for ${cat} (${e.message}); using the daily listing instead`);
   }
   if (!items.length) items = parseAtom(await get(`https://rss.arxiv.org/atom/${cat}`), 'arXiv', cat).slice(0, PER_FEED);
   await sleep(3500); // arXiv asks for a pause between API calls

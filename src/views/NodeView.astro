@@ -380,7 +380,7 @@ const bibtex = `@misc{athena_${node.id.replace(/-/g, '_')},
                         </a>
                         <span class="muted small">
                           {' '}
-                          — {p.authors} · {p.date} · {p.source}
+                          — {[p.authors, p.date, p.source].filter(Boolean).join(' · ')}
                         </span>
                       </li>
                     ))}
