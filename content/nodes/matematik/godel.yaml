@@ -69,4 +69,6 @@ sources:
     title: "The Emperor's New Mind"
     year: 1989
     in: Oxford University Press
+    doi: 10.1093/oso/9780198519737.001.0001
+    isbn: 978-0198519737
 related: [turing, bilinc]

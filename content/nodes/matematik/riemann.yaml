@@ -50,6 +50,7 @@ sources:
     title: Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse
     year: 1859
     in: Monatsberichte der Königlich Preußischen Akademie der Wissenschaften zu Berlin, 671–680
+    url: https://www.claymath.org/collections/riemanns-1859-manuscript/
   platt2021:
     type: article
     authors: Platt, D.; Trudgian, T.
@@ -63,6 +64,7 @@ sources:
     title: Sur la distribution des nombres premiers
     year: 1914
     in: Comptes Rendus de l'Académie des Sciences 158, 1869–1872
+    url: https://archive.org/details/ComptesRendusAcademieDesSciences0158
   clay-riemann:
     type: web
     title: Riemann Hypothesis

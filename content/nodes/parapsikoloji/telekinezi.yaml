@@ -66,6 +66,10 @@ sources:
     title: 'Correlations of random binary sequences with pre-stated operator intention: a review of a 12-year program'
     year: 1997
     in: Journal of Scientific Exploration 11(3), 345–367
+    url: https://www.global-mind.org/papers/pear/correlations.12yr.pdf
+    note:
+      tr: "Bağlantı, araştırma ekibinin yeniden basımına gider."
+      en: "The link leads to the research group's reprint."
   jahn2000:
     type: article
     authors: Jahn, R. et al.
