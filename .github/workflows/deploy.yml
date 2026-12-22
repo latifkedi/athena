@@ -4,10 +4,12 @@
 #   research, archives source links in the Wayback Machine, checks for broken links,
 #   commits that data, opens a review list of papers that may concern existing nodes,
 #   then rebuilds.
+# Jobs that install and run packages can only read the repository; the one that writes installs nothing.
 name: Deploy
 
 on:
   push:
+    branches: [main] # a push elsewhere would take the place of a deploy that waits in the queue below
   workflow_dispatch:
     inputs:
       refresh:
@@ -18,101 +20,162 @@ on:
     - cron: '17 4 1 * *'
 
 permissions:
-  contents: write
-  pages: write
-  id-token: write
-  issues: write # the monthly review list is opened as an issue
+  contents: read
 
 concurrency:
-  group: pages
+  # a run started by hand on another branch does nothing, so it must not push a waiting deploy out either
+  group: ${{ github.ref == 'refs/heads/main' && 'pages' || github.ref }}
   cancel-in-progress: false
 
 jobs:
-  build:
-    if: github.event_name != 'push' || github.ref_name == github.event.repository.default_branch
+  refresh:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh))
     runs-on: ubuntu-latest
+    timeout-minutes: 75 # more than its steps together, so what they fetched is always saved
     steps:
-      # build the tip of the branch, not the commit that queued this run, so a run that waited
-      # behind a monthly refresh still publishes the data that refresh pushed
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.ref_name }}
-          # full history: node pages show when they were added and last changed
-          fetch-depth: 0
-
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
-
       - run: npm ci
 
-      - name: Fetch newest papers and archive sources
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh)
+      # each step stands alone: when one fails, its file keeps last month's data and the others still run
+      - name: Fetch newest papers
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }} # optional; see README "Optional settings"
+        run: npm run feed
+      - name: Archive sources
         continue-on-error: true
         timeout-minutes: 30
         env:
-          # all optional; see README "Optional settings"
-          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
-          IA_ACCESS_KEY: ${{ secrets.IA_ACCESS_KEY }}
-          IA_SECRET_KEY: ${{ secrets.IA_SECRET_KEY }}
-        run: |
-          npm run feed
-          npm run archive
-          npm run links
-
-      - name: Open the monthly review list
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh)
+          IA_ACCESS_KEY: ${{ secrets.IA_ACCESS_KEY }} # optional
+          IA_SECRET_KEY: ${{ secrets.IA_SECRET_KEY }} # optional
+        run: npm run archive
+      - name: Check source links
         continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
+        timeout-minutes: 15
+        run: npm run links
+      - name: Match new papers with existing nodes
+        continue-on-error: true
+        # the file must exist even if the script fails, or the artifact below loses its folder layout
         run: |
+          : > review.md
           npm run review
-          if [ -s review.md ]; then
-            title="$(head -n 1 review.md | sed 's/^# //')"
-            if gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number' | grep -q .; then
-              echo "An issue for this month is already open"
-            else
-              gh issue create --title "$title" --body-file review.md --label "inceleme" || gh issue create --title "$title" --body-file review.md
-            fi
-          fi
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: refreshed-data
+          path: |
+            content/feed/latest.json
+            content/archive.json
+            content/linkcheck.json
+            review.md
+          retention-days: 7
+
+  record:
+    needs: refresh
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write # the monthly review list is opened as an issue
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v8
+        with:
+          name: refreshed-data
 
       - name: Commit refreshed data
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add content/feed/latest.json content/archive.json content/linkcheck.json
           if git diff --cached --quiet; then
             echo "No data changes"
-          else
-            git commit -m "Aylık güncelleme: yeni makaleler ve arşiv bağlantıları"
-            # the branch may have moved while the refresh was running
-            if git pull --rebase origin "$GITHUB_REF_NAME" && git push; then
-              echo "Refreshed data pushed"
-            else
-              git rebase --abort 2>/dev/null || true
-              echo "::warning::Could not push refreshed data; the site is still built with it"
-            fi
+            exit 0
           fi
+          git commit -m "Aylık güncelleme: yeni makaleler ve arşiv bağlantıları"
+          # the branch may have moved while the refresh was running
+          for attempt in 1 2 3 4; do
+            if git push; then
+              echo "Refreshed data pushed"
+              exit 0
+            fi
+            [ "$attempt" = 4 ] && break
+            git pull --rebase origin "$GITHUB_REF_NAME" || { git rebase --abort || true; break; }
+          done
+          echo "::error::Could not push refreshed data; the site is built with the data already in the repository"
+          exit 1
+
+      # only when the papers it lists are in the repository
+      - name: Open the monthly review list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s review.md ]; then
+            echo "Nothing to review this month"
+            exit 0
+          fi
+          title="$(head -n 1 review.md | sed 's/^# //')"
+          if gh issue list --state open --search "\"$title\" in:title" --json title --jq '.[].title' | grep -qxF "$title"; then
+            echo "An issue for this month is already open"
+            exit 0
+          fi
+          # the label is optional: use it only if the repository has it
+          label=()
+          if gh label list --limit 200 --json name --jq '.[].name' | grep -qx "inceleme"; then label=(--label "inceleme"); fi
+          gh issue create --title "$title" --body-file review.md "${label[@]}"
+
+  build:
+    needs: record
+    # runs on its own after a push, and after the monthly jobs whether or not they succeeded
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # build the tip of the branch, not the commit that queued this run, so a run that waited
+      # behind a monthly refresh still publishes the data that refresh pushed
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+          # full history: node pages show when they were added and last changed
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
 
       - name: Build (checks every node first)
         run: npm run build
         env:
           PUBLIC_GOATCOUNTER: ${{ vars.GOATCOUNTER }}
 
-      - uses: actions/configure-pages@v5
-
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
   deploy:
     needs: build
+    # the monthly jobs are skipped on a push, and a skipped ancestor would skip this job too
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

@@ -5,6 +5,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, basename, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
+import { missingIdentifier, uncitedMentions, ID_SINCE } from './lib/sources.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const NODES = join(ROOT, 'content/nodes');
@@ -41,15 +42,24 @@ const shared = existsSync(join(ROOT, 'content/shared-sources.yaml'))
   ? yaml.load(readFileSync(join(ROOT, 'content/shared-sources.yaml'), 'utf8')) ?? {}
   : {};
 
+let oldWithoutId = 0;
+const recentWithoutId = new Map(); // file -> source keys
 function checkSource(f, key, s) {
   if (!s || typeof s !== 'object') return err(f, `source "${key}" is empty`);
   if (!s.title) err(f, `source "${key}" has no title`);
   if (!SOURCE_TYPES.includes(s.type)) err(f, `source "${key}" has unknown type "${s.type}"`);
   if (!s.doi && !s.arxiv && !s.isbn && !s.url && !s.in) warn(f, `source "${key}" has no locator (doi/arxiv/isbn/url/in)`);
   if (s.doi && /^https?:/.test(s.doi)) err(f, `source "${key}": doi must be bare (10.xxxx/...), not a URL`);
+  if (s.doi_year !== undefined) {
+    if (!Number.isInteger(s.doi_year)) err(f, `source "${key}": doi_year must be a year`);
+    if (!s.doi) err(f, `source "${key}" has doi_year but no doi`);
+    if (!s.note) warn(f, `source "${key}" has doi_year; add a note saying that the DOI leads to a reprint`);
+  }
+  if (s.note) l10n(f, `source "${key}" note`, s.note);
+  const missing = missingIdentifier(s);
+  if (missing === 'old') oldWithoutId++;
+  if (missing === 'recent') recentWithoutId.set(f, [...(recentWithoutId.get(f) ?? []), key]);
 }
-for (const [k, s] of Object.entries(shared)) checkSource('shared-sources.yaml', k, s);
-
 const l10n = (f, field, v, required = true) => {
   if (!v) return required ? err(f, `missing ${field}`) : warn(f, `missing ${field}`);
   if (typeof v !== 'object') return err(f, `${field} must have tr and en`);
@@ -57,6 +67,8 @@ const l10n = (f, field, v, required = true) => {
     if (!v[lang] || !String(v[lang]).trim()) (required ? err : warn)(f, `${field}.${lang} is empty`);
   }
 };
+
+for (const [k, s] of Object.entries(shared)) checkSource('shared-sources.yaml', k, s);
 
 const files = walk(NODES);
 const nodes = new Map();
@@ -139,11 +151,17 @@ for (const n of nodes.values()) {
   }
   for (const r of n.related ?? []) if (!nodes.has(r)) err(f, `related "${r}" does not exist`);
   for (const l of n.links ?? []) if (l?.to && !nodes.has(l.to)) err(f, `links: "${l.to}" does not exist`);
+  if (n.keywords !== undefined && !(Array.isArray(n.keywords) && n.keywords.every((k) => typeof k === 'string')))
+    err(f, 'keywords must be a list of words');
   if (n.date) {
     if (typeof n.date.year !== 'number') err(f, 'date.year must be a number (negative = BCE)');
   }
   if (n.parent && nodes.get(n.parent)?.parent == null && !['canopy', 'roots'].includes(n.side))
     err(f, 'top-level nodes need side: canopy | roots');
+  // a recent study named in the text should be in the source list (one line per node, both languages)
+  const citedSources = { ...local, ...Object.fromEntries(cited.filter(([k]) => k.startsWith('@')).map(([k]) => [k, shared[k.slice(1)]]).filter(([, s]) => s)) };
+  const mentions = [n.summary, n.technical].flatMap((x) => ['tr', 'en'].flatMap((l) => uncitedMentions(x?.[l], citedSources)));
+  if (mentions.length) warn(f, `named in the text but not in the sources: ${[...new Set(mentions)].join(', ')}`);
   for (const field of ['summary', 'technical']) {
     for (const lang of ['tr', 'en']) {
       const txt = n[field]?.[lang] ?? '';
@@ -226,8 +244,17 @@ if (existsSync(dashFile)) {
     }
 }
 
+// one line per file: a work from 1970 on should have a DOI, arXiv id, ISBN or URL
+for (const [f, keys] of recentWithoutId) warn(f, `no doi/arxiv/isbn/url for ${keys.join(', ')}`);
+const recentCount = [...recentWithoutId.values()].flat().length;
+
 const srcCount = [...nodes.values()].reduce((s, n) => s + Object.keys(n.sources ?? {}).length, 0);
 for (const w of warnings) console.warn('  warn  ' + w);
 for (const e of errors) console.error('  ERROR ' + e);
 console.log(`\n${nodes.size} nodes, ${srcCount} sources, ${errors.length} errors, ${warnings.length} warnings`);
+if (recentCount || oldWithoutId)
+  console.log(
+    `books, articles and reports without an identifier: ${recentCount} from ${ID_SINCE} on in ${recentWithoutId.size} files (warned above), ` +
+      `${oldWithoutId} older ones (accepted)`,
+  );
 if (errors.length) process.exit(1);

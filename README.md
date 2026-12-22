@@ -18,8 +18,9 @@ thought and belief: philosophy, kalam, Sufism, religions, mythology and esoteric
 - **We deliver no verdicts.** Athena does not label a claim as true, false or plausible. Each node lays out claims,
   supporting and challenging evidence (tagged by kind: experiment, observation, proof, scripture, experience and so on),
   positions held by different communities and, where a date is uncertain, the competing dating views.
-- **No node without sources.** Every claim cites a DOI, arXiv id, ISBN or URL, with a Wayback Machine archive link where
-  possible. `npm run check` enforces this before every build.
+- **No node without sources.** Every claim cites a source, identified by a DOI, arXiv id, ISBN or URL wherever one
+  exists, with a Wayback Machine archive link where possible. `npm run check` stops the build when a source is missing and
+  warns about works from 1970 on that have no identifier.
 - **Turkish and English are equal.** Every node, title and interface string exists in both languages.
 
 ## Features
@@ -46,7 +47,9 @@ Requirements: Node.js 22 (as used in CI) and npm.
 npm ci
 npm run dev       # local development server
 npm run check     # validate content: schema, sources, wording
+npm test          # unit tests of the scripts
 npm run build     # check + static site in dist/ + search index
+npm run test:site # links and page heads in dist/, then a browser smoke test (once: npx playwright install chromium)
 npm run preview   # serve the built site
 ```
 
@@ -96,6 +99,10 @@ related: [newton-principia, astroloji]
 links:
   - { to: kopernik, rel: builds-on }
 ```
+
+Two optional fields help the monthly jobs: `keywords: [...]` on a node lists extra words that match new papers to it, and
+`doi_year: 2011` on a source gives the registered year when its DOI leads to a reprint (`year` stays the original one, and
+a `note` says so).
 
 ## Optional settings
 

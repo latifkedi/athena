@@ -5,8 +5,10 @@
 // - Along every branch the newest topics reach furthest out and sit in the middle; older ones
 //   branch off lower down, to the sides.
 // - Open questions end in a fork: one prong per position recorded on the node.
-import { select, zoom, zoomIdentity, hierarchy, tree, line, curveCatmullRomClosed, easeCubicOut } from 'd3';
+import { select, zoom, zoomIdentity, zoomTransform, hierarchy, tree, line, curveCatmullRomClosed, easeCubicOut } from 'd3';
 import type { ZoomBehavior, HierarchyPointNode } from 'd3';
+import { fold } from '../lib/norm';
+import { placeLabels, breakLines, boxOf, corners, inside, type Label, type Area } from './labels';
 
 interface RawNode {
   id: string;
@@ -210,6 +212,8 @@ export function initTree(): void {
   const expanded = new Set<string>([data.center]);
   for (const id of byId.get(data.center)!.k) expanded.add(id);
   let selected: string | null = null;
+  // the tree is one stop for the Tab key; the arrow keys move this stop from node to node
+  let focusId = data.center;
 
   const svg = select(svgEl);
   const defs = svg.append('defs');
@@ -263,6 +267,7 @@ export function initTree(): void {
   const zoomer: ZoomBehavior<SVGSVGElement, unknown> = zoom<SVGSVGElement, unknown>()
     .scaleExtent([0.12, 5])
     .on('zoom', (e) => {
+      if (e.sourceEvent) touched = true;
       viewport.attr('transform', e.transform.toString());
       svgEl.style.setProperty('--k', String(e.transform.k));
       svgEl.classList.toggle('far', e.transform.k < 0.8);
@@ -271,6 +276,7 @@ export function initTree(): void {
   svg.call(zoomer).on('dblclick.zoom', null);
 
   let placed = new Map<string, Placed>();
+  let touched = false; // the reader has moved or zoomed the tree
 
   // time view: when a year is set, the whole tree is open but only what is documented by then is drawn.
   // A branch appears with its first dated topic; topics without a documented date are left out, as on
@@ -415,43 +421,66 @@ export function initTree(): void {
   }
 
   let lv1Raf = 0;
-  function resolveLv1Collisions(): void {
-    const rects: DOMRect[] = [];
-    const pad = 3;
-    const overlaps = (a: DOMRect, b: DOMRect) =>
-      a.left - pad < b.right && a.right + pad > b.left && a.top - pad < b.bottom && a.bottom + pad > b.top;
-
+  /**
+   * Name of a main branch as drawn: without the explanation in brackets ("Kalam (Islamic theology)"; the panel and
+   * the tooltip give it in full) and, on a phone, broken into lines when it would run off the screen; see fit().
+   */
+  const lineCount = new Map<string, number>();
+  /** the scale at which the whole tree is shown and the part of the drawing that nothing covers there */
+  let wholeTree: { k: number; area: Area } | null = null;
+  const nameLines = (id: string): string[] =>
+    breakLines(byId.get(id)!.t.replace(/\s*\(.*\)$/, ''), lineCount.get(id) ?? 1);
+  function drawName(txt: SVGTextElement, id: string, x: number, y: number): void {
+    const lines = nameLines(id);
+    if (txt.dataset.name !== lines.join('\n')) {
+      txt.dataset.name = lines.join('\n');
+      txt.textContent = '';
+      lines.forEach((l, i) => {
+        const span = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+        span.textContent = l;
+        if (lines.length > 1) span.setAttribute('dy', i ? '1.05em' : `${0.32 - 0.525 * (lines.length - 1)}em`);
+        txt.append(span);
+      });
+    }
+    txt.setAttribute('x', String(x));
+    txt.setAttribute('y', String(y));
+    for (const span of Array.from(txt.children)) span.setAttribute('x', String(x));
+  }
+  // width of a text in the font of the branch names, relative to the font size
+  const emWidths = new Map<string, number>();
+  const measure = document.createElement('canvas').getContext('2d');
+  function emWidth(t: string): number {
+    if (!emWidths.has(t)) {
+      if (measure) measure.font = '600 100px "Fraunces Variable", Georgia, serif';
+      emWidths.set(t, measure ? measure.measureText(t).width / 100 : t.length * 0.55);
+    }
+    return emWidths.get(t)!;
+  }
+  /** Font size of the main-branch names in tree units at zoom k; the same rule as in the styles (Home.astro). */
+  const lv1Font = (k: number): number => (k < 0.8 ? 15.5 * Math.min(4.2, Math.max(1, 0.85 / k)) : 15.5);
+  function lv1Labels(k: number): Label[] {
+    const fs = lv1Font(k);
+    return [...placed.values()]
+      .filter((p) => p.depth === 2)
+      .map((p) => {
+        const lt = labelTransform(p);
+        const deg = Number(lt.transform.match(/-?[\d.]+(?:e-?\d+)?/)?.[0] ?? 0);
+        const sign = lt.anchor === 'end' ? -1 : 1;
+        const lines = nameLines(p.id);
+        const w = Math.max(...lines.map(emWidth)) * fs;
+        return { id: p.id, x: p.x, y: p.y, angle: (deg * Math.PI) / 180, sign, dx: lt.dx, dy: lt.dy, w, h: fs * 1.05 * lines.length, line: fs * 1.05 };
+      });
+  }
+  function resolveLv1Collisions(k = zoomTransform(svgEl!).k): void {
+    // closer in, the names may run off the screen: the reader moves the tree
+    const area = wholeTree && k < wholeTree.k * 1.05 ? wholeTree.area : undefined;
+    const shifts = placeLabels(lv1Labels(k), 1.5 / k, area);
     gNodes.selectAll<SVGGElement, Placed>('g.t-node.lv1').each(function (d) {
-      const g = this;
-      g.classList.remove('lv1-hidden');
-      const txt = g.querySelector('text');
-      if (!txt) return;
       const base = labelTransform(d);
-      const sign = base.anchor === 'end' ? -1 : 1;
-      const candidates: [number, number][] = [
-        [0, 0],
-        [0, -14],
-        [0, 14],
-        [24, 0],
-        [-24, 0],
-      ];
-      let placedOk = false;
-      for (const [ox, oy] of candidates) {
-        txt.setAttribute('x', String(base.dx + sign * ox));
-        txt.setAttribute('y', String(base.dy + oy));
-        const r = txt.getBoundingClientRect();
-        if (r.width === 0 || r.height === 0) continue;
-        if (!rects.some((prev) => overlaps(r, prev))) {
-          rects.push(r);
-          placedOk = true;
-          break;
-        }
-      }
-      if (!placedOk) {
-        txt.setAttribute('x', String(base.dx));
-        txt.setAttribute('y', String(base.dy));
-        g.classList.add('lv1-hidden');
-      }
+      const shift = shifts.get(d.id);
+      const [along, across] = shift ?? [0, 0];
+      drawName(this.querySelector('text')!, d.id, base.dx + (base.anchor === 'end' ? -1 : 1) * along, base.dy + across);
+      this.classList.toggle('lv1-hidden', !shift);
     });
   }
 
@@ -472,6 +501,7 @@ export function initTree(): void {
   function render(animate = true, intro = false): void {
     const prev = intro ? new Map<string, Placed>() : placed;
     placed = computeLayout();
+    if (!placed.has(focusId)) focusId = selected && placed.has(selected) ? selected : data.center;
     const onPath = pathToCenter(selected);
     const list = [...placed.values()].filter((p) => !isVirtual(p));
     const links = list.filter((p) => p.parent);
@@ -511,15 +541,16 @@ export function initTree(): void {
       .attr('y', -0.8)
       .attr('height', 1.6);
     gGround
+      // y is in text heights, so the pair keeps its distance from the ground at every zoom level
       .selectAll<SVGTextElement, { t: string; y: number }>('text')
       .data([
-        { t: '↑ ' + S.canopy, y: -10 },
-        { t: '↓ ' + S.roots, y: 20 },
+        { t: '↑ ' + S.canopyShort, y: -0.8 },
+        { t: '↓ ' + S.rootsShort, y: 1.6 },
       ])
       .join('text')
       .attr('class', 't-side-label')
       .attr('x', -maxX + 12)
-      .attr('y', (d) => d.y)
+      .attr('dy', (d) => `${d.y}em`)
       .text((d) => d.t);
 
     gCrown.selectAll('*').remove();
@@ -627,7 +658,6 @@ export function initTree(): void {
               return `translate(${o.x},${o.y})`;
             })
             .style('opacity', 0)
-            .attr('tabindex', 0)
             .attr('role', 'button');
           g.append('circle').attr('class', 'hit').attr('r', 14);
           g.append('g').attr('class', 'shape');
@@ -640,7 +670,8 @@ export function initTree(): void {
           });
           g.on('mouseenter', function () {
             (this as SVGGElement).classList.add('hov');
-            (this as SVGGElement).parentNode?.appendChild(this as SVGGElement);
+            // moving a node in the document would take the keyboard focus away from it
+            if (document.activeElement !== this) (this as SVGGElement).parentNode?.appendChild(this as SVGGElement);
           });
           g.on('mouseleave', function () {
             (this as SVGGElement).classList.remove('hov');
@@ -649,8 +680,9 @@ export function initTree(): void {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
               onNodeClick(d.id);
-            }
+            } else if (moveFocus(d.id, e.key)) e.preventDefault();
           });
+          g.on('focus', (_e: FocusEvent, d) => setFocusStop(d.id));
           return g;
         },
         (update) => update,
@@ -669,8 +701,9 @@ export function initTree(): void {
         if (onPath.has(d.id) || (selected && n.p === selected)) cls.push('lbl');
         return cls.join(' ');
       })
+      .attr('tabindex', (d) => (d.id === focusId ? 0 : -1))
       .attr('aria-label', (d) => byId.get(d.id)!.t)
-      .attr('aria-expanded', (d) => (byId.get(d.id)!.k.length ? String(expanded.has(d.id)) : null))
+      .attr('aria-expanded', (d) => (byId.get(d.id)!.k.length ? String(isOpen(d.id)) : null))
       .style('--gh', (d) => hue(d) ?? null);
 
     // leaves on the canopy's twigs, forks on open questions, knots and buds elsewhere
@@ -750,13 +783,10 @@ export function initTree(): void {
       .select<SVGTextElement>('text')
       .each(function (d) {
         const lt = labelTransform(d);
-        select(this)
-          .attr('transform', lt.transform || null)
-          .attr('text-anchor', lt.anchor)
-          .attr('x', lt.dx)
-          .attr('y', lt.dy);
-      })
-      .text((d) => byId.get(d.id)!.t);
+        select(this).attr('transform', lt.transform || null).attr('text-anchor', lt.anchor);
+        if (d.depth === 2) drawName(this, d.id, lt.dx, lt.dy);
+        else select(this).attr('x', lt.dx).attr('y', lt.dy).text(byId.get(d.id)!.t);
+      });
 
     nodeSel
       .transition()
@@ -824,10 +854,64 @@ export function initTree(): void {
     walk(id);
   }
 
+  // ---------- keyboard ----------
+  function setFocusStop(id: string): void {
+    focusId = id;
+    gNodes.selectAll<SVGGElement, Placed>('g.t-node').attr('tabindex', (d) => (d.id === id ? 0 : -1));
+  }
+  function focusNode(id: string): void {
+    const p = placed.get(id);
+    if (!p) return;
+    setFocusStop(id);
+    gNodes
+      .selectAll<SVGGElement, Placed>('g.t-node')
+      .filter((d) => d.id === id)
+      .node()
+      ?.focus({ preventScroll: true });
+    // bring it into view when it is off screen
+    const [x, y] = zoomTransform(svgEl!).apply([p.x, p.y]);
+    const { w, h } = size();
+    if (x < 24 || y < 70 || x > w - 24 || y > h - 60)
+      svg.transition().duration(reduceMotion ? 0 : 250).call(zoomer.translateTo as any, p.x, p.y);
+  }
+  /** → opens a branch, then enters it; ← goes to the parent; ↑ ↓ visit the neighbours; Home returns to the trunk. */
+  function moveFocus(id: string, key: string): boolean {
+    const n = byId.get(id)!;
+    const childrenOf = (x: string | null) => [...placed.values()].filter((p) => !p.group && byId.get(p.id)?.p === x && x).map((p) => p.id);
+    if (key === 'Home') focusNode(data.center);
+    else if (key === 'ArrowLeft') {
+      if (n.p) focusNode(n.p);
+    } else if (key === 'ArrowRight') {
+      if (!n.k.length) return true;
+      if (!isOpen(id)) {
+        expanded.add(id);
+        render();
+      } else {
+        const first = childrenOf(id)[0];
+        if (first) focusNode(first);
+      }
+    } else if (key === 'ArrowDown' || key === 'ArrowUp') {
+      const row = childrenOf(n.p);
+      const next = row[row.indexOf(id) + (key === 'ArrowDown' ? 1 : -1)];
+      if (next) focusNode(next);
+    } else return false;
+    return true;
+  }
+  function closePanel(): void {
+    const id = selected;
+    const inPanel = panel.contains(document.activeElement);
+    select_(null);
+    if (id && inPanel) focusNode(id);
+  }
+
   function select_(id: string | null, opts: { zoomTo?: boolean } = {}): void {
+    const fromPanel = panel.contains(document.activeElement);
     selected = id;
+    if (id) focusId = id;
     render();
     showPanel(id);
+    // the button that was pressed is gone; without this the focus would fall back to the page
+    if (id && fromPanel) panel.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
     try {
       history.replaceState(null, '', id ? `#${id}` : location.pathname + location.search);
     } catch {
@@ -876,14 +960,14 @@ export function initTree(): void {
     }
     const n = byId.get(id)!;
     const close = el('button', { class: 'btn close', type: 'button', 'aria-label': S.close }, '✕');
-    close.addEventListener('click', () => select_(null));
+    close.addEventListener('click', closePanel);
     const meta = el('div', { class: 'meta' });
     const chip = el('span', { class: 'chip' });
     chip.append(el('span', { class: `dot ${n.s}` }), document.createTextNode(n.ty));
     meta.append(chip);
     if (n.d) meta.append(el('span', { class: 'chip' }, n.d));
     else if (n.dv) meta.append(el('span', { class: 'chip' }, `${S.datings}: ${n.dv}`));
-    const h = el('h2', {}, n.t);
+    const h = el('h2', { tabindex: '-1' }, n.t); // takes the focus when another topic replaces this one
     const p = el('p', { class: 'sum' }, n.sum);
     const views: HTMLElement[] = [];
     if (n.pw && n.k.length) views.push(el('p', { class: 'fork-note' }, S.forkNoteKids));
@@ -924,18 +1008,59 @@ export function initTree(): void {
     }
     return { x: x0, y: y0, width: x1 - x0, height: y1 - y0 };
   }
-  function fit(animate = true): void {
-    const bb = bounds();
-    const { w, h } = size();
-    if (!bb.width || !bb.height) return;
-    const pad = 40;
-    const k = Math.min((w - pad * 2) / bb.width, (h - pad * 2 - 60) / bb.height, 1.4);
-    const tx = w / 2 - k * (bb.x + bb.width / 2);
-    const ty = (h + 50) / 2 - k * (bb.y + bb.height / 2);
-    const tr = zoomIdentity.translate(tx, ty).scale(k);
-    (animate ? svg.transition().duration(500) : svg).call(zoomer.transform as any, tr);
+  /** Height of the boxes that lie over the drawing at the top and at the bottom. */
+  function covered(): { top: number; bottom: number } {
+    const r = svgEl!.getBoundingClientRect();
+    const box = (q: string) => document.querySelector(q)?.getBoundingClientRect();
+    const bars = [box('.tree-toolbar'), box('.branch-list > summary')].filter((b) => b && b.height > 0) as DOMRect[];
+    const low = [box('.legend'), box('.time-panel')].filter((b) => b && b.height > 0) as DOMRect[];
+    return {
+      top: bars.length ? Math.max(...bars.map((b) => b.bottom)) - r.top : 0,
+      bottom: low.length ? r.bottom - Math.min(...low.map((b) => b.top)) : 0,
+    };
   }
-  function zoomToNode(id: string): void {
+  /** The view that shows the whole tree; also breaks the names that would not fit into it. */
+  function wholeView() {
+    const { w, h } = size();
+    if (!w || !h) return null;
+    const { top, bottom } = covered();
+    const padX = w < 720 ? 16 : 40;
+    const padY = 16;
+    const room = { w: w - padX * 2, h: h - top - bottom - padY * 2 };
+    let bb = bounds();
+    const scale = () => Math.max(0.12, Math.min(room.w / bb.width, room.h / bb.height, 1.4));
+    let k = scale();
+    // names keep their size on the screen, so the smaller the tree the more room they need; on a phone they
+    // would leave no room for the tree, so the long ones are broken into lines instead
+    lineCount.clear();
+    if (w >= 720) {
+      const least = k * 0.85; // a long name may reach under the toolbar rather than shrink the tree further
+      for (let i = 0; i < 4 && k > least; i++) {
+        const pts = lv1Labels(k).flatMap((l) => corners(boxOf(l)));
+        const b = bounds();
+        const xs = [b.x, b.x + b.width, ...pts.map((p) => p[0])];
+        const ys = [b.y, b.y + b.height, ...pts.map((p) => p[1])];
+        const x = Math.min(...xs);
+        const y = Math.min(...ys);
+        bb = { x, y, width: Math.max(...xs) - x, height: Math.max(...ys) - y };
+        k = Math.max(least, scale());
+      }
+    }
+    const tx = w / 2 - k * (bb.x + bb.width / 2);
+    const ty = top + padY + room.h / 2 - k * (bb.y + bb.height / 2);
+    const area: Area = [(4 - tx) / k, (top + 4 - ty) / k, (w - 4 - tx) / k, (h - bottom - 4 - ty) / k];
+    wholeTree = { k, area };
+    for (const n of [2, 3]) for (const l of lv1Labels(k)) if (!inside(boxOf(l), area)) lineCount.set(l.id, n);
+    return zoomIdentity.translate(tx, ty).scale(k);
+  }
+  function fit(animate = true): void {
+    const tr = wholeView();
+    if (!tr) return;
+    touched = false;
+    (animate ? svg.transition().duration(500) : svg).call(zoomer.transform as any, tr);
+    scheduleLv1Resolve();
+  }
+  function zoomToNode(id: string, animate = true): void {
     const p = placed.get(id);
     if (!p) return;
     const { w, h } = size();
@@ -944,7 +1069,7 @@ export function initTree(): void {
     const cx = mobile ? w / 2 : (w - 400) / 2;
     const cy = mobile ? h * 0.32 : h / 2;
     const tr = zoomIdentity.translate(cx - k * p.x, cy - k * p.y).scale(k);
-    svg.transition().duration(600).call(zoomer.transform as any, tr);
+    (animate ? svg.transition().duration(600) : svg).call(zoomer.transform as any, tr);
   }
 
   // ---------- toolbar ----------
@@ -1008,6 +1133,7 @@ export function initTree(): void {
   async function buildPoster(): Promise<{ svg: string; w: number; h: number }> {
     const wasFar = svgEl!.classList.contains('far');
     svgEl!.classList.remove('far');
+    resolveLv1Collisions(1); // the poster is drawn at full size
     // the drawing itself, labels included (the soil reaches far to the sides, so it does not count)
     let x0 = Infinity,
       y0 = Infinity,
@@ -1037,6 +1163,7 @@ export function initTree(): void {
       d.style.cssText = STYLE_PROPS.map((k) => `${k}:${cs.getPropertyValue(k)}`).join(';');
     });
     if (wasFar) svgEl!.classList.add('far');
+    resolveLv1Collisions();
     // drop what is not drawn
     clone.querySelectorAll('[style*="display: none"], [style*="display:none"]').forEach((e) => e.remove());
     const bg = getComputedStyle(document.body).backgroundColor;
@@ -1102,6 +1229,7 @@ export function initTree(): void {
       posterMenu.hidden = true;
       posterBtn?.setAttribute('aria-expanded', 'false');
       posterBtn?.focus();
+      e.preventDefault();
     }
   });
   posterMenu?.querySelectorAll<HTMLButtonElement>('button[data-format]').forEach((btn) =>
@@ -1149,7 +1277,8 @@ export function initTree(): void {
     [400, 900],
     [600, 1600],
     [800, 1900],
-    [1000, 2026],
+    // the newest topic, or this year when nothing is newer
+    [1000, Math.max(new Date().getFullYear(), ...data.nodes.map((n) => n.y ?? 0))],
   ];
   const yearAt = (v: number): number => {
     for (let i = 1; i < STOPS.length; i++) {
@@ -1240,19 +1369,14 @@ export function initTree(): void {
   // ---------- search ----------
   const input = document.getElementById('tree-search') as HTMLInputElement;
   const results = document.getElementById('search-results') as HTMLUListElement;
-  const norm = (s: string) =>
-    s
-      .toLocaleLowerCase(data.lang)
-      .normalize('NFD')
-      .replace(/[̀-ͯ]/g, '')
-      .replace(/ı/g, 'i');
+  const norm = (s: string) => fold(s, data.lang);
   const index = data.nodes.map((n) => ({ n, key: norm(n.t), body: norm(n.sum) }));
   let hits: RawNode[] = [];
   let active = -1;
   function drawResults(): void {
     results.replaceChildren();
     hits.forEach((n, i) => {
-      const li = el('li', { role: 'option', 'aria-selected': String(i === active) });
+      const li = el('li', { id: `search-result-${i}`, role: 'option', 'aria-selected': String(i === active) });
       li.append(el('span', { class: `dot ${n.s}` }), document.createTextNode(n.t));
       const top = n.top && n.top !== n.id ? byId.get(n.top)?.t : '';
       if (top) li.append(el('span', { class: 'hint' }, top));
@@ -1264,6 +1388,10 @@ export function initTree(): void {
     });
     results.hidden = hits.length === 0;
     input.setAttribute('aria-expanded', String(hits.length > 0));
+    if (hits[active]) {
+      input.setAttribute('aria-activedescendant', `search-result-${active}`);
+      results.children[active].scrollIntoView({ block: 'nearest' });
+    } else input.removeAttribute('aria-activedescendant');
   }
   function choose(id: string): void {
     hits = [];
@@ -1305,15 +1433,17 @@ export function initTree(): void {
       e.preventDefault();
     } else if (e.key === 'Enter' && hits[active]) {
       choose(hits[active].id);
-    } else if (e.key === 'Escape') {
+    } else if (e.key === 'Escape' && hits.length) {
       hits = [];
       drawResults();
+      e.preventDefault(); // the first Escape closes only the list
     }
   });
   input.addEventListener('blur', () =>
     setTimeout(() => {
       results.hidden = true;
       input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
     }, 120),
   );
 
@@ -1337,9 +1467,37 @@ export function initTree(): void {
         tbButtons.classList.remove('open');
         tbToggle.setAttribute('aria-expanded', 'false');
         tbToggle.focus();
+        e.preventDefault();
       }
     });
   }
+
+  // list of branches on phones: the links open the node pages without this script
+  const branchList = document.getElementById('branch-list') as HTMLDetailsElement | null;
+  if (branchList) {
+    branchList.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest<HTMLElement>('a[data-node]');
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      branchList.open = false;
+      reveal(a.dataset.node!);
+    });
+    document.addEventListener('click', (e) => {
+      if (branchList.open && !branchList.contains(e.target as Element)) branchList.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && branchList.open) {
+        branchList.open = false;
+        branchList.querySelector('summary')?.focus();
+        e.preventDefault();
+      }
+    });
+  }
+
+  // registered last: Escape closes an open menu or list first and the panel only when nothing else took it
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && selected && !e.defaultPrevented) closePanel();
+  });
 
   // ---------- start ----------
   const hash = decodeURIComponent(location.hash.slice(1));
@@ -1351,9 +1509,34 @@ export function initTree(): void {
   render(grow, grow);
   fit(false);
   if (hash && byId.has(hash)) reveal(hash);
+  // the names are measured with the real font, which may arrive after the first drawing
+  document.fonts?.ready.then(() => {
+    emWidths.clear();
+    if (!selected && !touched) fit(false);
+    else wholeView();
+    scheduleLv1Resolve();
+  });
   let rt: number | undefined;
+  let last = size();
   window.addEventListener('resize', () => {
     clearTimeout(rt);
-    rt = window.setTimeout(() => fit(false), 150);
+    rt = window.setTimeout(() => {
+      const now = size();
+      // a phone's address bar or keyboard changes only the height; the view should stay where it is
+      const sameWidth = Math.abs(now.w - last.w) < 1;
+      if (sameWidth && (Math.abs(now.h - last.h) < 120 || document.activeElement === input)) return;
+      if (selected || touched) {
+        wholeView(); // the names are measured for the new size, also when the view stays
+        scheduleLv1Resolve();
+      }
+      if (selected) zoomToNode(selected, false);
+      else if (touched) {
+        // the reader chose this view: keep its scale and its centre
+        const t = zoomTransform(svgEl!);
+        const tr = zoomIdentity.translate(t.x + (now.w - last.w) / 2, t.y + (now.h - last.h) / 2).scale(t.k);
+        svg.call(zoomer.transform as any, tr);
+      } else fit(false);
+      last = now;
+    }, 150);
   });
 }

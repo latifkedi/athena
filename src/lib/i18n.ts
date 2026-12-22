@@ -1,4 +1,5 @@
 import type { Lang, L10n, NodeDate } from './data';
+import { routes, prefixes } from './paths.mjs';
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -9,30 +10,14 @@ export function url(path: string): string {
 
 export const REPO = 'https://github.com/latifkedi/athena';
 
-export const routes = {
-  home: { tr: '/', en: '/en/' },
-  list: { tr: '/liste/', en: '/en/list/' },
-  timeline: { tr: '/zaman/', en: '/en/timeline/' },
-  dashboard: { tr: '/pano/', en: '/en/dashboard/' },
-  latest: { tr: '/yeni/', en: '/en/latest/' },
-  method: { tr: '/yontem/', en: '/en/method/' },
-  search: { tr: '/ara/', en: '/en/search/' },
-  journeys: { tr: '/yolculuklar/', en: '/en/journeys/' },
-  people: { tr: '/kisiler/', en: '/en/people/' },
-} as const;
+export { routes };
 
 export type RouteKey = keyof typeof routes;
 
-export function nodePath(id: string, lang: Lang): string {
-  return lang === 'tr' ? `/d/${id}/` : `/en/d/${id}/`;
-}
-
-export const journeyPath = (id: string, lang: Lang): string =>
-  lang === 'tr' ? `/yolculuk/${id}/` : `/en/journey/${id}/`;
-export const personPath = (slug: string, lang: Lang): string =>
-  lang === 'tr' ? `/kisi/${slug}/` : `/en/person/${slug}/`;
-export const comparePath = (id: string, lang: Lang): string =>
-  lang === 'tr' ? `/karsilastir/${id}/` : `/en/compare/${id}/`;
+export const nodePath = (id: string, lang: Lang): string => `${prefixes.node[lang]}${id}/`;
+export const journeyPath = (id: string, lang: Lang): string => `${prefixes.journey[lang]}${id}/`;
+export const personPath = (slug: string, lang: Lang): string => `${prefixes.person[lang]}${slug}/`;
+export const comparePath = (id: string, lang: Lang): string => `${prefixes.compare[lang]}${id}/`;
 
 export function t(v: L10n | undefined, lang: Lang): string {
   if (!v) return '';
@@ -72,6 +57,10 @@ export const ui = {
   rootsLabel: { tr: 'Kökler — düşünce ve inanç gelenekleri', en: 'Roots — traditions of thought and belief' },
   legendFork: { tr: 'Açık soru: dalın görüşlere ayrıldığı yer', en: 'Open question: where the branch splits into views' },
   legendGrowth: { tr: 'Her dalda uca doğru daha yeni', en: 'Newer toward the tip of each branch' },
+  treeHelp: {
+    tr: 'Ağaçta ok tuşlarıyla gezin: sağ ok dalı açar ve içine girer, sol ok üst dala döner, yukarı ve aşağı ok komşu dallara geçer. Enter özeti açar, Escape kapatır.',
+    en: 'Move through the tree with the arrow keys: right opens a branch and enters it, left returns to its parent, up and down go to its neighbours. Enter shows the summary, Escape closes it.',
+  },
   timeView: { tr: 'Zamanda gez', en: 'Travel in time' },
   timePlay: { tr: 'Oynat', en: 'Play' },
   timeYear: { tr: 'Yıl', en: 'Year' },
@@ -153,6 +142,8 @@ export const ui = {
   filterPlaceholder: { tr: 'Başlıkta veya özette ara…', en: 'Search titles and summaries…' },
   type: { tr: 'Tür', en: 'Type' },
   branch: { tr: 'Dal', en: 'Branch' },
+  era: { tr: 'Dönem', en: 'Period' },
+  branchList: { tr: 'Dalları listele', en: 'List the branches' },
   side: { tr: 'Konum', en: 'Position' },
   canopy: { tr: 'Dallar', en: 'Branches' },
   roots: { tr: 'Kökler', en: 'Roots' },

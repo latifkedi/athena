@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import type { Lang } from '../lib/data';
 import { topLevel } from '../lib/data';
-import { companions, type Person } from '../lib/people';
+import { companions, nameLang, type Person } from '../lib/people';
 import { ui, t, url, nodePath, personPath, routes, formatDate, typeLabels, otherLang } from '../lib/i18n';
 
 interface Props {
@@ -40,7 +40,7 @@ const lookups = [
       <span aria-hidden="true">›</span>
       <span>{name}</span>
     </nav>
-    <h1>{name}</h1>
+    <h1 lang={nameLang(person, lang)}>{name}</h1>
     {otherName !== name && <p class="alt muted">{otherName}</p>}
 
     <section>
@@ -72,7 +72,7 @@ const lookups = [
           <h2>{t(ui.companions, lang)}</h2>
           <div class="chips">
             {near.map((p) => (
-              <a class="chip" href={url(personPath(p.slug, lang))}>
+              <a class="chip" href={url(personPath(p.slug, lang))} lang={nameLang(p, lang)}>
                 {t(p.name, lang)}
               </a>
             ))}

@@ -1,19 +1,39 @@
-# Validates content on pull requests and non-default branches (no deploy).
+# Validates content, scripts and the built site. It never deploys: on the default branch it runs next to the
+# Deploy workflow, which does not wait for it.
 name: Check content
 
 on:
   pull_request:
   push:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
-    if: github.event_name == 'pull_request' || github.ref_name != github.event.repository.default_branch
+    # a push checks the branch itself, a pull request checks the result of merging it
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm test
       - run: npm run build
+      - run: npx playwright install --with-deps --only-shell chromium
+      - name: Check the built site (links, page heads) and its main pages in a browser
+        run: npm run test:site
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: smoke-test-screenshots
+          path: test-results
+          if-no-files-found: ignore
+          retention-days: 7

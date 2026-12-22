@@ -93,7 +93,7 @@ const branches = Object.entries(feed.branches)
                             {p.title}
                           </a>
                           <div class="small muted">
-                            {p.authors} · {p.date} · {p.source} {p.category}
+                            {[p.authors, p.date, `${p.source} ${p.category}`.trim()].filter(Boolean).join(' · ')}
                           </div>
                         </li>
                       ))}

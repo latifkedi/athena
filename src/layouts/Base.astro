@@ -5,6 +5,8 @@ import '@fontsource-variable/fraunces/soft-italic.css';
 import '../styles/global.css';
 import type { Lang } from '../lib/data';
 import { ui, url, routes, t, otherLang, suggestUrl, REPO, type RouteKey } from '../lib/i18n';
+import { DEFAULT_LANG } from '../lib/paths.mjs';
+import { clipDescription, scriptJson } from '../lib/text';
 
 interface Props {
   lang: Lang;
@@ -18,16 +20,22 @@ interface Props {
   nodeTitle?: string;
   /** path (without base) of the page's social preview image */
   ogImage?: string;
+  /** schema.org descriptions of the page */
+  jsonLd?: object[];
+  /** for the 404 page: it has no address of its own, so no canonical link and no language versions */
+  noindex?: boolean;
 }
 
-const { lang, title, description, route, altPath, bleed = false, nodeId, nodeTitle, ogImage } = Astro.props;
+const { lang, title, description, route, altPath, bleed = false, nodeId, nodeTitle, ogImage, jsonLd = [], noindex = false } =
+  Astro.props;
 const other = otherLang(lang);
 const alt = altPath ?? (route ? routes[route][other] : routes.home[other]);
 const fullTitle = title ? `${title} · Athena` : `Athena — ${t(ui.siteTagline, lang)}`;
-const desc = description ?? t(ui.siteTagline, lang);
+const desc = clipDescription(description ?? t(ui.siteTagline, lang));
 const navKeys: RouteKey[] = ['home', 'list', 'timeline', 'journeys', 'dashboard', 'latest', 'method'];
 const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const canonical = site + Astro.url.pathname;
+const versions = { [lang]: canonical, [other]: site + url(alt) };
 const image = site + url(ogImage ?? `/og/${lang}/athena.png`);
 const rssPrefix = lang === 'tr' ? '' : '/en';
 // optional, cookie-free visitor count: set the repository variable GOATCOUNTER to your GoatCounter code
@@ -41,10 +49,10 @@ const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta property="og:type" content={nodeId ? 'article' : 'website'} />
     <meta property="og:site_name" content="Athena" />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:image" content={image} />
@@ -66,7 +74,16 @@ const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER;
       href={url(lang === 'tr' ? '/makaleler.xml' : '/en/papers.xml')}
     />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
-    <link rel="alternate" hreflang={other} href={site + url(alt)} />
+    {
+      !noindex && (
+        <>
+          <link rel="alternate" hreflang="tr" href={versions.tr} />
+          <link rel="alternate" hreflang="en" href={versions.en} />
+          <link rel="alternate" hreflang="x-default" href={versions[DEFAULT_LANG]} />
+        </>
+      )
+    }
+    {jsonLd.map((d) => <script is:inline type="application/ld+json" set:html={scriptJson(d)} />)}
     {
       goatcounter && (
         <script
@@ -245,6 +262,7 @@ const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER;
           document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape' && !menuPanel.hidden) {
               closeMenu(true);
+              e.preventDefault();
             }
           });
           document.addEventListener('click', function (e) {

@@ -21,7 +21,8 @@ Bu yüzden katkılarda:
    (`npm run check`) bu sözcükleri uyarı olarak işaretler.
 2. **Her iddia kaynaklıdır.** Kaynaksız düğüm kabul edilmez; denetim bunu hata sayar.
 3. **Birincil kaynak önceliklidir.** Hakemli makale (DOI), kitap (ISBN), kutsal metin, el yazması. Haber ve ansiklopedi
-   ek okuma olarak eklenebilir.
+   ek okuma olarak eklenebilir. 1970 ve sonrasındaki kitap, makale ve raporlarda DOI, arXiv numarası, ISBN ya da
+   bağlantı beklenir; denetim eksikleri uyarı olarak listeler. Bulunamayan kimlik uydurulmaz, uyarıda bırakılır.
 4. **Ciddi karşı görüş gösterilir.** Bir iddiaya karşı yayımlanmış ciddi bir kanıt ya da görüş varsa eklenir; yoksa
    uydurulmaz. Karşı sütunun boş kalması da bir bilgidir.
 5. **Dinler ve gelenekler puanlanmaz.** Kendi metinleri ve kendi yorum gelenekleriyle anlatılır.
@@ -105,7 +106,8 @@ When contributing:
    and what was found. `npm run check` warns about such words.
 2. Every claim has a source; nodes without sources fail the check.
 3. Prefer primary sources (peer-reviewed papers with DOI, books with ISBN, scriptures, manuscripts); news and
-   encyclopedias are extra reading.
+   encyclopedias are extra reading. Books, articles and reports from 1970 on should carry a DOI, arXiv id, ISBN or URL;
+   the check lists the missing ones as warnings. Never invent an identifier: leave the warning instead.
 4. Show serious opposing evidence where it exists; never invent it.
 5. Religions and traditions are not scored; they are presented through their own texts and interpretive traditions.
 6. Where a date is uncertain, give the views (`datings`) instead of a single date.

@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import type { Lang } from '../lib/data';
-import { allNodes, centerNode, topLevel, treeGroups, REL_KINDS } from '../lib/data';
+import { allNodes, centerNode, getNode, topLevel, treeGroups, REL_KINDS } from '../lib/data';
 import { canCompare } from '../lib/compare';
+import { scriptJson } from '../lib/text';
 import { ui, t, url, nodePath, comparePath, routes, typeLabels, formatDate, relLabels } from '../lib/i18n';
 
 interface Props {
@@ -20,6 +21,8 @@ const payload = {
     related: t(ui.related, lang),
     canopy: t(ui.canopyLabel, lang),
     roots: t(ui.rootsLabel, lang),
+    canopyShort: t(ui.canopy, lang),
+    rootsShort: t(ui.roots, lang),
     datings: t(ui.datings, lang),
     forkNote: t(ui.forkNote, lang),
     forkNoteKids: t(ui.forkNoteKids, lang),
@@ -59,6 +62,8 @@ const payload = {
 
 <Base lang={lang} route="home" bleed>
   <main class="tree-app" id="main-content">
+    <h1 class="visually-hidden">Athena: {t(ui.siteTagline, lang)}</h1>
+    <p class="visually-hidden" id="tree-help">{t(ui.treeHelp, lang)}</p>
     <div class="tree-toolbar">
       <div class="search">
         <label class="visually-hidden" for="tree-search">{t(ui.search, lang)}</label>
@@ -107,6 +112,30 @@ const payload = {
       </div>
     </div>
 
+    {/* phones: the names on the tree are small there, so the branches can also be picked from a list */}
+    <details class="branch-list" id="branch-list">
+      <summary class="btn">{t(ui.branchList, lang)}</summary>
+      <div class="bl-box">
+        {
+          [...treeGroups('canopy'), ...treeGroups('roots')].map((g) => (
+            <div>
+              <p class="small">{t(g.title, lang)}</p>
+              <ul>
+                {g.fields.map((id) => (
+                  <li>
+                    <a class="chip" href={url(nodePath(id, lang))} data-node={id}>
+                      <span class={`dot ${getNode(id)!.side}`} />
+                      {t(getNode(id)!.title, lang)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </details>
+
     <div id="time-watermark" class="time-watermark" aria-hidden="true"></div>
     <div id="time-panel" class="time-panel" hidden>
       <div class="time-row">
@@ -147,7 +176,7 @@ const payload = {
       <span><span class="lg-grow" aria-hidden="true">→</span>{t(ui.legendGrowth, lang)}</span>
     </div>
 
-    <svg id="tree" role="region" aria-label={t(ui.siteTagline, lang)}></svg>
+    <svg id="tree" role="region" aria-label={t(ui.nav.home, lang)} aria-describedby="tree-help"></svg>
 
     <noscript>
       <p class="noscript">
@@ -158,7 +187,7 @@ const payload = {
     <aside id="panel" class="panel" hidden aria-live="polite"></aside>
   </main>
 
-  <script type="application/json" id="tree-data" set:html={JSON.stringify(payload)} />
+  <script type="application/json" id="tree-data" set:html={scriptJson(payload)} />
 </Base>
 
 <script>
@@ -257,9 +286,14 @@ const payload = {
   .tb-buttons .btn {
     box-shadow: none;
   }
+  .branch-list {
+    display: none;
+  }
   .legend {
     position: absolute;
     left: 16px;
+    right: 16px;
+    width: fit-content;
     bottom: 12px;
     z-index: 4;
     display: flex;
@@ -533,10 +567,13 @@ const payload = {
     display: none;
   }
   #tree.far .t-node.center text {
-    font-size: calc(15px * min(1.6, max(1, 0.8 / var(--k, 1))));
+    font-size: calc(15px * min(3.6, max(1, 0.8 / var(--k, 1))));
   }
   #tree.far .t-group {
     display: none;
+  }
+  #tree.far .t-side-label {
+    font-size: calc(12px * min(5, 1 / var(--k, 1)));
   }
   #tree.far .t-node:not(.lv0):not(.lv1):not(.lbl):not(.hov):not(:focus-visible) text {
     display: none;
@@ -730,8 +767,9 @@ const payload = {
     font-weight: 600;
   }
   .panel .cmp {
-    display: inline-block;
-    margin: 2px 0 4px;
+    display: block;
+    width: fit-content;
+    margin: 10px 0 0;
     font-weight: 600;
     color: var(--fork);
   }
@@ -812,10 +850,12 @@ const payload = {
     background: var(--surface-2);
   }
 
-  @media (max-width: 720px) {
+  @media (max-width: 900px) {
     .legend > span:nth-child(n + 3) {
       display: none;
     }
+  }
+  @media (max-width: 720px) {
     .panel {
       top: auto;
       left: 0;
@@ -828,11 +868,80 @@ const payload = {
     .legend {
       bottom: 8px;
       left: 8px;
+      right: 8px;
     }
   }
-  @media (max-width: 640px) {
+  /* a phone on its side: the drawing needs the height more than the key to the colours does */
+  @media (max-height: 480px) {
+    .legend {
+      display: none;
+    }
+  }
+  @media (max-width: 640px), (max-height: 480px) {
     .t-side-label {
       display: none;
+    }
+    .branch-list {
+      display: block;
+      position: absolute;
+      top: 62px;
+      left: 10px;
+      right: 10px;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .tree-app.timing .branch-list {
+      display: none;
+    }
+    .branch-list > * {
+      pointer-events: auto;
+    }
+    .branch-list summary {
+      list-style: none;
+    }
+    .branch-list summary::-webkit-details-marker {
+      display: none;
+    }
+    .branch-list summary::after {
+      content: '';
+      width: 7px;
+      height: 7px;
+      margin: -4px 2px 0 4px;
+      border: solid currentColor;
+      border-width: 0 1.6px 1.6px 0;
+      transform: rotate(45deg);
+    }
+    .branch-list[open] summary::after {
+      margin-top: 4px;
+      transform: rotate(225deg);
+    }
+    .bl-box {
+      margin-top: 6px;
+      max-height: calc(100dvh - 61px - 170px);
+      overflow: auto;
+      padding: 4px 14px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+    }
+    .bl-box p {
+      margin: 12px 0 6px;
+      color: var(--text-3);
+    }
+    .bl-box ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+    }
+    .bl-box .chip {
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      color: var(--text);
+      text-decoration: none;
     }
     .tree-toolbar {
       flex-wrap: nowrap;

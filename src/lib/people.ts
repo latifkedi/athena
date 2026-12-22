@@ -44,6 +44,15 @@ function build(): Map<string, Person> {
   return map;
 }
 
+/**
+ * `lang` attribute for a name on an English page: many names have no English form yet and are shown in their
+ * Turkish spelling, which a screen reader should not read as English.
+ */
+export function nameLang(p: Person | undefined, lang: string): 'tr' | undefined {
+  if (!p || lang !== 'en' || p.name.en !== p.name.tr) return undefined;
+  return /[ğışİâû]|(?<![ao])î/.test(p.name.tr) ? 'tr' : undefined; // not "Lemaître" or "Benoît"
+}
+
 export const people = build();
 export const allPeople = [...people.values()].sort((a, b) => a.name.tr.localeCompare(b.name.tr, 'tr'));
 
