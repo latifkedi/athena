@@ -7,6 +7,7 @@
 // - Open questions end in a fork: one prong per position recorded on the node.
 import { select, zoom, zoomIdentity, hierarchy, tree, line, curveCatmullRomClosed, easeCubicOut } from 'd3';
 import type { ZoomBehavior, HierarchyPointNode } from 'd3';
+import { fold } from '../lib/norm';
 
 interface RawNode {
   id: string;
@@ -1240,12 +1241,7 @@ export function initTree(): void {
   // ---------- search ----------
   const input = document.getElementById('tree-search') as HTMLInputElement;
   const results = document.getElementById('search-results') as HTMLUListElement;
-  const norm = (s: string) =>
-    s
-      .toLocaleLowerCase(data.lang)
-      .normalize('NFD')
-      .replace(/[̀-ͯ]/g, '')
-      .replace(/ı/g, 'i');
+  const norm = (s: string) => fold(s, data.lang);
   const index = data.nodes.map((n) => ({ n, key: norm(n.t), body: norm(n.sum) }));
   let hits: RawNode[] = [];
   let active = -1;

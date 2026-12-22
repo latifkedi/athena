@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import type { Lang } from '../lib/data';
 import { allPeople } from '../lib/people';
 import { ui, t, url, personPath } from '../lib/i18n';
+import { fold } from '../lib/norm';
 
 interface Props {
   lang: Lang;
@@ -64,7 +65,7 @@ const most = [...allPeople].sort((a, b) => b.nodes.length - a.nodes.length).filt
             <h2>{l}</h2>
             <ul>
               {groups.get(l)!.map((p) => (
-                <li data-name={`${p.name.tr} ${p.name.en}`.toLocaleLowerCase(lang)}>
+                <li data-name={fold(`${p.name.tr} ${p.name.en}`, lang)}>
                   <a href={url(personPath(p.slug, lang))}>{name(p)}</a>
                   <span class="muted small">
                     {' '}
@@ -82,11 +83,12 @@ const most = [...allPeople].sort((a, b) => b.nodes.length - a.nodes.length).filt
 </Base>
 
 <script>
+  import { fold } from '../lib/norm';
   const input = document.getElementById('people-filter') as HTMLInputElement | null;
   const empty = document.getElementById('people-empty')!;
   const lang = document.documentElement.lang || 'tr';
   input?.addEventListener('input', () => {
-    const q = input.value.trim().toLocaleLowerCase(lang);
+    const q = fold(input.value.trim(), lang);
     let any = false;
     document.querySelectorAll<HTMLElement>('.letter').forEach((sec) => {
       let shown = 0;
