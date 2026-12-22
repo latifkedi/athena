@@ -58,6 +58,7 @@ sources:
     title: Ishango
     year: 1962
     in: Scientific American 206(6), 105–116
+    doi: 10.1038/scientificamerican0662-105
   pletser2012:
     type: preprint
     authors: Pletser, V.
@@ -70,10 +71,12 @@ sources:
     title: The Roots of Civilization
     year: 1972
     in: McGraw-Hill, New York
+    isbn: 978-0070405356
   keller2010:
     type: article
     authors: Keller, O.
     title: "Les fables d'Ishango, ou l'irrésistible tentation de la mathématique-fiction"
     year: 2010
     in: BibNum (Fondation Maison des Sciences de l'Homme)
+    url: https://publimath.fr/avm10085/
 related: [babil-matematigi]
