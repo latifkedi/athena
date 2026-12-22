@@ -8,7 +8,7 @@
 import { select, zoom, zoomIdentity, zoomTransform, hierarchy, tree, line, curveCatmullRomClosed, easeCubicOut } from 'd3';
 import type { ZoomBehavior, HierarchyPointNode } from 'd3';
 import { fold } from '../lib/norm';
-import { placeLabels, breakLines, boxOf, corners, type Label } from './labels';
+import { placeLabels, breakLines, boxOf, corners, inside, type Label, type Area } from './labels';
 
 interface RawNode {
   id: string;
@@ -426,8 +426,8 @@ export function initTree(): void {
    * the tooltip give it in full) and, on a phone, broken into lines when it would run off the screen; see fit().
    */
   const lineCount = new Map<string, number>();
-  /** on a phone: the scale at which the whole tree is shown and the edges of the screen there, in tree units */
-  let wholeTree: { k: number; range: [number, number] } | null = null;
+  /** the scale at which the whole tree is shown and the part of the drawing that nothing covers there */
+  let wholeTree: { k: number; area: Area } | null = null;
   const nameLines = (id: string): string[] =>
     breakLines(byId.get(id)!.t.replace(/\s*\(.*\)$/, ''), lineCount.get(id) ?? 1);
   function drawName(txt: SVGTextElement, id: string, x: number, y: number): void {
@@ -473,8 +473,8 @@ export function initTree(): void {
   }
   function resolveLv1Collisions(k = zoomTransform(svgEl!).k): void {
     // closer in, the names may run off the screen: the reader moves the tree
-    const range = wholeTree && k < wholeTree.k * 1.05 ? wholeTree.range : undefined;
-    const shifts = placeLabels(lv1Labels(k), 1.5 / k, range);
+    const area = wholeTree && k < wholeTree.k * 1.05 ? wholeTree.area : undefined;
+    const shifts = placeLabels(lv1Labels(k), 1.5 / k, area);
     gNodes.selectAll<SVGGElement, Placed>('g.t-node.lv1').each(function (d) {
       const base = labelTransform(d);
       const shift = shifts.get(d.id);
@@ -703,7 +703,7 @@ export function initTree(): void {
       })
       .attr('tabindex', (d) => (d.id === focusId ? 0 : -1))
       .attr('aria-label', (d) => byId.get(d.id)!.t)
-      .attr('aria-expanded', (d) => (byId.get(d.id)!.k.length ? String(expanded.has(d.id)) : null))
+      .attr('aria-expanded', (d) => (byId.get(d.id)!.k.length ? String(isOpen(d.id)) : null))
       .style('--gh', (d) => hue(d) ?? null);
 
     // leaves on the canopy's twigs, forks on open questions, knots and buds elsewhere
@@ -905,10 +905,13 @@ export function initTree(): void {
   }
 
   function select_(id: string | null, opts: { zoomTo?: boolean } = {}): void {
+    const fromPanel = panel.contains(document.activeElement);
     selected = id;
     if (id) focusId = id;
     render();
     showPanel(id);
+    // the button that was pressed is gone; without this the focus would fall back to the page
+    if (id && fromPanel) panel.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
     try {
       history.replaceState(null, '', id ? `#${id}` : location.pathname + location.search);
     } catch {
@@ -964,7 +967,7 @@ export function initTree(): void {
     meta.append(chip);
     if (n.d) meta.append(el('span', { class: 'chip' }, n.d));
     else if (n.dv) meta.append(el('span', { class: 'chip' }, `${S.datings}: ${n.dv}`));
-    const h = el('h2', {}, n.t);
+    const h = el('h2', { tabindex: '-1' }, n.t); // takes the focus when another topic replaces this one
     const p = el('p', { class: 'sum' }, n.sum);
     const views: HTMLElement[] = [];
     if (n.pw && n.k.length) views.push(el('p', { class: 'fork-note' }, S.forkNoteKids));
@@ -1016,9 +1019,10 @@ export function initTree(): void {
       bottom: low.length ? r.bottom - Math.min(...low.map((b) => b.top)) : 0,
     };
   }
-  function fit(animate = true): void {
+  /** The view that shows the whole tree; also breaks the names that would not fit into it. */
+  function wholeView() {
     const { w, h } = size();
-    if (!w || !h) return;
+    if (!w || !h) return null;
     const { top, bottom } = covered();
     const padX = w < 720 ? 16 : 40;
     const padY = 16;
@@ -1029,15 +1033,7 @@ export function initTree(): void {
     // names keep their size on the screen, so the smaller the tree the more room they need; on a phone they
     // would leave no room for the tree, so the long ones are broken into lines instead
     lineCount.clear();
-    wholeTree = null;
-    if (w < 720) {
-      const mid = bb.x + bb.width / 2;
-      const half = (w / 2 - 4) / k;
-      wholeTree = { k, range: [mid - half, mid + half] };
-      const outside = () =>
-        lv1Labels(k).filter((l) => corners(boxOf(l)).some(([x]) => Math.abs(x - mid) > half)).map((l) => l.id);
-      for (const n of [2, 3]) for (const id of outside()) lineCount.set(id, n);
-    } else {
+    if (w >= 720) {
       const least = k * 0.85; // a long name may reach under the toolbar rather than shrink the tree further
       for (let i = 0; i < 4 && k > least; i++) {
         const pts = lv1Labels(k).flatMap((l) => corners(boxOf(l)));
@@ -1052,7 +1048,15 @@ export function initTree(): void {
     }
     const tx = w / 2 - k * (bb.x + bb.width / 2);
     const ty = top + padY + room.h / 2 - k * (bb.y + bb.height / 2);
-    const tr = zoomIdentity.translate(tx, ty).scale(k);
+    const area: Area = [(4 - tx) / k, (top + 4 - ty) / k, (w - 4 - tx) / k, (h - bottom - 4 - ty) / k];
+    wholeTree = { k, area };
+    for (const n of [2, 3]) for (const l of lv1Labels(k)) if (!inside(boxOf(l), area)) lineCount.set(l.id, n);
+    return zoomIdentity.translate(tx, ty).scale(k);
+  }
+  function fit(animate = true): void {
+    const tr = wholeView();
+    if (!tr) return;
+    touched = false;
     (animate ? svg.transition().duration(500) : svg).call(zoomer.transform as any, tr);
     scheduleLv1Resolve();
   }
@@ -1509,6 +1513,7 @@ export function initTree(): void {
   document.fonts?.ready.then(() => {
     emWidths.clear();
     if (!selected && !touched) fit(false);
+    else wholeView();
     scheduleLv1Resolve();
   });
   let rt: number | undefined;
@@ -1520,9 +1525,18 @@ export function initTree(): void {
       // a phone's address bar or keyboard changes only the height; the view should stay where it is
       const sameWidth = Math.abs(now.w - last.w) < 1;
       if (sameWidth && (Math.abs(now.h - last.h) < 120 || document.activeElement === input)) return;
-      last = now;
+      if (selected || touched) {
+        wholeView(); // the names are measured for the new size, also when the view stays
+        scheduleLv1Resolve();
+      }
       if (selected) zoomToNode(selected, false);
-      else fit(false);
+      else if (touched) {
+        // the reader chose this view: keep its scale and its centre
+        const t = zoomTransform(svgEl!);
+        const tr = zoomIdentity.translate(t.x + (now.w - last.w) / 2, t.y + (now.h - last.h) / 2).scale(t.k);
+        svg.call(zoomer.transform as any, tr);
+      } else fit(false);
+      last = now;
     }, 150);
   });
 }

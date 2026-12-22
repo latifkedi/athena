@@ -91,11 +91,13 @@ export function overlap(a: Box, b: Box, pad = 0): boolean {
   return true;
 }
 
-/**
- * For every label the shift [along, across] that keeps it clear of the others (and between the two x values of
- * `range`, the edges of the screen), or null when there is no room.
- */
-export function placeLabels(labels: Label[], pad = 0, range?: [number, number]): Map<string, [number, number] | null> {
+/** The part of the drawing that can be seen: [left, top, right, bottom]. */
+export type Area = [number, number, number, number];
+export const inside = (b: Box, [x0, y0, x1, y1]: Area): boolean =>
+  corners(b).every(([x, y]) => x >= x0 && x <= x1 && y >= y0 && y <= y1);
+
+/** For every label the shift [along, across] that keeps it clear of the others and inside `area`, or null when there is no room. */
+export function placeLabels(labels: Label[], pad = 0, area?: Area): Map<string, [number, number] | null> {
   // the first name takes the first place; when some are left without room, another order may seat more of them
   const orders = [
     () => labels,
@@ -106,7 +108,7 @@ export function placeLabels(labels: Label[], pad = 0, range?: [number, number]):
   let best = new Map<string, [number, number] | null>();
   let most = -1;
   for (const order of orders) {
-    const placed = placeInOrder(order(), pad, range);
+    const placed = placeInOrder(order(), pad, area);
     const n = [...placed.values()].filter(Boolean).length;
     if (n > most) [best, most] = [placed, n];
     if (most === labels.length) break;
@@ -114,14 +116,14 @@ export function placeLabels(labels: Label[], pad = 0, range?: [number, number]):
   return best;
 }
 
-function placeInOrder(labels: Label[], pad: number, range?: [number, number]): Map<string, [number, number] | null> {
+function placeInOrder(labels: Label[], pad: number, area?: Area): Map<string, [number, number] | null> {
   const out = new Map<string, [number, number] | null>();
   const done: Box[] = [];
   for (const l of labels) {
     out.set(l.id, null);
     for (const [along, across] of TRIES) {
       const box = boxOf(l, along * l.line, across * l.line);
-      if (range && corners(box).some(([x]) => x < range[0] || x > range[1])) continue;
+      if (area && !inside(box, area)) continue;
       if (done.some((b) => overlap(b, box, pad))) continue;
       done.push(box);
       out.set(l.id, [along * l.line, across * l.line]);

@@ -27,9 +27,9 @@ test('names stay between the edges of the screen', () => {
   const at = (id) => ({ id, x: 0, y: 0, angle: 0, sign: 1, dx: 0, dy: 0, w: 100, h: 60, line: 12 });
   const near = { ...at('b'), x: 90 };
   assert.ok(placeLabels([at('a'), near]).get('b'));
-  assert.equal(placeLabels([at('a'), near], 0, [0, 195]).get('b'), null);
-  assert.deepEqual(placeLabels([at('a')], 0, [0, 100]).get('a'), [0, 0]);
-  assert.equal(placeLabels([at('a')], 0, [0, 99]).get('a'), null);
+  assert.equal(placeLabels([at('a'), near], 0, [0, -30, 195, 30]).get('b'), null);
+  assert.deepEqual(placeLabels([at('a')], 0, [0, -30, 100, 30]).get('a'), [0, 0]);
+  assert.equal(placeLabels([at('a')], 0, [0, -30, 99, 30]).get('a'), null);
 });
 
 test('breakLines keeps the words and balances the lines', () => {

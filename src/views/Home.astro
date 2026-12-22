@@ -850,10 +850,12 @@ const payload = {
     background: var(--surface-2);
   }
 
-  @media (max-width: 720px) {
+  @media (max-width: 900px) {
     .legend > span:nth-child(n + 3) {
       display: none;
     }
+  }
+  @media (max-width: 720px) {
     .panel {
       top: auto;
       left: 0;
@@ -869,7 +871,13 @@ const payload = {
       right: 8px;
     }
   }
-  @media (max-width: 640px) {
+  /* a phone on its side: the drawing needs the height more than the key to the colours does */
+  @media (max-height: 480px) {
+    .legend {
+      display: none;
+    }
+  }
+  @media (max-width: 640px), (max-height: 480px) {
     .t-side-label {
       display: none;
     }
