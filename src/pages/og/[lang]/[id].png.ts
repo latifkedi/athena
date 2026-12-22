@@ -88,10 +88,11 @@ const clip = (s: string, n: number) => {
 };
 
 function card(o: { title: string; kicker: string; text: string; accent: string; footer: string }): El {
-  const size = o.title.length > 60 ? 58 : o.title.length > 34 ? 70 : 84;
+  const size = o.title.length > 54 ? 58 : o.title.length > 34 ? 70 : 84;
   return h(
     'div',
     {
+      boxSizing: 'border-box', // satori counts padding outside the width unless told otherwise
       width: 1200,
       height: 630,
       display: 'flex',

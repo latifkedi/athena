@@ -48,6 +48,30 @@ test('404 page has no address of its own', async ({ page }) => {
   await expect(page.locator('link[rel=canonical], link[hreflang][rel=alternate]')).toHaveCount(0);
 });
 
+test('preview images keep their margins and their last line', async ({ page }, info) => {
+  test.skip(info.project.name === 'phone', 'the same files');
+  await page.goto('ara/');
+  for (const name of ['tr/athena', 'en/athena', 'en/hodgkin-huxley', 'tr/ibn-haldun']) {
+    const ink = await page.evaluate(async (src) => {
+      const img = new Image();
+      img.src = src;
+      await img.decode();
+      const ctx = Object.assign(document.createElement('canvas'), { width: img.width, height: img.height }).getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      // number of pixels that differ from the paper colour
+      const count = (x, y, w, h) => {
+        const d = ctx.getImageData(x, y, w, h).data;
+        let n = 0;
+        for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - 0xf7) + Math.abs(d[i + 1] - 0xf4) + Math.abs(d[i + 2] - 0xec) > 30) n++;
+        return n;
+      };
+      return { size: [img.width, img.height], right: count(1132, 20, 68, 610), bottom: count(0, 576, 1200, 54), lastLine: count(72, 535, 600, 35) };
+    }, new URL(`og/${name}.png`, info.project.use.baseURL).href);
+    expect(ink, name).toMatchObject({ size: [1200, 630], right: 0, bottom: 0 });
+    expect(ink.lastLine, name).toBeGreaterThan(300);
+  }
+});
+
 test('timeline cards are readable and can be filtered', async ({ page }) => {
   await page.goto('zaman/');
   const narrowest = await page.$$eval('.tl li > div', (cards) => Math.min(...cards.map((c) => c.getBoundingClientRect().width)));
