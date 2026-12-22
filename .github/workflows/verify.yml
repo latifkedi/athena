@@ -30,12 +30,18 @@ jobs:
         run: |
           if [ -s verify-report.md ]; then
             title="$(head -n 1 verify-report.md | sed 's/^# //')"
-            existing="$(gh issue list --state open --search "\"$title\" in:title" --json number,title --jq --arg t "$title" '[.[] | select(.title == $t)][0].number // empty')"
+            # the title ends with the date of the report, so look for its fixed first part
+            prefix="${title%% (*}"
+            existing="$(gh issue list --state open --search "\"$prefix\" in:title" --json number,title \
+              --jq "map(select(.title | startswith(\"$prefix\")))[0].number // empty")"
             if [ -n "$existing" ]; then
               gh issue comment "$existing" --body-file verify-report.md
               echo "Commented on existing open issue #$existing"
             else
-              gh issue create --title "$title" --body-file verify-report.md --label "kaynak" || gh issue create --title "$title" --body-file verify-report.md
+              # the label is optional: use it only if the repository has it
+              label=()
+              if gh label list --limit 200 --json name --jq '.[].name' | grep -qx "kaynak"; then label=(--label "kaynak"); fi
+              gh issue create --title "$title" --body-file verify-report.md "${label[@]}"
             fi
           else
             echo "All identifiers match"
