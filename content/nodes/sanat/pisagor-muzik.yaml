@@ -46,10 +46,13 @@ sources:
     title: 'Greek Musical Writings, Vol. II: Harmonic and Acoustic Theory'
     year: 1989
     in: Cambridge University Press
+    doi: 10.1017/cbo9780511585753
+    isbn: 978-0521302203
   burkert1972:
     type: book
     authors: Burkert, W.
     title: Lore and Science in Ancient Pythagoreanism
     year: 1972
     in: Harvard University Press
+    isbn: 978-0674539181
 related: [makam]

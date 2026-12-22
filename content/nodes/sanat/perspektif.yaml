@@ -45,10 +45,15 @@ sources:
     title: De pictura
     year: 1435
     in: Latin manuscript; Italian version Della pittura, 1436
+    url: https://archive.org/details/ARes22707
+    note:
+      tr: "Bağlantı, 1540 Basel basımına gider."
+      en: "The link leads to the Basel printing of 1540."
   belting2011:
     type: book
     authors: Belting, H.
     title: 'Florence and Baghdad: Renaissance Art and Arab Science'
     year: 2011
     in: Harvard University Press
+    isbn: 978-0674050044
 related: [ibn-heysem, oklid]

@@ -52,6 +52,7 @@ sources:
     title: 'Das Kapital. Kritik der politischen Oekonomie, Band I'
     year: 1867
     in: Otto Meissner, Hamburg
+    url: https://www.deutschestextarchiv.de/marx_kapital01_1867
   bohmbawerk1896:
     type: book
     authors: Böhm-Bawerk, E. von
@@ -64,6 +65,10 @@ sources:
     title: Die protestantische Ethik und der Geist des Kapitalismus
     year: 1905
     in: Archiv für Sozialwissenschaft und Sozialpolitik 20–21
+    url: https://archive.org/details/bub_gb_w_UnAAAAYAAJ
+    note:
+      tr: "Bağlantı, incelemenin birinci bölümünün bulunduğu cilde gider."
+      en: "The link leads to the volume containing the first part of the study."
 related: [adam-smith, ibn-haldun]
 links:
   - to: adam-smith
