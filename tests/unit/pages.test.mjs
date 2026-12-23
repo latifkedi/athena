@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { pair, routes } from '../../src/lib/paths.mjs';
-import { clipDescription, scriptJson } from '../../src/lib/text.ts';
+import { archiveHref, clipDescription, scriptJson } from '../../src/lib/text.ts';
 
 test('pair finds both addresses from either one', () => {
   const person = { tr: '/kisi/x/', en: '/en/person/x/' };
@@ -26,4 +26,13 @@ test('scriptJson cannot close its script element', () => {
   const s = scriptJson({ a: '</script><!-- <b>', b: '\u2028' });
   assert.ok(!s.includes('<'));
   assert.deepEqual(JSON.parse(s), { a: '</script><!-- <b>', b: '\u2028' });
+});
+
+test('a source already in the Wayback Machine gets no second archive link', () => {
+  const snapshot = 'https://web.archive.org/web/20250524041637/https://example.org/a.pdf';
+  assert.equal(archiveHref(snapshot), undefined);
+  assert.equal(archiveHref(snapshot, undefined, 'https://web.archive.org/web/2026/x'), undefined);
+  assert.equal(archiveHref('https://example.org/a'), 'https://web.archive.org/web/2*/https://example.org/a');
+  assert.equal(archiveHref('https://example.org/a', undefined, 'https://kept/1'), 'https://kept/1');
+  assert.equal(archiveHref(undefined), undefined);
 });

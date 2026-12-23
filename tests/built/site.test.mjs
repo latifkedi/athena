@@ -87,3 +87,8 @@ test('descriptions are short and structured data is valid', () => {
   }
   assert.equal(articles, pages.filter((f) => /^(?:en\/)?d\/[^/]+\/index\.html$/.test(f)).length);
 });
+
+test('no page offers an archive of an archived copy', () => {
+  const twice = [...html].filter(([, text]) => /web\.archive\.org\/web\/[^/"]+\/https?:\/\/web\.archive\.org/.test(text));
+  assert.deepEqual(twice.map(([f]) => f), []);
+});

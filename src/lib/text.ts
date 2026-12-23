@@ -14,3 +14,10 @@ export function clipDescription(s: string, max = 160): string {
 export function scriptJson(value: unknown): string {
   return JSON.stringify(value).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 }
+
+/** The "archive" address of a source: its own snapshot, else a Wayback one; none when the address is already in the Wayback Machine. */
+export function archiveHref(url: string | undefined, own?: string, stored?: string): string | undefined {
+  if (own) return own;
+  if (!url || /^https?:\/\/web\.archive\.org\//.test(url)) return undefined;
+  return stored ?? `https://web.archive.org/web/2*/${url}`;
+}

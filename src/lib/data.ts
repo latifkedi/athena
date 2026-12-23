@@ -1,6 +1,7 @@
 // Loads every node YAML file under /content/nodes and builds the tree.
 // Validation lives in scripts/check-content.mjs (runs before every build).
 import * as yaml from 'js-yaml';
+import { archiveHref } from './text';
 
 export type Lang = 'tr' | 'en';
 export type L10n = { tr: string; en: string };
@@ -297,10 +298,8 @@ export function primaryUrl(s: Source): string | undefined {
 
 /** A stored snapshot if we have one, otherwise the Wayback lookup page for the URL. */
 export function archiveLink(s: Source): string | undefined {
-  if (s.archive) return s.archive;
   const u = primaryUrl(s);
-  if (!u) return undefined;
-  return archiveMap[u]?.snapshot ?? `https://web.archive.org/web/2*/${u}`;
+  return archiveHref(u, s.archive, u ? archiveMap[u]?.snapshot : undefined);
 }
 
 function prettyHost(u: string): string {
