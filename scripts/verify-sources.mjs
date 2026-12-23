@@ -9,7 +9,7 @@ import { readFileSync, readdirSync, statSync, writeFileSync, existsSync, appendF
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
-import { expectedYear, handleResult } from './lib/sources.mjs';
+import { checkDoi, expectedYear } from './lib/sources.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const UA = 'athena-verify/1.0 (+https://github.com/latifkedi/athena)';
@@ -70,21 +70,6 @@ async function get(url, as = 'json') {
   }
 }
 
-async function checkDoi(doi) {
-  const r = await get(`https://api.crossref.org/works/${encodeURIComponent(doi)}`);
-  if (r.status === 200) {
-    const m = r.body.message ?? {};
-    const year = m.issued?.['date-parts']?.[0]?.[0] ?? m.published?.['date-parts']?.[0]?.[0];
-    return { found: true, title: m.title?.[0] ?? '', year, container: m['container-title']?.[0] ?? '' };
-  }
-  if (r.status === 404) {
-    // not a Crossref DOI (DataCite, mEDRA …): check that it resolves at all
-    const h = await get(`https://doi.org/api/handles/${encodeURI(doi)}`);
-    return handleResult(h);
-  }
-  return { error: r.error ?? `HTTP ${r.status}` };
-}
-
 async function checkArxiv(id) {
   const r = await get(`https://export.arxiv.org/api/query?id_list=${encodeURIComponent(id)}`, 'text');
   if (r.status !== 200) return { error: r.error ?? `HTTP ${r.status}` };
@@ -101,7 +86,7 @@ let ok = 0;
 for (const { file, key, s } of entries) {
   const kind = s.doi ? 'DOI' : 'arXiv';
   const id = s.doi ?? s.arxiv;
-  const r = s.doi ? await checkDoi(s.doi) : await checkArxiv(s.arxiv);
+  const r = s.doi ? await checkDoi(s.doi, get) : await checkArxiv(s.arxiv);
   await sleep(s.doi ? 150 : 3100); // arXiv asks for about three seconds between calls
   if (r.error) {
     unreachable.push({ file, key, kind, id, note: r.error });
