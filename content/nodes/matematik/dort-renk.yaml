@@ -31,7 +31,7 @@ technical:
 claims:
   - tr: Her düzlemsel harita dört renkle, komşu bölgeler farklı renkte olacak biçimde boyanabilir.
     en: Every planar map can be coloured with four colours so that adjacent regions differ.
-    src: [appel1977, gonthier2008]
+    src: [appel1977, robertson1997, gonthier2008]
 evidence:
   - kind: computation
     stance: for
@@ -51,6 +51,13 @@ sources:
     year: 1977
     in: Illinois Journal of Mathematics 21(3), 429–490
     doi: 10.1215/ijm/1256049011
+  robertson1997:
+    type: article
+    authors: Robertson, N.; Sanders, D.; Seymour, P.; Thomas, R.
+    title: The four-colour theorem
+    year: 1997
+    in: Journal of Combinatorial Theory, Series B 70(1), 2–44
+    doi: 10.1006/jctb.1997.1750
   gonthier2008:
     type: article
     authors: Gonthier, G.

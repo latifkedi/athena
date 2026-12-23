@@ -32,6 +32,9 @@ claims:
   - tr: ℝ³'teki her Kakeya kümesinin Hausdorff ve Minkowski boyutu 3'tür.
     en: Every Kakeya set in ℝ³ has Hausdorff and Minkowski dimension 3.
     src: [wangzahl2025]
+  - tr: Düzlemdeki her Kakeya kümesinin Hausdorff ve Minkowski boyutu 2'dir.
+    en: Every Kakeya set in the plane has Hausdorff and Minkowski dimension 2.
+    src: [davies1971]
 evidence:
   - kind: proof
     stance: for
@@ -45,6 +48,13 @@ sources:
     title: Volume estimates for unions of convex sets, and the Kakeya set conjecture in three dimensions
     year: 2025
     arxiv: '2502.17655'
+  davies1971:
+    type: article
+    authors: Davies, R. O.
+    title: Some remarks on the Kakeya problem
+    year: 1971
+    in: Mathematical Proceedings of the Cambridge Philosophical Society 69(3), 417–421
+    doi: 10.1017/S0305004100046867
   tao2025:
     type: web
     authors: Tao, T.
