@@ -24,6 +24,16 @@ export function missingIdentifier(s) {
 /** The year the registry should give for the DOI: `doi_year` when the DOI leads to a reprint, else `year`. */
 export const expectedYear = (s) => yearOf(s.doi_year ?? s.year);
 
+/**
+ * What the answer of the doi.org handle service says about a DOI. Only a clear answer counts: 404 (or a
+ * 200 without the handle) is "not registered"; a refusal such as 403 or 429, or no answer, means it could not be checked.
+ */
+export function handleResult({ status, body, error }) {
+  if (status === 200) return body?.responseCode === 1 ? { found: true, title: null } : { found: false };
+  if (status === 404) return { found: false };
+  return { error: error ?? `HTTP ${status}` };
+}
+
 /** Mentions such as "Taylor (2025)" or "Welbanks et al. (2025)" whose name appears in none of the sources. */
 export function uncitedMentions(text, sources) {
   const fold = (x) => String(x).normalize('NFD').replace(/[\u0300-\u036F]/g, '').toLowerCase().replace(/ı/g, 'i');

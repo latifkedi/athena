@@ -9,7 +9,7 @@ import { readFileSync, readdirSync, statSync, writeFileSync, existsSync, appendF
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
-import { expectedYear } from './lib/sources.mjs';
+import { expectedYear, handleResult } from './lib/sources.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const UA = 'athena-verify/1.0 (+https://github.com/latifkedi/athena)';
@@ -80,8 +80,7 @@ async function checkDoi(doi) {
   if (r.status === 404) {
     // not a Crossref DOI (DataCite, mEDRA …): check that it resolves at all
     const h = await get(`https://doi.org/api/handles/${encodeURI(doi)}`);
-    if (h.status === 200 && h.body?.responseCode === 1) return { found: true, title: null };
-    return { found: false };
+    return handleResult(h);
   }
   return { error: r.error ?? `HTTP ${r.status}` };
 }
