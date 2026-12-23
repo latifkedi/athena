@@ -1,0 +1,16 @@
+// Small text helpers for page heads. No imports, so they can be tested.
+
+/** Shortens a description for search results: whole words, at most `max` characters, a sentence end if one is near. */
+export function clipDescription(s: string, max = 160): string {
+  const clean = s.replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max);
+  const sentence = cut.match(/^.*\p{Ll}\p{Ll}[.!?](?=\s)/u)?.[0];
+  if (sentence && sentence.length >= max * 0.6) return sentence;
+  return clean.slice(0, max - 1).replace(/\s+\S*$/, '').replace(/[\s,;:(–—-]+$/, '') + '…';
+}
+
+/** JSON for a <script> element: "</script>" or "<!--" inside a text must not end or change the element. */
+export function scriptJson(value: unknown): string {
+  return JSON.stringify(value).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+}

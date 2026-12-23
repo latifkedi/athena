@@ -13,6 +13,8 @@ export interface Source {
   year?: number | string;
   in?: string;
   doi?: string;
+  /** registered year of the DOI when it leads to a reprint; `year` stays the original one */
+  doi_year?: number;
   arxiv?: string;
   isbn?: string;
   url?: string;

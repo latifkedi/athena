@@ -1,15 +1,16 @@
 #!/usr/bin/env node
 // Checks every source link (sources with a url; DOIs and arXiv ids are persistent and skipped)
 // and records the ones that do not answer in content/linkcheck.json. Runs monthly in GitHub Actions.
-// A link is shown as "not responding" on the site only when the page is gone (404/410), the host no
-// longer exists, or it has failed in two runs in a row. 401/403/429 usually mean a bot is refused,
-// not that the page is gone, so they are ignored.
+// A link is shown as "not responding" on the site only when the page is gone (404/410 to a GET), the host
+// no longer exists, or it has failed in two runs in a row. 401/403/429/503 usually mean a bot is refused,
+// not that the page is gone, so they are ignored. The rules are in scripts/lib/links.mjs.
 //
 //   node scripts/check-links.mjs
 import { readFileSync, readdirSync, statSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
+import { probe, judge } from './lib/links.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const UA = 'Mozilla/5.0 (compatible; athena-linkcheck/1.0; +https://github.com/latifkedi/athena)';
@@ -39,40 +40,16 @@ const file = join(ROOT, 'content/linkcheck.json');
 const prev = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).urls ?? {} : {};
 const today = new Date().toISOString().slice(0, 10);
 
-async function probe(u) {
-  for (const method of ['HEAD', 'GET']) {
-    try {
-      const res = await fetch(u, {
-        method,
-        redirect: 'follow',
-        headers: { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml,*/*' },
-        signal: AbortSignal.timeout(25000),
-      });
-      if (method === 'HEAD' && [405, 403, 400, 501].includes(res.status)) continue; // some servers only answer GET
-      return { code: res.status };
-    } catch (e) {
-      const code = e.cause?.code ?? e.name;
-      if (method === 'HEAD') continue;
-      return { code, network: true };
-    }
-  }
-  return { code: 'unknown' };
-}
-
 const result = {};
 const list = [...urls];
 let i = 0;
 async function worker() {
   while (i < list.length) {
     const u = list[i++];
-    const r = await probe(u);
-    const gone = r.code === 404 || r.code === 410 || r.code === 'ENOTFOUND';
-    const failing = gone || (r.network && r.code !== 'TimeoutError') || (typeof r.code === 'number' && r.code >= 500);
-    if (!failing) continue;
-    const before = prev[u];
-    const count = (before?.count ?? 0) + 1;
-    result[u] = { code: r.code, since: before?.since ?? today, seen: today, count, show: gone || count >= 2 };
-    console.log(`  ${result[u].show ? 'down ' : 'flaky'}  ${r.code}  ${u}`);
+    const record = judge(await probe(u, { userAgent: UA }), prev[u], today);
+    if (!record) continue;
+    result[u] = record;
+    console.log(`  ${record.show ? 'down ' : 'flaky'}  ${record.code}  ${u}`);
   }
 }
 await Promise.all(Array.from({ length: CONCURRENCY }, worker));

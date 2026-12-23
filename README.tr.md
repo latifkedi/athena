@@ -18,8 +18,9 @@ felsefe, kelam, tasavvuf, dinler, mitoloji ve ezoterik gelenekler.
 - **Karar vermeyiz.** Athena hiçbir iddiaya "doğru", "yanlış" ya da "makul" demez. Her düğümde iddialar, türü etiketli
   (deney, gözlem, ispat, kutsal metin, tecrübe vb.) destekleyen ve karşı çıkan kanıtlar, farklı çevrelerin görüşleri ve
   tarihi kesin olmayan konularda tarihlendirme görüşleri yan yana sunulur.
-- **Kaynaksız düğüm yok.** Her iddia DOI, arXiv numarası, ISBN ya da bağlantıya dayanır; mümkünse Wayback Machine
-  arşivi de verilir. `npm run check` bunu her derlemeden önce denetler.
+- **Kaynaksız düğüm yok.** Her iddia bir kaynağa dayanır; kaynağın DOI, arXiv numarası, ISBN'i ya da bağlantısı varsa
+  yazılır, mümkünse Wayback Machine arşivi de verilir. `npm run check` kaynak eksikse derlemeyi durdurur, 1970 ve
+  sonrasındaki kimliksiz eserler için uyarır.
 - **Türkçe ve İngilizce eşittir.** Her düğüm, başlık ve arayüz metni iki dilde bulunur.
 
 ## Özellikler
@@ -46,7 +47,9 @@ Gereksinimler: Node.js 22 (CI'da kullanılan sürüm) ve npm.
 npm ci
 npm run dev       # yerel geliştirme sunucusu
 npm run check     # içerik denetimi: şema, kaynaklar, söz seçimi
+npm test          # betiklerin birim testleri
 npm run build     # denetim + statik site (dist/) + arama dizini
+npm run test:site # dist/ bağlantıları ve sayfa başlıkları, ardından tarayıcı testi (bir kez: npx playwright install chromium)
 npm run preview   # derlenmiş siteyi sun
 ```
 
@@ -96,6 +99,10 @@ related: [newton-principia, astroloji]
 links:
   - { to: kopernik, rel: builds-on }
 ```
+
+İki isteğe bağlı alan aylık işlere yardım eder: düğümdeki `keywords: [...]`, yeni makaleleri o düğümle eşleştirecek ek
+sözcükleri listeler; kaynaktaki `doi_year: 2011`, DOI bir yeniden basıma gidiyorsa kayıtlı yılı verir (`year` özgün yıl
+olarak kalır, durum `note` alanında belirtilir).
 
 ## İsteğe bağlı ayarlar
 

@@ -6,8 +6,10 @@
   "description": "Athena — insanlığın bilgi ağacı / the tree of human knowledge",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-content.mjs && astro build && pagefind --site dist",
+    "build": "node scripts/check-content.mjs && astro build && pagefind --site dist && node scripts/search-words.mjs",
     "preview": "astro preview",
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "test:site": "node --test \"tests/built/*.test.mjs\" && playwright test",
     "check": "node scripts/check-content.mjs",
     "feed": "node scripts/fetch-latest.mjs",
     "archive": "node scripts/archive-sources.mjs",
@@ -16,20 +18,25 @@
     "verify": "node scripts/verify-sources.mjs"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.4",
-    "@fontsource-variable/fraunces": "^5.3.0",
-    "@fontsource-variable/inter": "^5.3.0",
-    "@fontsource/fraunces": "^5.3.0",
-    "@fontsource/inter": "^5.3.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/fraunces": "^5.3.2",
+    "@fontsource/inter": "^5.3.2",
     "@resvg/resvg-js": "^2.6.2",
-    "astro": "^7.3.5",
-    "d3": "^7.9.0",
-    "js-yaml": "^5.4.2",
-    "satori": "^0.33.5"
+    "astro": "^7.5.3",
+    "d3": "^7.9.2",
+    "js-yaml": "^5.6.1",
+    "satori": "^0.67.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@types/d3": "^7.4.3",
-    "pagefind": "^1.5.2"
+    "pagefind": "^1.6.0"
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
   }
 }

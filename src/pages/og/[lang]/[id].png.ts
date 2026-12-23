@@ -88,10 +88,11 @@ const clip = (s: string, n: number) => {
 };
 
 function card(o: { title: string; kicker: string; text: string; accent: string; footer: string }): El {
-  const size = o.title.length > 60 ? 58 : o.title.length > 34 ? 70 : 84;
+  const size = o.title.length > 54 ? 58 : o.title.length > 34 ? 70 : 84;
   return h(
     'div',
     {
+      boxSizing: 'border-box', // satori counts padding outside the width unless told otherwise
       width: 1200,
       height: 630,
       display: 'flex',
@@ -133,7 +134,9 @@ function card(o: { title: string; kicker: string; text: string; accent: string; 
 
 async function png(el: El): Promise<Uint8Array> {
   const svg = await satori(el as never, { width: 1200, height: 630, fonts });
-  return new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
+  // satori has already turned the text into paths, so there is no need to scan the system fonts
+  // (on Windows that scan takes seconds per image)
+  return new Resvg(svg, { fitTo: { mode: 'width', value: 1200 }, font: { loadSystemFonts: false } }).render().asPng();
 }
 
 export function getStaticPaths() {

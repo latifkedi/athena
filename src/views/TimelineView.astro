@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import type { Lang, NodeData } from '../lib/data';
-import { allNodes, topLevel } from '../lib/data';
+import { allNodes, centerNode, getNode, topLevel } from '../lib/data';
 import { ui, t, url, nodePath, formatDate } from '../lib/i18n';
 
 interface Props {
@@ -14,18 +14,21 @@ const undated = allNodes
   .filter((n) => !n.date && n.datings.length)
   .sort((a, b) => t(a.title, lang).localeCompare(t(b.title, lang), lang));
 
-const eras: { label: { tr: string; en: string }; test: (y: number) => boolean }[] = [
-  { label: { tr: 'Milattan önce', en: 'Before the Common Era' }, test: (y) => y < 0 },
-  { label: { tr: '1–1500', en: '1–1500' }, test: (y) => y >= 0 && y < 1500 },
-  { label: { tr: '1500–1800', en: '1500–1800' }, test: (y) => y >= 1500 && y < 1800 },
-  { label: { tr: '1800–1900', en: '1800–1900' }, test: (y) => y >= 1800 && y < 1900 },
-  { label: { tr: '1900–2000', en: '1900–2000' }, test: (y) => y >= 1900 && y < 2000 },
-  { label: { tr: '2000 ve sonrası', en: '2000 onwards' }, test: (y) => y >= 2000 },
+const eras: { id: string; label: { tr: string; en: string }; test: (y: number) => boolean }[] = [
+  { id: 'bce', label: { tr: 'Milattan önce', en: 'Before the Common Era' }, test: (y) => y < 0 },
+  { id: '1', label: { tr: '1–1500', en: '1–1500' }, test: (y) => y >= 0 && y < 1500 },
+  { id: '1500', label: { tr: '1500–1800', en: '1500–1800' }, test: (y) => y >= 1500 && y < 1800 },
+  { id: '1800', label: { tr: '1800–1900', en: '1800–1900' }, test: (y) => y >= 1800 && y < 1900 },
+  { id: '1900', label: { tr: '1900–2000', en: '1900–2000' }, test: (y) => y >= 1900 && y < 2000 },
+  { id: '2000', label: { tr: '2000 ve sonrası', en: '2000 onwards' }, test: (y) => y >= 2000 },
 ];
 const groups = eras
-  .map((e) => ({ label: e.label, items: dated.filter((n) => e.test(n.date!.year)) }))
+  .map((e) => ({ id: e.id, label: e.label, items: dated.filter((n) => e.test(n.date!.year)) }))
   .filter((g) => g.items.length);
 const branchOf = (n: NodeData) => topLevel(n.id);
+// branches that have something on this page, in the order of the tree
+const used = new Set([...dated, ...undated].map((n) => branchOf(n)?.id));
+const branches = centerNode.children.filter((id) => used.has(id)).map((id) => getNode(id)!);
 ---
 
 <Base lang={lang} title={t(ui.nav.timeline, lang)} route="timeline">
@@ -39,15 +42,31 @@ const branchOf = (n: NodeData) => topLevel(n.id);
       }
     </p>
 
+    {/* shown by the script below; without it the page simply lists everything */}
+    <div class="tl-filters" id="tl-filters" hidden>
+      <select id="tl-branch" aria-label={t(ui.branch, lang)}>
+        <option value="">{t(ui.branch, lang)}: {t(ui.filterAll, lang)}</option>
+        {branches.map((b) => <option value={b.id}>{t(b.title, lang)}</option>)}
+      </select>
+      <select id="tl-era" aria-label={t(ui.era, lang)}>
+        <option value="">{t(ui.era, lang)}: {t(ui.filterAll, lang)}</option>
+        {groups.map((g) => <option value={g.id}>{t(g.label, lang)}</option>)}
+        {undated.length > 0 && <option value="undated">{t(ui.undated, lang)}</option>}
+      </select>
+      <p class="muted small" role="status">
+        <span id="tl-count">{dated.length + undated.length}</span> {t(ui.mentions, lang)}
+      </p>
+    </div>
+
     {
       groups.map((g) => (
-        <section>
+        <section data-era={g.id}>
           <h2>{t(g.label, lang)}</h2>
           <ol class="tl">
             {g.items.map((n) => {
               const b = branchOf(n);
               return (
-                <li>
+                <li data-branch={b?.id}>
                   <span class="when">{formatDate(n.date, lang)}</span>
                   <span class={`dot ${n.side}`} />
                   <div>
@@ -65,12 +84,12 @@ const branchOf = (n: NodeData) => topLevel(n.id);
 
     {
       undated.length > 0 && (
-        <section>
+        <section data-era="undated">
           <h2>{t(ui.undated, lang)}</h2>
           <p class="muted small">{t(ui.undatedNote, lang)}</p>
           <ul class="und">
             {undated.map((n) => (
-              <li>
+              <li data-branch={branchOf(n)?.id}>
                 <span class={`dot ${n.side}`} /> <a href={url(nodePath(n.id, lang) + '#datings')}>{t(n.title, lang)}</a>
                 <span class="muted small">
                   {' '}
@@ -85,7 +104,61 @@ const branchOf = (n: NodeData) => topLevel(n.id);
   </main>
 </Base>
 
+<script>
+  const box = document.getElementById('tl-filters')!;
+  const branch = document.getElementById('tl-branch') as HTMLSelectElement;
+  const era = document.getElementById('tl-era') as HTMLSelectElement;
+  const count = document.getElementById('tl-count')!;
+  const sections = [...document.querySelectorAll<HTMLElement>('section[data-era]')];
+
+  function apply() {
+    let total = 0;
+    for (const s of sections) {
+      let here = 0;
+      for (const li of s.querySelectorAll<HTMLElement>('li')) {
+        li.hidden = !!branch.value && li.dataset.branch !== branch.value;
+        if (!li.hidden) here++;
+      }
+      s.hidden = here === 0 || (!!era.value && s.dataset.era !== era.value);
+      if (!s.hidden) total += here;
+    }
+    count.textContent = String(total);
+  }
+  function remember() {
+    apply();
+    // the address keeps the choice, so a filtered timeline can be shared
+    const p = new URLSearchParams();
+    if (branch.value) p.set('branch', branch.value);
+    if (era.value) p.set('era', era.value);
+    history.replaceState(null, '', location.pathname + (p.size ? `?${p}` : ''));
+  }
+  const p = new URLSearchParams(location.search);
+  for (const [sel, key] of [[branch, 'branch'], [era, 'era']] as const) {
+    const v = p.get(key) ?? '';
+    sel.value = [...sel.options].some((o) => o.value === v) ? v : '';
+    sel.addEventListener('change', remember);
+  }
+  box.hidden = false;
+  apply();
+</script>
+
 <style>
+  .tl-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin: 20px 0 0;
+  }
+  .tl-filters select {
+    max-width: 100%;
+  }
+  .tl-filters p {
+    margin: 0;
+  }
+  [hidden] {
+    display: none !important;
+  }
   .tl {
     list-style: none;
     padding: 0;
@@ -185,6 +258,10 @@ const branchOf = (n: NodeData) => topLevel(n.id);
     .tl .dot {
       grid-row: 1;
       grid-column: 1;
+    }
+    .tl li > div {
+      grid-column: 2;
+      min-width: 0;
     }
   }
 </style>
