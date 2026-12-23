@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { yearOf, missingIdentifier, expectedYear, uncitedMentions } from '../../scripts/lib/sources.mjs';
+import { yearOf, missingIdentifier, expectedYear, uncitedMentions, checkDoi } from '../../scripts/lib/sources.mjs';
 
 test('yearOf reads numbers, ranges and years before the common era', () => {
   assert.equal(yearOf(1965), 1965);
@@ -36,4 +36,21 @@ test('uncitedMentions finds recent works named in the text but missing from the 
   assert.deepEqual(uncitedMentions('Muller (1999) ve Darwin (1859) anılır; Artemis I (2022) uçtu.', sources), []);
   assert.deepEqual(uncitedMentions('Yıldız (2024) gösterdi.', { a: { authors: 'Yildiz, M.' } }), []);
   assert.deepEqual(uncitedMentions(undefined, {}), []);
+});
+
+test('a refused or missing answer from doi.org is not the same as an unregistered DOI', async () => {
+  // Crossref does not know the DOI, then doi.org answers as given
+  const ask = (handle) => checkDoi('10.25646/x', async (url) => (url.includes('crossref') ? { status: 404 } : handle));
+  assert.deepEqual(await ask({ status: 200, body: { responseCode: 1 } }), { found: true, title: null });
+  assert.deepEqual(await ask({ status: 200, body: { responseCode: 200 } }), { found: false });
+  assert.deepEqual(await ask({ status: 404 }), { found: false });
+  assert.deepEqual(await ask({ status: 403 }), { error: 'HTTP 403' });
+  assert.deepEqual(await ask({ status: 0, error: 'HTTP 429' }), { error: 'HTTP 429' });
+});
+
+test('checkDoi reads the Crossref record and does not guess when Crossref refuses', async () => {
+  const message = { title: ['A title'], issued: { 'date-parts': [[1971]] } };
+  const found = await checkDoi('10.1/x', async () => ({ status: 200, body: { message } }));
+  assert.deepEqual(found, { found: true, title: 'A title', year: 1971, container: '' });
+  assert.deepEqual(await checkDoi('10.1/x', async () => ({ status: 403 })), { error: 'HTTP 403' });
 });

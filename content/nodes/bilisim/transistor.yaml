@@ -55,5 +55,10 @@ sources:
     title: Cramming more components onto integrated circuits
     year: 1965
     in: Electronics 38(8), 114–117
+    doi: 10.1109/JPROC.1998.658762
+    doi_year: 1998
+    note:
+      tr: DOI, makalenin Proceedings of the IEEE 86(1), 82–85 (1998) içindeki yeniden basımına gider.
+      en: The DOI leads to the reprint in Proceedings of the IEEE 86(1), 82–85 (1998).
 links:
   - { to: kuantum-mekanigi, rel: builds-on }

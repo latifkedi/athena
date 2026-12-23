@@ -48,12 +48,14 @@ sources:
     title: 'Al-Khwārizmī: The Beginnings of Algebra'
     year: 2009
     in: Saqi Books, London
+    isbn: 978-0863564307
   heath1910:
     type: book
     authors: Heath, T. L.
     title: 'Diophantus of Alexandria: A Study in the History of Greek Algebra'
     year: 1910
     in: Cambridge University Press, 2nd edition
+    url: https://archive.org/details/diophantusofalex00heatiala
   mactutor:
     type: web
     title: Abu Ja'far Muhammad ibn Musa Al-Khwarizmi (biography)

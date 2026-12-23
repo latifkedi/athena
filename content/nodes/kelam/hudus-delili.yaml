@@ -1,7 +1,7 @@
 id: hudus-delili
 parent: kelam
 type: idea
-people: [Kindî, Gazzâlî, William Lane Craig]
+people: [Kindî / al-Kindī, Gazzâlî / al-Ghazālī, William Lane Craig]
 title:
   tr: Hudûs delili (kelam kozmolojik argümanı)
   en: The argument from origination (kalām cosmological argument)
@@ -56,10 +56,14 @@ sources:
     title: The Kalām Cosmological Argument
     year: 1979
     in: Macmillan, London
+    doi: 10.1007/978-1-349-04154-1
+    isbn: 978-1349041565
   oppy2006:
     type: book
     authors: Oppy, G.
     title: Arguing about Gods
     year: 2006
     in: Cambridge University Press
+    doi: 10.1017/cbo9780511498978
+    isbn: 978-0521863865
 related: [buyuk-patlama, kant]

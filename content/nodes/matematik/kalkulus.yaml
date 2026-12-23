@@ -56,10 +56,14 @@ sources:
     title: 'Philosophers at War: The Quarrel between Newton and Leibniz'
     year: 1980
     in: Cambridge University Press
+    doi: 10.1017/cbo9780511524066
+    isbn: 978-0521227322
   joseph2011:
     type: book
     authors: Joseph, G. G.
     title: 'The Crest of the Peacock: Non-European Roots of Mathematics'
     year: 2011
     in: Princeton University Press, 3rd edition
+    doi: 10.1515/9781400836369
+    isbn: 978-0691135267
 related: [newton-principia]

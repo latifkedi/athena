@@ -1,7 +1,7 @@
 id: makam
 parent: sanat
 type: tradition
-people: [Fârâbî, Safiyyüddîn el-Urmevî, Kantemiroğlu, Hüseyin Sadettin Arel]
+people: [Fârâbî / al-Fārābī, Safiyyüddîn el-Urmevî / Ṣafī al-Dīn al-Urmawī, Kantemiroğlu / Dimitrie Cantemir, Hüseyin Sadettin Arel]
 title:
   tr: Makam müziği
   en: Makam music
@@ -49,4 +49,5 @@ sources:
     title: 'Makam: Modal Practice in Turkish Art Music'
     year: 1977
     in: Asian Music Publications, Seattle
+    isbn: 978-0913360071
 related: [pisagor-muzik, mevlana]

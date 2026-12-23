@@ -49,6 +49,7 @@ sources:
     title: Versuche über Pflanzen-Hybriden
     year: 1866
     in: Verhandlungen des naturforschenden Vereines in Brünn 4, 3–47
+    doi: 10.5962/bhl.title.61004
   fisher1936:
     type: article
     authors: Fisher, R. A.
@@ -62,4 +63,6 @@ sources:
     title: Ending the Mendel–Fisher Controversy
     year: 2008
     in: University of Pittsburgh Press
+    doi: 10.2307/j.ctv10tq47g
+    isbn: 978-0822943198
 related: [modern-sentez]

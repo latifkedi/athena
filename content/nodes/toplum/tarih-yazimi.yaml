@@ -1,7 +1,7 @@
 id: tarih-yazimi
 parent: toplum
 type: idea
-people: [İbn Haldun, Leopold von Ranke, Marc Bloch]
+people: [İbn Haldun / Ibn Khaldūn, Leopold von Ranke, Marc Bloch]
 title:
   tr: Tarih yazımı ve tarih metodolojisi
   en: Historiography and historical method
@@ -57,6 +57,7 @@ sources:
     title: Apologie pour l'histoire ou Métier d'historien
     year: 1949
     in: Armand Colin, Paris
+    url: https://lccn.loc.gov/a51010626
   sep-hist:
     type: encyclopedia
     authors: Little, D.

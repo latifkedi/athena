@@ -49,6 +49,7 @@ sources:
     title: Die Traumdeutung
     year: 1900
     in: Franz Deuticke, Leipzig und Wien
+    url: https://archive.org/details/Freud_1900_Die_Traumdeutung_k
   shedler2010:
     type: article
     authors: Shedler, J.
@@ -62,4 +63,5 @@ sources:
     title: 'Conjectures and Refutations: The Growth of Scientific Knowledge'
     year: 1963
     in: Routledge & Kegan Paul, London
+    url: https://openlibrary.org/books/OL13574654M
 related: [popper]

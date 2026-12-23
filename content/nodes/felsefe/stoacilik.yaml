@@ -61,18 +61,23 @@ sources:
     title: 'The Hellenistic Philosophers, Vol. 1: Translations of the Principal Sources with Philosophical Commentary'
     year: 1987
     in: Cambridge University Press
+    doi: 10.1017/cbo9780511808050
+    isbn: 978-0521255615
   meditations:
     type: book
     authors: Marcus Aurelius; Hard, R. (trans.)
     title: Meditations
     year: 2011
     in: Oxford World's Classics, Oxford University Press
+    doi: 10.1093/actrade/9780199573202.book.1
+    isbn: 978-0199573202
   robertson2010:
     type: book
     authors: Robertson, D.
     title: 'The Philosophy of Cognitive-Behavioural Therapy (CBT): Stoic Philosophy as Rational and Cognitive Psychotherapy'
     year: 2010
     in: Karnac, London
+    isbn: 978-1855757561
 related: [sokrates-oncesi, platon]
 links:
   - to: sokrates-oncesi

@@ -31,6 +31,9 @@ claims:
   - tr: Eski Türk inancında egemenlik Tengri'den gelir ve evren gök, yer ve yeraltı katmanlarından oluşur.
     en: In old Turkic belief sovereignty comes from Tengri, and the cosmos consists of sky, earth and underworld layers.
     src: [ogel1971, tekin1968]
+  - tr: Alevî–Bektaşî menakıpnamelerindeki at, geyik ve turna gibi hayvan simgeleri, Türk mitolojisindeki kökenlerini bütünüyle yitirmeden İslami-tasavvufi bir çerçevede yeni işlevler kazanmıştır.
+    en: Animal symbols in Alevi–Bektashi hagiographies, such as the horse, deer and crane, took on new functions within an Islamic Sufi framework without wholly losing their origins in Turkic mythology.
+    src: [kaplan2026]
 sources:
   ogel1971:
     type: book
@@ -38,10 +41,22 @@ sources:
     title: 'Türk Mitolojisi (Kaynakları ve Açıklamaları ile Destanlar), Cilt I'
     year: 1971
     in: Türk Tarih Kurumu, Ankara
+    url: https://openlibrary.org/books/OL19812509M
   tekin1968:
     type: book
     authors: Tekin, T.
     title: A Grammar of Orkhon Turkic
     year: 1968
     in: Indiana University Publications, Uralic and Altaic Series 69, Bloomington
+    url: https://lccn.loc.gov/66064407
+  kaplan2026:
+    type: article
+    authors: Kaplan, H.
+    title: 'From Turkish Mythology to Alevi–Bektashi Sacred Narratives: A Phenomenological Analysis of Animal Imagery'
+    year: 2026
+    in: Religions 17(2), 155
+    doi: 10.3390/rel17020155
+    note:
+      tr: Yazar, on iki metne dayanan bu sonucun Türk mitolojisi ile Alevî–Bektaşî inancı arasında kesin bir ilişki kurma amacı taşımadığını belirtir.
+      en: The author states that this result, based on twelve texts, is not intended to establish a definitive relationship between Turkish mythology and the Alevi–Bektashi faith.
 related: [yggdrasil, orhun]

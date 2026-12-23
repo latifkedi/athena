@@ -49,18 +49,22 @@ sources:
     title: 'Evolution: The Modern Synthesis'
     year: 1942
     in: George Allen & Unwin, London
+    url: https://lccn.loc.gov/42050738
   fisher1930:
     type: book
     authors: Fisher, R. A.
     title: The Genetical Theory of Natural Selection
     year: 1930
     in: Clarendon Press, Oxford
+    doi: 10.5962/bhl.title.27468
   pigliucci2010:
     type: book
     authors: Pigliucci, M.; Müller, G. B. (eds.)
     title: 'Evolution: The Extended Synthesis'
     year: 2010
     in: MIT Press, Cambridge MA
+    doi: 10.7551/mitpress/9780262513678.001.0001
+    isbn: 978-0262513678
 related: [mendel]
 links:
   - { to: mendel, rel: builds-on }

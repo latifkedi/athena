@@ -18,14 +18,15 @@ summary:
 technical:
   tr: >-
     Madhusudhan ve arkadaşları, MIRI orta kızılötesi geçiş tayfında DMS ve/veya DMDS için yaklaşık 3σ anlamlılık bildirdi.
-    Taylor (2025), MIRI verisinin düz bir çizgiden istatistiksel olarak ayırt edilemediğini gösterdi. Welbanks ve
-    arkadaşları (2025) sınırlı molekül kümeleriyle yapılan Bayesçi model karşılaştırmalarının bir "tespit" anlamına
-    gelmediğini, propin gibi başka moleküllerin de eşit ya da daha iyi uyum sağladığını gösterdi. NIRISS, NIRSpec ve MIRI
+    Taylor (2025), Gauss biçimli çizgilerle yaptığı altı denemenin beşinde MIRI verisinin düz bir çizgiyi tercih ettiğini,
+    en elverişli denemede bile anlamlılığın yaklaşık 2σ kaldığını bildirdi. Welbanks ve arkadaşları (2025) sınırlı molekül
+    kümeleriyle yapılan Bayesçi model karşılaştırmalarının bir "tespit" anlamına gelmediğini, propin gibi başka
+    moleküllerin de eşit ya da daha iyi uyum sağladığını gösterdi. NIRISS, NIRSpec ve MIRI
     verilerinin ortak analizi DMS için yetersiz kanıt buldu.
   en: >-
     Madhusudhan and colleagues reported about 3σ significance for DMS and/or DMDS in the MIRI mid-infrared transmission
-    spectrum. Taylor (2025) showed that the MIRI data are statistically indistinguishable from a flat line. Welbanks et al.
-    (2025) showed that Bayesian model comparisons with limited sets of molecules do not amount to a "detection", and that
+    spectrum. Taylor (2025) reported that in five of six tests with Gaussian features the MIRI data preferred a flat line,
+    and that even the most favourable test reached only about 2σ. Welbanks et al. (2025) showed that Bayesian model comparisons with limited sets of molecules do not amount to a "detection", and that
     other molecules such as propyne fit equally well or better. A joint analysis of NIRISS, NIRSpec and MIRI data found
     insufficient evidence for DMS.
 claims:
@@ -43,6 +44,16 @@ evidence:
     tr: NIRISS, NIRSpec ve MIRI verilerinin ortak analizinde, DMS eklenmesi Bayesçi kanıtı anlamlı biçimde artırmadı ve başka moleküller benzer uyum sağladı.
     en: In a joint analysis of NIRISS, NIRSpec and MIRI data, adding DMS did not significantly increase the Bayesian evidence, and other molecules gave similar fits.
     src: [schmidt2025]
+  - kind: statistical
+    stance: against
+    tr: Gauss biçimli çizgilerle yapılan altı denemenin beşinde MIRI tayfı düz bir çizgiyi tercih etti. DMS ve DMDS'nin soğurma tepelerine yerleştirilen çizgilerde ise destek yaklaşık 2σ düzeyinde kaldı.
+    en: In five of six tests with Gaussian features the MIRI spectrum preferred a flat line; with features placed at the DMS and DMDS absorption peaks the support stayed at about 2σ.
+    src: [taylor2025]
+  - kind: statistical
+    stance: against
+    tr: Model uzayı genişletildiğinde birçok başka molekül eşit ya da daha iyi uyum sağladı. Yazarlar, bir modelin ötekine tercih edilmesinin tek başına belirli bir gazın varlığını göstermediğini savundu.
+    en: When the space of models was expanded, many other molecules fitted equally well or better; the authors argued that preferring one model over another does not in itself imply the presence of a specific gas.
+    src: [welbanks2025]
 sources:
   madhusudhan2025:
     type: article
@@ -58,4 +69,20 @@ sources:
     year: 2025
     in: Astronomy & Astrophysics
     url: https://www.aanda.org/articles/aa/full_html/2025/08/aa55580-25/aa55580-25.html
+  taylor2025:
+    type: article
+    authors: Taylor, J.
+    title: Are there spectral features in the MIRI/LRS transmission spectrum of K2-18b?
+    year: 2025
+    in: Research Notes of the AAS 9, 118
+    doi: 10.3847/2515-5172/add881
+    arxiv: '2504.15916'
+  welbanks2025:
+    type: article
+    authors: Welbanks, L. et al.
+    title: Challenges in the detection of gases in exoplanet atmospheres
+    year: 2025
+    in: Nature Astronomy 10(2), 234–247
+    doi: 10.1038/s41550-025-02730-4
+    arxiv: '2504.21788'
 related: [abiyogenez]

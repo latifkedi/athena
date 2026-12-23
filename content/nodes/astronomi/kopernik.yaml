@@ -56,24 +56,29 @@ sources:
     title: De revolutionibus orbium coelestium
     year: 1543
     in: Johannes Petreius, Nuremberg
+    doi: 10.5479/sil.305973.39088000648568
   galileo1613:
     type: book
     authors: Galilei, G.
     title: Istoria e dimostrazioni intorno alle macchie solari
     year: 1613
     in: Giacomo Mascardi, Rome
+    url: https://archive.org/details/istoriaedimostra00gali
   bessel1838:
     type: article
     authors: Bessel, F. W.
     title: Bestimmung der Entfernung des 61sten Sterns des Schwans
     year: 1838
     in: Astronomische Nachrichten 16, 65–96
+    doi: 10.1002/asna.18390160502
   saliba2007:
     type: book
     authors: Saliba, G.
     title: Islamic Science and the Making of the European Renaissance
     year: 2007
     in: MIT Press, Cambridge MA
+    doi: 10.7551/mitpress/3981.001.0001
+    isbn: 978-0262195577
 related: [batlamyus, kepler]
 links:
   - { to: batlamyus, rel: opposes }

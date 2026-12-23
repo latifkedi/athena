@@ -24,6 +24,29 @@ export function missingIdentifier(s) {
 /** The year the registry should give for the DOI: `doi_year` when the DOI leads to a reprint, else `year`. */
 export const expectedYear = (s) => yearOf(s.doi_year ?? s.year);
 
+/**
+ * What the answer of the doi.org handle service says about a DOI. Only a clear answer counts: 404 (or a
+ * 200 without the handle) is "not registered"; a refusal such as 403 or 429, or no answer, means it could not be checked.
+ */
+function handleResult({ status, body, error }) {
+  if (status === 200) return body?.responseCode === 1 ? { found: true, title: null } : { found: false };
+  if (status === 404) return { found: false };
+  return { error: error ?? `HTTP ${status}` };
+}
+
+/** Looks a DOI up at Crossref and, for other registries, at doi.org. `get(url)` returns { status, body?, error? }. */
+export async function checkDoi(doi, get) {
+  const r = await get(`https://api.crossref.org/works/${encodeURIComponent(doi)}`);
+  if (r.status === 200) {
+    const m = r.body.message ?? {};
+    const year = m.issued?.['date-parts']?.[0]?.[0] ?? m.published?.['date-parts']?.[0]?.[0];
+    return { found: true, title: m.title?.[0] ?? '', year, container: m['container-title']?.[0] ?? '' };
+  }
+  // not a Crossref DOI (DataCite, mEDRA …): check that it resolves at all
+  if (r.status === 404) return handleResult(await get(`https://doi.org/api/handles/${encodeURI(doi)}`));
+  return { error: r.error ?? `HTTP ${r.status}` };
+}
+
 /** Mentions such as "Taylor (2025)" or "Welbanks et al. (2025)" whose name appears in none of the sources. */
 export function uncitedMentions(text, sources) {
   const fold = (x) => String(x).normalize('NFD').replace(/[\u0300-\u036F]/g, '').toLowerCase().replace(/ı/g, 'i');

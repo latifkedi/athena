@@ -9,14 +9,16 @@ title:
 summary:
   tr: >-
     Dünya Meteoroloji Örgütü'ne (WMO) göre Ocak–Eylül 2026 küresel ortalama sıcaklığı sanayi öncesi döneme (1850–1900)
-    göre yaklaşık 1,47 °C daha sıcaktı ve 2015–2026 arasındaki 12 yıl kayıtların en sıcak yıllarıdır. Copernicus,
-    2023–2026 dört yıllık ortalamasının 1,5 °C eşiğini aştığını bildirmektedir. BM'nin iklim paneli IPCC, 2021'de
+    göre yaklaşık 1,47 °C daha sıcaktı ve 2015–2026 arasındaki 12 yıl kayıtların en sıcak yıllarıdır. AB'nin
+    Copernicus İklim Değişikliği Servisi, Kasım 2026'da, 2023–2026 dört yıllık ortalamasının 1,5 °C'yi aşmasının
+    beklendiğini bildirdi. BM'nin iklim paneli IPCC, 2021'de
     ısınmanın insan faaliyetlerinden kaynaklandığının "kesin" olduğunu bildirdi. Bazı bilim insanları ise Güneş ve
     kozmik ışınlar gibi doğal etkenlerin rolünün küçümsendiğini ya da iklimin CO₂'ye duyarlılığının abartıldığını savunmaktadır.
   en: >-
     According to the World Meteorological Organization (WMO), the January–September 2026 global mean temperature was about
-    1.47 °C above pre-industrial (1850–1900), making 2015–2026 the 12 warmest years on record; Copernicus notes that the
-    four-year average for 2023–2026 exceeds 1.5 °C. The UN's climate panel, the IPCC, stated in 2021 that it is
+    1.47 °C above pre-industrial (1850–1900), making 2015–2026 the 12 warmest years on record; the EU's
+    Copernicus Climate Change Service reported in November 2026 that the four-year average for 2023–2026 is expected to
+    exceed 1.5 °C. The UN's climate panel, the IPCC, stated in 2021 that it is
     "unequivocal" that warming is caused by human activities. Some scientists argue that natural factors such as the Sun
     and cosmic rays are underestimated, or that climate sensitivity to CO₂ is exaggerated.
 technical:
@@ -39,9 +41,9 @@ claims:
 evidence:
   - kind: measurement
     stance: for
-    tr: Ocak–Eylül 2026 sanayi öncesine göre yaklaşık 1,47 °C daha sıcaktı ve 2015–2026 kayıtların en sıcak 12 yılıdır; Copernicus 2023–2026 ortalamasının 1,5 °C'yi aştığını raporlamaktadır.
-    en: January–September 2026 was about 1.47 °C warmer than pre-industrial, and 2015–2026 are the 12 warmest years on record; Copernicus reports the 2023–2026 four-year average exceeds 1.5 °C.
-    src: [wmo2025, wmo2026]
+    tr: Ocak–Eylül 2026 sanayi öncesine göre yaklaşık 1,47 °C daha sıcaktı ve 2015–2026 kayıtların en sıcak 12 yılıdır; Copernicus, Kasım 2026'da, 2023–2026 ortalamasının 1,5 °C'yi aşmasının beklendiğini bildirdi.
+    en: January–September 2026 was about 1.47 °C warmer than pre-industrial, and 2015–2026 are the 12 warmest years on record; Copernicus reported in November 2026 that the 2023–2026 four-year average is expected to exceed 1.5 °C.
+    src: [wmo2025, wmo2026, copernicus2026]
   - kind: statistical
     stance: for
     tr: İklim konusunda görüş bildiren 4.000'den fazla hakemli makale özetinin yaklaşık %97'si insan kaynaklı ısınma görüşünü destekledi.
@@ -85,10 +87,17 @@ sources:
   wmo2026:
     type: report
     authors: World Meteorological Organization
-    title: State of the Global Climate Update for COP31
+    title: State of the Climate Update for COP31
     year: 2026
     in: WMO, Geneva
     url: https://library.wmo.int/idurl/4/69998
+  copernicus2026:
+    type: web
+    authors: Copernicus Climate Change Service (C3S), ECMWF
+    title: 2026 and the 4-year global temperature average on track to exceed 1.5°C above pre-industrial levels
+    year: 2026
+    in: 11 November 2026
+    url: https://climate.copernicus.eu/2026-and-4-year-global-temperature-average-track-exceed-15degc-above-pre-industrial-levels
   cook2013:
     type: article
     authors: Cook, J. et al.

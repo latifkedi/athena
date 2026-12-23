@@ -62,12 +62,14 @@ sources:
     title: 'The Printing Press as an Agent of Change: Communications and Cultural Transformations in Early-Modern Europe'
     year: 1979
     in: Cambridge University Press
+    isbn: 978-0521220446
   johns1998:
     type: book
     authors: Johns, A.
     title: 'The Nature of the Book: Print and Knowledge in the Making'
     year: 1998
     in: University of Chicago Press
+    isbn: 978-0226401218
   dittmar2011:
     type: article
     authors: Dittmar, J. E.
@@ -81,12 +83,14 @@ sources:
     title: 'Paper and Printing (Science and Civilisation in China, Vol. 5, Part 1)'
     year: 1985
     in: Cambridge University Press
+    isbn: 978-0521086905
   sabev2006:
     type: book
     authors: Sabev, O.
     title: İbrahim Müteferrika ya da İlk Osmanlı Matbaa Serüveni (1726–1746)
     year: 2006
     in: Yeditepe Yayınevi, İstanbul
+    isbn: 978-9756480427
 datings:
   - view:
       tr: Çin'de hareketli harf

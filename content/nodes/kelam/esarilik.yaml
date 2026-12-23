@@ -2,7 +2,7 @@ id: esarilik
 parent: kelam
 type: tradition
 date: { year: 912, approx: true }
-people: [Ebü'l-Hasen el-Eş'arî, Bâkıllânî, Cüveynî, Gazzâlî, Fahreddin er-Râzî]
+people: [Ebü'l-Hasen el-Eş'arî / Abū al-Ḥasan al-Ashʿarī, Bâkıllânî / al-Bāqillānī, Cüveynî / al-Juwaynī, Gazzâlî / al-Ghazālī, Fahreddin er-Râzî / Fakhr al-Dīn al-Rāzī]
 title:
   tr: Eş'arîlik ve vesilecilik
   en: Ashʿarism and occasionalism
@@ -59,12 +59,14 @@ sources:
     title: The Incoherence of the Philosophers
     year: 2000
     in: Brigham Young University Press, Provo (Discussion 17)
+    isbn: 978-0842524667
   vandenbergh1954:
     type: book
     authors: İbn Rüşd / Ibn Rushd; van den Bergh, S. (trans.)
     title: "Averroes' Tahafut al-Tahafut (The Incoherence of the Incoherence)"
     year: 1954
     in: E. J. W. Gibb Memorial Trust / Oxford University Press
+    url: https://lccn.loc.gov/55004157
 related: [gazali-tehafut, ibn-rusd, teistik-evrim, islam-ve-evrim]
 links:
   - { to: mutezile, rel: opposes }

@@ -37,12 +37,15 @@ sources:
     title: The Poetic Edda
     year: 2014
     in: Oxford World's Classics, Oxford University Press, revised edition
+    doi: 10.1093/owc/9780199675340.001.0001
+    isbn: 978-0199675340
   faulkes1987:
     type: book
     authors: Snorri Sturluson; Faulkes, A. (trans.)
     title: Edda
     year: 1987
     in: Everyman, London
+    isbn: 978-0460014991
 positions:
   - who:
       tr: Snorri Sturluson (Düzyazı Edda)

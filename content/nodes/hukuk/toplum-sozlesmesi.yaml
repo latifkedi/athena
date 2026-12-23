@@ -2,7 +2,7 @@ id: toplum-sozlesmesi
 parent: hukuk
 type: idea
 date: { year: 1651 }
-people: [Thomas Hobbes, John Locke, Jean-Jacques Rousseau]
+people: [Thomas Hobbes, John Locke, Jean-Jacques Rousseau, John Rawls]
 title:
   tr: Toplum sözleşmesi kuramları
   en: Social contract theories
@@ -20,7 +20,7 @@ summary:
 technical:
   tr: >-
     Leviathan (1651), Hükümet Üzerine İki İnceleme (1689) ve Toplum Sözleşmesi (1762) klasik metinlerdir. Rawls'un Adalet
-    Kuramı (1971), "cehalet peçesi" ardındaki bir başlangıç durumuyla sözleşme geleneğini yeniledi. Eleştirmenler (Hume,
+    Kuramı (A Theory of Justice, 1971), "cehalet peçesi" ardındaki bir başlangıç durumuyla sözleşme geleneğini yeniledi. Eleştirmenler (Hume,
     feminist ve sömürge sonrası kuramcılar), sözleşmenin tarihsel olarak hiç yapılmadığını ve bazı grupları dışarıda
     bıraktığını vurguladı.
   en: >-
@@ -39,6 +39,12 @@ positions:
     tr: Hükümetlerin çoğu zor ya da gasp yoluyla kurulmuştur. "Özgün sözleşme" tarihsel bir kurgudur.
     en: Most governments were founded by force or usurpation; the "original contract" is a historical fiction.
     src: [hume1748b]
+  - who:
+      tr: John Rawls
+      en: John Rawls
+    tr: Adalet ilkeleri, insanların "cehalet peçesi" ardındaki bir başlangıç durumunda üzerinde anlaşacağı ilkeler olarak düşünülebilir.
+    en: The principles of justice can be thought of as those people would agree on in an original position behind a "veil of ignorance".
+    src: [rawls1971]
 sources:
   hobbes1651:
     type: book
@@ -60,10 +66,20 @@ sources:
     title: Du contrat social
     year: 1762
     in: Marc-Michel Rey, Amsterdam
+    url: https://archive.org/details/ducontratsoc00rous
+  rawls1971:
+    type: book
+    authors: Rawls, J.
+    title: A Theory of Justice
+    year: 1971
+    in: Harvard University Press
+    doi: 10.4159/9780674042605
+    isbn: 978-0674880108
   hume1748b:
     type: book
     authors: Hume, D.
     title: Of the Original Contract
     year: 1748
     in: Essays, Moral and Political (3rd edition), A. Millar, London
+    url: https://archive.org/details/Essays-moral-and-political-By-David-Hume-PHAIDRA_o_143723
 related: [kuvvetler-ayriligi]

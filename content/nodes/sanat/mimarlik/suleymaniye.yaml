@@ -47,12 +47,15 @@ sources:
     title: 'The Age of Sinan: Architectural Culture in the Ottoman Empire'
     year: 2005
     in: Reaktion Books, London
+    isbn: 978-1861892447
   crane-akin2006:
     type: book
     authors: Crane, H.; Akın, E. (eds., trans.)
     title: "Sinan's Autobiographies: Five Sixteenth-Century Texts"
     year: 2006
     in: Brill, Leiden
+    doi: 10.1163/9789047406662
+    isbn: 978-9004141681
 links:
   - to: ayasofya
     rel: influenced-by

@@ -59,18 +59,22 @@ sources:
     title: An Introduction to the Principles of Morals and Legislation
     year: 1789
     in: T. Payne and Son, London
+    url: https://archive.org/details/bim_eighteenth-century_an-introduction-to-the-p_bentham-jeremy_1789
   mill1863:
     type: book
     authors: Mill, J. S.
     title: Utilitarianism
     year: 1863
     in: Parker, Son, and Bourn, London
+    url: https://archive.org/details/a592840000milluoft
   rawls1971:
     type: book
     authors: Rawls, J.
     title: A Theory of Justice
     year: 1971
     in: Harvard University Press
+    doi: 10.4159/9780674042605
+    isbn: 978-0674880108
   sep-util-history:
     type: encyclopedia
     authors: Driver, J.

@@ -44,10 +44,15 @@ sources:
     title: The Logic of Scientific Discovery
     year: 1959
     in: Hutchinson, London (Logik der Forschung, 1934)
+    url: https://lccn.loc.gov/59008371
+    note:
+      tr: "Bağlantı aynı yılın New York (Basic Books) baskısının katalog kaydına gider."
+      en: "The link leads to the catalogue record of the New York (Basic Books) edition of the same year."
   lakatos1970:
     type: book
     authors: Lakatos, I.
     title: Falsification and the methodology of scientific research programmes
     year: 1970
     in: Lakatos, I.; Musgrave, A. (eds.), Criticism and the Growth of Knowledge, Cambridge University Press, 91–196
+    doi: 10.1017/cbo9781139171434.009
 related: [kuhn, psikanaliz]

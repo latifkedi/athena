@@ -55,6 +55,10 @@ sources:
     title: 'The Muqaddimah: An Introduction to History'
     year: 1958
     in: Princeton University Press (Bollingen Series XLIII)
+    url: https://lccn.loc.gov/58005608
+    note:
+      tr: "Katalog kaydında yayınevi Pantheon Books'tur (Bollingen Dizisi)."
+      en: "The catalogue record names Pantheon Books as publisher (Bollingen Series)."
   tdv-ibnhaldun:
     type: encyclopedia
     title: İbn Haldûn
@@ -66,4 +70,6 @@ sources:
     title: 'Ibn Khaldun: An Intellectual Biography'
     year: 2018
     in: Princeton University Press
+    doi: 10.23943/9781400889549
+    isbn: 978-0691174662
 related: [islam-ve-evrim, adam-smith]

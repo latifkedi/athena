@@ -65,4 +65,8 @@ sources:
     title: 'The Passion of al-Hallāj: Mystic and Martyr of Islam'
     year: 1982
     in: Princeton University Press (4 vols.; French original 1922)
+    isbn: 978-0691099101
+    note:
+      tr: "ISBN Cilt 1'e aittir."
+      en: "The ISBN is that of Vol. 1."
 related: [cuneyd, ibn-arabi, mevlana]

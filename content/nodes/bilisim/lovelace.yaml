@@ -52,6 +52,7 @@ sources:
     title: Sketch of the Analytical Engine invented by Charles Babbage
     year: 1843
     in: Scientific Memoirs 3, 666–731
+    url: https://archive.org/details/india.history.resource.53369
   fuegi2003:
     type: article
     authors: Fuegi, J.; Francis, J.
@@ -65,4 +66,5 @@ sources:
     title: 'Ada Lovelace: The Making of a Computer Scientist'
     year: 2018
     in: Bodleian Library, Oxford
+    isbn: 978-1851244881
 related: [turing, harezmi]

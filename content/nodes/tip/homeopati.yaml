@@ -60,6 +60,7 @@ sources:
     title: Organon der rationellen Heilkunde
     year: 1810
     in: Arnold, Dresden
+    url: https://archive.org/details/b33290179
   linde1997:
     type: article
     authors: Linde, K. et al.
@@ -87,3 +88,5 @@ sources:
     title: NHMRC Information Paper — Evidence on the effectiveness of homeopathy for treating health conditions
     year: 2015
     in: NHMRC, Canberra
+    isbn: 978-1925129298
+    url: https://web.archive.org/web/20160101032919/https://www.nhmrc.gov.au/_files_nhmrc/publications/attachments/cam02a_information_paper.pdf

@@ -1,7 +1,7 @@
 id: hint-avrupa
 parent: dilbilim
 type: question
-people: [William Jones, Marija Gimbutas, Colin Renfrew, David Anthony]
+people: [William Jones, Marija Gimbutas, Colin Renfrew, David W. Anthony]
 title:
   tr: Hint-Avrupa dillerinin anayurdu
   en: The homeland of the Indo-European languages
@@ -80,18 +80,25 @@ sources:
     title: The third anniversary discourse, delivered 2 February 1786
     year: 1788
     in: Asiatick Researches 1, 415–431
+    url: https://archive.org/details/asiaticresearche01asia_0
+    note:
+      tr: "Bağlantı, cildin Londra basımına gider."
+      en: "The link leads to the London printing of the volume."
   renfrew1987:
     type: book
     authors: Renfrew, C.
     title: 'Archaeology and Language: The Puzzle of Indo-European Origins'
     year: 1987
     in: Jonathan Cape, London
+    isbn: 978-0224024952
   anthony2007:
     type: book
     authors: Anthony, D. W.
     title: 'The Horse, the Wheel, and Language: How Bronze-Age Riders from the Eurasian Steppes Shaped the Modern World'
     year: 2007
     in: Princeton University Press
+    doi: 10.1515/9781400831104
+    isbn: 978-0691058870
   haak2015:
     type: article
     authors: Haak, W. et al.

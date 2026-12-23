@@ -1,7 +1,7 @@
 id: astroloji
 parent: ezoterik
 type: practice
-people: [Batlamyus / Ptolemy, Ebû Ma'şer el-Belhî, Johannes Kepler, Michel Gauquelin]
+people: [Batlamyus / Ptolemy, Ebû Ma'şer el-Belhî / Abū Maʿshar al-Balkhī, Johannes Kepler, Michel Gauquelin]
 title:
   tr: Astroloji
   en: Astrology
@@ -66,6 +66,7 @@ sources:
     title: Tetrabiblos
     year: 1940
     in: Loeb Classical Library 435, Harvard University Press
+    doi: 10.4159/dlcl.ptolemy-tetrabiblos.1940
   gauquelin1955:
     type: book
     authors: Gauquelin, M.
@@ -78,6 +79,7 @@ sources:
     title: The Tenacious Mars Effect
     year: 1996
     in: Urania Trust, London
+    isbn: 978-1871989151
   carlson1985:
     type: article
     authors: Carlson, S.
@@ -91,6 +93,7 @@ sources:
     title: "The \"Mars Effect\": A French Test of Over 1,000 Sports Champions"
     year: 1996
     in: Prometheus Books, Amherst NY
+    isbn: 978-0879759889
   tdv-nucum:
     type: encyclopedia
     authors: Fehd, T.
@@ -103,6 +106,10 @@ sources:
     title: Is astrology relevant to consciousness and psi?
     year: 2003
     in: Journal of Consciousness Studies 10(6–7), 175–198
+    url: https://astrology-and-science.com/D-psia1.htm
+    note:
+      tr: "Bağlantı, yazarların iki şekil eklenmiş kendi sürümüne gider."
+      en: "The link leads to the authors' own version, with two added graphics."
 positions:
   - who:
       tr: Fârâbî ve İslam bilim sınıflamaları

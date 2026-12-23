@@ -74,6 +74,10 @@ sources:
     title: 'The Muqaddimah: An Introduction to History'
     year: 1958
     in: Princeton University Press (Bollingen Series XLIII), original 1377
+    url: https://lccn.loc.gov/58005608
+    note:
+      tr: "Katalog kaydında yayınevi Pantheon Books'tur (Bollingen Dizisi)."
+      en: "The catalogue record names Pantheon Books as publisher (Bollingen Series)."
   jalajel2009:
     type: book
     authors: Jalajel, D. S.
@@ -93,6 +97,8 @@ sources:
     title: "Islam's Quantum Question: Reconciling Muslim Tradition and Modern Science"
     year: 2011
     in: I.B. Tauris, London
+    doi: 10.5040/9780755611072
+    isbn: 978-1848855175
   kuran-15-26:
     type: scripture
     title: Kur'an-ı Kerim, Hicr 15:26–29

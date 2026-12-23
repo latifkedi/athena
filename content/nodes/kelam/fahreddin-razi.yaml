@@ -70,12 +70,16 @@ sources:
     title: The Teleological Ethics of Fakhr al-Dīn al-Rāzī
     year: 2006
     in: Brill, Leiden
+    doi: 10.1163/9789047409007
+    isbn: 978-9004149915
   griffel2021:
     type: book
     authors: Griffel, F.
     title: The Formation of Post-Classical Philosophy in Islam
     year: 2021
     in: Oxford University Press
+    doi: 10.1093/oso/9780190886325.001.0001
+    isbn: 978-0190886325
 related: [esarilik, ibn-sina, gazali-tehafut]
 links:
   - to: ibn-sina

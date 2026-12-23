@@ -55,6 +55,8 @@ sources:
     title: 'The Aspiring Adept: Robert Boyle and His Alchemical Quest'
     year: 1998
     in: Princeton University Press
+    doi: 10.1515/9780691186283
+    isbn: 978-0691016788
 related: [simya]
 links:
   - { to: simya, rel: influenced-by }

@@ -90,12 +90,14 @@ sources:
     title: On the secular cooling of the earth
     year: 1862
     in: Transactions of the Royal Society of Edinburgh 23, 157–170
+    doi: 10.1017/s0080456800018512
   vardiman2005:
     type: book
     authors: Vardiman, L.; Snelling, A. A.; Chaffin, E. F. (eds.)
     title: 'Radioisotopes and the Age of the Earth, Vol. II: Results of a Young-Earth Creationist Research Initiative'
     year: 2005
     in: Institute for Creation Research / Creation Research Society
+    isbn: 978-0932766816
   shlyakhter1976:
     type: article
     authors: Shlyakhter, A. I.
@@ -109,12 +111,15 @@ sources:
     title: The Age of the Earth
     year: 1991
     in: Stanford University Press
+    doi: 10.1515/9781503621596
+    isbn: 978-0804715690
   ussher1650:
     type: book
     authors: Ussher, J.
     title: Annales Veteris Testamenti, a prima mundi origine deducti
     year: 1650
     in: London
+    url: https://archive.org/details/india.history.resource.71707
   kuran-41-9:
     type: scripture
     title: Kur'an-ı Kerim, Fussilet 41:9–12

@@ -2,7 +2,7 @@ id: fikih
 parent: hukuk
 type: tradition
 date: { year: 820, approx: true }
-people: [İmam Şâfiî, Ebû Hanîfe, İmam Mâlik, Ahmed b. Hanbel]
+people: [İmam Şâfiî / al-Shāfiʿī, Ebû Hanîfe / Abū Ḥanīfa, İmam Mâlik / Mālik ibn Anas, Ahmed b. Hanbel / Aḥmad ibn Ḥanbal]
 title:
   tr: Fıkıh ve usûl-i fıkıh (İslam hukuku)
   en: Fiqh and uṣūl al-fiqh (Islamic law)

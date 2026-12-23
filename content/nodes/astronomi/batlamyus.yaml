@@ -50,10 +50,13 @@ sources:
     title: "Ptolemy's Almagest"
     year: 1984
     in: Duckworth, London; Springer, New York
+    isbn: 978-0715615881
   saliba2007:
     type: book
     authors: Saliba, G.
     title: Islamic Science and the Making of the European Renaissance
     year: 2007
     in: MIT Press, Cambridge MA
+    doi: 10.7551/mitpress/3981.001.0001
+    isbn: 978-0262195577
 related: [kopernik]

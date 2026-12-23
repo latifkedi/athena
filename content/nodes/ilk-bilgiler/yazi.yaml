@@ -71,12 +71,14 @@ sources:
     title: How Writing Came About
     year: 1996
     in: University of Texas Press, Austin
+    isbn: 978-0292777040
   woods2010:
     type: book
     authors: Woods, C. (ed.)
     title: 'Visible Language: Inventions of Writing in the Ancient Middle East and Beyond'
     year: 2010
     in: Oriental Institute Museum Publications 32, University of Chicago
+    isbn: 978-1885923769
   tdv-idris:
     type: encyclopedia
     title: İdrîs

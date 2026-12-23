@@ -52,12 +52,16 @@ sources:
     title: 'Sikhism: A Guide for the Perplexed'
     year: 2013
     in: Bloomsbury, London
+    doi: 10.5040/9781472552624
+    isbn: 978-1441102317
   grewal1990:
     type: book
     authors: Grewal, J. S.
     title: The Sikhs of the Punjab
     year: 1990
     in: Cambridge University Press (The New Cambridge History of India II.3)
+    doi: 10.1017/chol9780521268844
+    isbn: 978-0521268844
   britannica-sikhism:
     type: encyclopedia
     title: Sikhism

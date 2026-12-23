@@ -54,12 +54,14 @@ sources:
     title: 'Begriffsschrift, eine der arithmetischen nachgebildete Formelsprache des reinen Denkens'
     year: 1879
     in: Louis Nebert, Halle
+    url: https://archive.org/details/11388662
   heijenoort1967:
     type: book
     authors: van Heijenoort, J. (ed.)
     title: 'From Frege to Gödel: A Source Book in Mathematical Logic, 1879–1931'
     year: 1967
     in: Harvard University Press
+    url: https://lccn.loc.gov/67010905
   sep-frege:
     type: encyclopedia
     authors: Zalta, E. N.

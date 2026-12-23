@@ -54,12 +54,14 @@ sources:
     title: An Inquiry into the Causes and Effects of the Variolae Vaccinae
     year: 1798
     in: Sampson Low, London
+    url: https://archive.org/details/b24759247
   who1980:
     type: report
     authors: World Health Organization
     title: The Global Eradication of Smallpox. Final Report of the Global Commission for the Certification of Smallpox Eradication
     year: 1980
     in: WHO, Geneva
+    isbn: 978-9241560658
   hviid2019:
     type: article
     authors: Hviid, A.; Hansen, J. V.; Frisch, M.; Melbye, M.

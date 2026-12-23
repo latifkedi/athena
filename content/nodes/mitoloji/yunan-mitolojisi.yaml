@@ -1,15 +1,15 @@
 id: yunan-mitolojisi
 parent: mitoloji
 type: tradition
-people: [Homeros, Hesiodos]
+people: [Homeros / Homer, Hesiodos / Hesiod]
 title:
   tr: Yunan mitolojisi ve kozmogonisi
   en: Greek mythology and cosmogony
 summary:
   tr: >-
     Antik Yunan mitolojisi, evrenin Khaos'tan (boşluk/karmaşa) doğuşunu, Titanların düşüşünü ve Olimpos tanrılarının
-    egemenliğini anlatan sözlü ve yazılı gelenektir. Hesiodos'un *Theogonia*'sı ile Homeros'un *İlyada* ve
-    *Odysseia* destanları erken Yunan dünyasının temel metinleridir. Bu anlatılar zamanla Antik Yunan felsefesinin
+    egemenliğini anlatan sözlü ve yazılı gelenektir. Hesiodos'un Theogonia'sı ile Homeros'un İlyada ve
+    Odysseia destanları erken Yunan dünyasının temel metinleridir. Bu anlatılar zamanla Antik Yunan felsefesinin
     (mitostan logosa geçiş tartışması) arka planını oluşturdu.
   en: >-
     Ancient Greek mythology is the oral and literary tradition recounting the emergence of the cosmos from Chaos, the
@@ -43,10 +43,12 @@ sources:
     title: Theogony and Works and Days
     year: 1988
     in: Oxford University Press
+    isbn: 978-0192817884
   burkert1985:
     type: book
     authors: Burkert, W.
     title: Greek Religion
     year: 1985
     in: Harvard University Press, Cambridge MA
+    isbn: 978-0674362802
 related: [mitoloji, yaratilis-anlatilari]

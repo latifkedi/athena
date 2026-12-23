@@ -62,6 +62,7 @@ sources:
     title: 'Perpetual Motion: The History of an Obsession'
     year: 1977
     in: George Allen & Unwin, London
+    isbn: 978-0046210243
   joule1850:
     type: article
     authors: Joule, J. P.

@@ -66,12 +66,15 @@ sources:
     title: "Darwin's Black Box: The Biochemical Challenge to Evolution"
     year: 1996
     in: Free Press, New York
+    isbn: 978-0684827544
   dembski1998:
     type: book
     authors: Dembski, W. A.
     title: 'The Design Inference: Eliminating Chance through Small Probabilities'
     year: 1998
     in: Cambridge University Press
+    doi: 10.1017/cbo9780511570643
+    isbn: 978-0521623872
   axe2004:
     type: article
     authors: Axe, D. D.
@@ -91,6 +94,7 @@ sources:
     title: Kitzmiller v. Dover Area School District, 400 F. Supp. 2d 707 (M.D. Pa. 2005)
     year: 2005
     in: United States District Court for the Middle District of Pennsylvania
+    url: https://web.archive.org/web/20250524041637/https://www.pamd.uscourts.gov/sites/pamd/files/kitzmiller_342.pdf
 related: [teistik-evrim, yaratiliscilik]
 links:
   - { to: darwin-wallace, rel: opposes }

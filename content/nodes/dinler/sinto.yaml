@@ -55,18 +55,23 @@ sources:
     title: 'The Kojiki: An Account of Ancient Matters'
     year: 2014
     in: Columbia University Press
+    doi: 10.7312/held16388
+    isbn: 978-0231163880
   kuroda1981:
     type: article
     authors: Kuroda, T.; Dobbins, J. C.; Gay, S. (trans.)
     title: Shinto in the History of Japanese Religion
     year: 1981
     in: Journal of Japanese Studies 7(1), 1–21
+    doi: 10.2307/132163
   breen-teeuwen2010:
     type: book
     authors: Breen, J.; Teeuwen, M.
     title: A New History of Shinto
     year: 2010
     in: Wiley-Blackwell, Chichester
+    doi: 10.1002/9781444317190
+    isbn: 978-1405155151
   britannica-shinto:
     type: encyclopedia
     title: Shinto
