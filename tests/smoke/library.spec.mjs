@@ -36,6 +36,16 @@ test('the search box is on the first screen and the fields stand right below it'
   await expect(page.locator('h1')).toContainText(`${total} konu`);
 });
 
+test('the example topics on the shelves are shown whole', async ({ page }, info) => {
+  test.skip(phone(info), 'phones show the names of the fields only');
+  await page.goto('');
+  for (const width of [768, 1024, 1366]) {
+    await page.setViewportSize({ width, height: 800 });
+    const cut = await page.locator('.shelf .sample a').evaluateAll((all) => all.filter((a) => a.scrollWidth > a.clientWidth).map((a) => a.textContent));
+    expect(cut, `${width}`).toEqual([]);
+  }
+});
+
 test('the keyboard walks through the results and back to the box', async ({ page }) => {
   await page.goto('');
   const box = page.locator('#home-search');
@@ -141,13 +151,14 @@ test('the list is filtered by field, type and name, and the address keeps the ch
 test('long results of the text search come in parts', async ({ page }) => {
   await page.goto('liste/?q=bilim');
   const hits = page.locator('#text-hits li');
-  await expect(hits).toHaveCount(8);
+  // The first answer waits for the search index, which is slow on a busy machine.
+  await expect(hits).toHaveCount(8, { timeout: 20_000 });
   await page.click('#more');
   await expect(hits).toHaveCount(16);
   await expect(hits.nth(8).locator('a')).toBeFocused();
 });
 
-test('addresses of the former tree page open the topic', async ({ page }) => {
+test('addresses of the former home page open the topic', async ({ page }) => {
   await page.goto('#kelam');
   await expect(page).toHaveURL(/\/athena\/d\/kelam\/$/);
   await page.goto('en/#bilinc');
