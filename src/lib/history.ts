@@ -8,29 +8,41 @@ export interface FileDates {
   changed: string; // YYYY-MM-DD
 }
 
-let cache: Map<string, FileDates> | null = null;
-
-function load(): Map<string, FileDates> {
+/**
+ * Reads `git log --format=%x00%cs --name-status -M`, newest commit first: the first date seen for a file is its last
+ * change, the last one its creation. A file moved to another folder is still the same page, so it keeps its older dates.
+ */
+export function parseLog(log: string): Map<string, FileDates> {
   const map = new Map<string, FileDates>();
-  let out = '';
-  try {
-    out = execFileSync('git', ['log', '--format=%x00%cs', '--name-only', '--', 'content/nodes'], {
-      encoding: 'utf8',
-      maxBuffer: 64 * 1024 * 1024,
-    });
-  } catch {
-    return map;
-  }
-  // newest commit first: the first date seen for a file is its last change, the last one its creation
-  for (const block of out.split('\0').slice(1)) {
-    const [date, ...files] = block.trim().split('\n');
-    for (const f of files.map((x) => x.trim()).filter(Boolean)) {
-      const d = map.get(f);
+  const movedTo = new Map<string, string>();
+  for (const block of log.split('\0').slice(1)) {
+    const [date, ...lines] = block.trim().split('\n');
+    for (const line of lines.filter(Boolean)) {
+      const paths = line.split('\t').slice(1); // M <path>, or R098 <old> <new>
+      const path = paths.at(-1)!;
+      const now = movedTo.get(path) ?? path;
+      const d = map.get(now);
       if (d) d.created = date;
-      else map.set(f, { created: date, changed: date });
+      else map.set(now, { created: date, changed: date });
+      if (paths.length > 1) movedTo.set(paths[0], now);
     }
   }
   return map;
+}
+
+let cache: Map<string, FileDates> | null = null;
+
+function load(): Map<string, FileDates> {
+  try {
+    return parseLog(
+      execFileSync('git', ['log', '--format=%x00%cs', '--name-status', '-M', '--', 'content/nodes'], {
+        encoding: 'utf8',
+        maxBuffer: 64 * 1024 * 1024,
+      }),
+    );
+  } catch {
+    return new Map();
+  }
 }
 
 /** Dates for a repository-relative path such as "content/nodes/fizik/fizik.yaml". */
