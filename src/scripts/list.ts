@@ -69,14 +69,18 @@ async function apply() {
   const chosen = !!(q || field.value || type.value);
   form.classList.toggle('chosen', chosen);
   el('outcome').hidden = !chosen;
-  el('count').textContent = shown ? fill(strings.count, { n: shown }) : strings.none;
+  // the page above all fields is a topic too, but stands on no shelf
+  const above = field.value || type.value ? [] : hits.filter((e) => e.i && !rowOf.has(e.i) && e.c !== 'f');
+  // without the index of names the list is filtered by field and type only, so a number would not answer the search
+  el('count').textContent = failed ? strings.noIndex : shown ? fill(strings.count, { n: shown }) : above.length ? '' : strings.none;
   others.replaceChildren();
   if (q) {
+    links(strings.above, above);
     links(strings.people, hits.filter((e) => e.c === 'p' || e.c === 'j').slice(0, 6));
-    if (!hits.length) links(strings.near, near(index, q, lang));
+    if (!hits.length && !failed) links(strings.near, near(index, q, lang));
   }
-  // a topic that only the filters hide need not be suggested
-  el('propose').hidden = !q || shown > 0 || hits.some((e) => rowOf.has(e.i));
+  // a topic that is not among the rows shown but exists need not be suggested
+  el('propose').hidden = !q || failed || shown > 0 || hits.some((e) => e.i);
   searchTexts(q, mine);
 }
 
@@ -120,7 +124,8 @@ function searchTexts(q: string, mine: number) {
   texts.hidden = q.length < 2;
   if (texts.hidden) return;
   textCount.textContent = strings.searching;
-  unfilter.hidden = true;
+  unfilter.hidden = more.hidden = true;
+  rest = []; // what is left of the search before must not be added to this one
   delete textCount.dataset.total;
   timer = window.setTimeout(async () => {
     try {

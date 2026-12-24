@@ -106,8 +106,9 @@ function setUp(form: HTMLFormElement) {
     if (e.isComposing) return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
-      if (panel.hidden) show();
-      else step(e.key === 'ArrowDown' ? 1 : -1);
+      const by = e.key === 'ArrowDown' ? 1 : -1;
+      if (panel.hidden) show().then(() => panel.hidden || step(by));
+      else step(by);
     } else if (e.key === 'Enter' && active >= 0) {
       e.preventDefault();
       options()[active].click();

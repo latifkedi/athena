@@ -5,7 +5,7 @@ import SourceList from '../components/SourceList.astro';
 import PaperList from '../components/PaperList.astro';
 import TopicList from '../components/TopicList.astro';
 import type { Lang, NodeData } from '../lib/data';
-import { ancestors, centerNode, getNode, relatedTo, nodeSources, descendantCount, shelfOf, typedLinks, REL_KINDS } from '../lib/data';
+import { ancestors, getNode, relatedTo, nodeSources, descendantCount, shelfOf, typedLinks, REL_KINDS } from '../lib/data';
 import { personSlug, people, nameLang } from '../lib/people';
 import { journeysThrough } from '../lib/journeys';
 import { canCompare } from '../lib/compare';
@@ -562,14 +562,14 @@ const jsonLd = [
 
 <script>
   for (const b of document.querySelectorAll<HTMLButtonElement>('button.copy')) {
+    const label = b.textContent;
     b.addEventListener('click', async () => {
       const el = document.getElementById(b.dataset.copy!);
       if (!el) return;
       try {
         await navigator.clipboard.writeText(el.textContent ?? '');
-        const old = b.textContent;
         b.textContent = b.dataset.done ?? null;
-        setTimeout(() => (b.textContent = old), 1600);
+        setTimeout(() => (b.textContent = label), 1600);
       } catch {
         getSelection()?.selectAllChildren(el);
       }

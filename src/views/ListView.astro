@@ -16,6 +16,10 @@ const types = [...new Set(allNodes.map((n) => n.type))].filter((x) => x !== 'cen
 const strings = {
   count: tr ? '{n} konu' : '{n} topics',
   none: tr ? 'Bu seçimle eşleşen konu başlığı yok.' : 'No topic title matches this choice.',
+  noIndex: tr
+    ? 'Arama dizini yüklenemedi. Aşağıdaki konular aramaya göre süzülmedi.'
+    : 'The search index could not be loaded. The topics below are not filtered by the search.',
+  above: tr ? 'Ortak giriş:' : 'Introduction to all fields:',
   near: t(ui.didYouMean, lang),
   people: tr ? 'Kişiler ve yolculuklar:' : 'People and journeys:',
   searching: tr ? 'Metinlerde aranıyor…' : 'Searching the texts…',

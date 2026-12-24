@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fold, wordList, turkishTerm, hasWords } from '../../src/lib/norm.ts';
+import { fold, initial, wordList, turkishTerm, hasWords } from '../../src/lib/norm.ts';
 
 test('fold ignores case, accents and the dotless ı in both languages', () => {
   for (const s of ['Hârezmî', 'HAREZMİ', 'harezmi']) assert.equal(fold(s, 'tr'), 'harezmi');
@@ -70,6 +70,28 @@ test('words the site does not have follow the word they share the longest beginn
   assert.equal(term("IŞIK'IN"), "ışık'ın");
   assert.equal(term('IIIIIIIIIIII').length, 12);
   assert.equal(turkishTerm('IŞIK LIGO', []), 'ışık lıgo'); // the list has not arrived
+});
+
+test('letters without a decomposition and a decomposed İ are read as well', () => {
+  assert.equal(fold('Łukasiewicz', 'tr'), fold('lukasiewicz', 'tr'));
+  assert.equal(fold('Ørsted', 'en'), 'orsted');
+  assert.equal(fold('I\u0307bn', 'tr'), 'ibn');
+  assert.equal(term('I\u0307LİM'), 'ilim');
+  assert.equal(turkishTerm('lukasiewicz', wordList('Jan Łukasiewicz')), 'łukasiewicz');
+});
+
+test('a name stands under its Turkish letter', () => {
+  const under = { Îsâ: 'İ', 'İbn Sînâ': 'İ', Işık: 'I', Şâfiî: 'Ş', Çelebi: 'Ç', Émile: 'E', Łukasiewicz: 'L', Ørsted: 'O', Âdem: 'A', 'el-Kindî': 'K', ʿÖmer: 'Ö', 'el-ʿÂmilî': 'A' };
+  for (const [name, letter] of Object.entries(under)) assert.equal(initial(name, 'tr'), letter, name);
+  assert.equal(initial('Ömer', 'en'), 'O');
+  assert.equal(initial('ʿUmar', 'en'), 'U');
+  assert.equal(initial('ibn', 'en'), 'I');
+});
+
+test('a short word is not found inside another word', () => {
+  assert.ok(!hasWords('Kişi ve bilişim', 'ışık', 'tr'));
+  assert.ok(hasWords('Beyaz ışığın kırılması', 'ışık', 'tr'));
+  assert.ok(hasWords("(ışık) el-Gazzâlî'nin", 'ışık gazzali', 'tr'));
 });
 
 test('a page counts as found only when the words are there, whatever their endings', () => {

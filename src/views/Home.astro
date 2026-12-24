@@ -126,10 +126,10 @@ const ways: { route: RouteKey; text: string }[] = [
   </main>
 </Base>
 
-<script is:inline define:vars={{ base: url('/'), node: url(nodePath('', lang)), index: url(`/dizin/${lang}.json`) }}>
+<script is:inline define:vars={{ node: url(nodePath('', lang)), index: url(`/dizin/${lang}.json`) }}>
   // Addresses such as /athena/#kelam opened a topic on the former home page; they lead to its page now.
   (function () {
-    const id = decodeURIComponent(location.hash.slice(1));
+    const id = location.hash.slice(1); // an id has only signs that are never encoded
     if (!/^[a-z0-9-]+$/.test(id) || document.getElementById(id)) return;
     fetch(index)
       .then((r) => r.json())

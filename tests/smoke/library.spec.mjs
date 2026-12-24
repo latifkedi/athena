@@ -166,6 +166,64 @@ test('when the filters hide every text the list says so and can remove them', as
   await expect(page.locator('#unfilter')).toBeHidden();
 });
 
+test('a result of the text search opens its page', async ({ page }) => {
+  await page.goto('liste/?q=kuantum');
+  await page.locator('#text-hits a').first().click({ timeout: 20_000 });
+  await expect(page).toHaveURL(/\/athena\/(d|yolculuk)\/[^/]+\/$/);
+  await expect(page.locator('main h1')).toBeVisible();
+  await expect(page.locator('#text-hits')).toHaveCount(0);
+});
+
+test('the page above all fields is found in the list', async ({ page }) => {
+  await page.goto('liste/?q=insanlık');
+  await expect(page.locator('#others a').first()).toHaveText('İnsanlık');
+  await expect(page.locator('#count')).not.toContainText('yok');
+  await expect(page.locator('#propose')).toBeHidden();
+});
+
+test('a list without its index says so and gives no number', async ({ page }) => {
+  await page.route('**/dizin/*.json', (r) => r.abort());
+  await page.goto('liste/?q=kelam');
+  await expect(page.locator('#count')).toContainText('yüklenemedi');
+  await expect(page.locator('#propose')).toBeHidden();
+});
+
+test('a new search leaves nothing of the one before', async ({ page }) => {
+  await page.goto('liste/?q=bilim');
+  await expect(page.locator('#more')).toBeVisible({ timeout: 20_000 });
+  await page.locator('#topic-search').evaluate((box) => {
+    box.value = 'kuantum';
+    box.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await expect(page.locator('#more')).toBeHidden({ timeout: 100 });
+});
+
+test('an arrow opens closed results and goes to one of them', async ({ page }) => {
+  await page.goto('');
+  const box = page.locator('#home-search');
+  await box.fill('kelam');
+  await expect(options(page).first()).toBeVisible();
+  await box.press('Escape');
+  await box.press('ArrowDown');
+  await expect(options(page).first()).toHaveAttribute('aria-selected', 'true');
+});
+
+test('a broken address and a second click on copy do no harm', async ({ page, context }) => {
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('#%ZZ');
+  await expect(page.locator('#home-search')).toBeVisible();
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('d/kelam/');
+  await page.locator('.cite summary').click();
+  const copy = page.locator('.copy').first();
+  await copy.click();
+  await copy.click();
+  await expect(copy).toHaveText('Kopyalandı');
+  await expect(copy).toHaveText('Kopyala', { timeout: 4000 });
+  expect(errors).toEqual([]);
+});
+
 test('texts are found with a plainer spelling', async ({ page }) => {
   const status = page.locator('#text-count');
   for (const [typed, written] of [['isik', 'ışık'], ['gazali', 'gazzâlî']]) {
