@@ -224,6 +224,15 @@ test('a broken address and a second click on copy do no harm', async ({ page, co
   expect(errors).toEqual([]);
 });
 
+test('a citation gives the day of the visit, not of the build', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2031-01-05T12:00:00'));
+  await page.goto('d/kelam/');
+  await expect(page.locator('#cite-apa')).toContainText('Erişim: 5 Ocak 2031, https://');
+  await expect(page.locator('#cite-bib')).toContainText('Erişim: 2031-01-05}');
+  await page.goto('en/d/kelam/');
+  await expect(page.locator('#cite-apa')).toContainText('Retrieved January 5, 2031, from https://');
+});
+
 test('texts are found with a plainer spelling', async ({ page }) => {
   const status = page.locator('#text-count');
   for (const [typed, written] of [['isik', 'ışık'], ['gazali', 'gazzâlî']]) {

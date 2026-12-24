@@ -110,17 +110,20 @@ const human = (d?: string) => formatDay(d, lang);
 // a short hyphenated word (el-Munkız) stays on one line of the heading
 const titleParts = title.split(/(\S*-\S*)/).map((text, i) => ({ text, whole: i % 2 === 1 && text.length < 16 }));
 const siteName = lang === 'tr' ? 'Athena: Kaynaklı konu kütüphanesi' : 'Athena: A sourced library of topics';
+// what stands before and after the day of the visit, which the script below fills in
 const apa =
   lang === 'tr'
-    ? `Athena katkıcıları. (${year}). ${title}. ${siteName}. Erişim: ${human(today)}, ${pageUrl}`
-    : `Athena contributors. (${year}). ${title}. ${siteName}. Retrieved ${human(today)}, from ${pageUrl}`;
-const bibtex = `@misc{athena_${node.id.replace(/-/g, '_')},
+    ? [`Athena katkıcıları. (${year}). ${title}. ${siteName}. Erişim: `, `, ${pageUrl}`]
+    : [`Athena contributors. (${year}). ${title}. ${siteName}. Retrieved `, `, from ${pageUrl}`];
+const bibtex = [
+  `@misc{athena_${node.id.replace(/-/g, '_')},
   title        = {${title}},
   author       = {{Athena ${lang === 'tr' ? 'katkıcıları' : 'contributors'}}},
   year         = {${year}},
   howpublished = {\\url{${pageUrl}}},
-  note         = {${siteName}. ${lang === 'tr' ? 'Erişim' : 'Accessed'}: ${today}}
-}`;
+  note         = {${siteName}. ${lang === 'tr' ? 'Erişim' : 'Accessed'}: `,
+  '}\n}',
+];
 
 // the same facts for search engines
 const org = { '@type': 'Organization', name: 'Athena', url: REPO };
@@ -513,12 +516,12 @@ const jsonLd = [
           <summary>{t(ui.cite, lang)}</summary>
           <div class="cite-row">
             <h3>APA</h3>
-            <p id="cite-apa">{apa}</p>
+            <p id="cite-apa">{apa[0]}<span>{human(today)}</span>{apa[1]}</p>
             <button class="btn copy" type="button" data-copy="cite-apa" data-done={t(ui.copied, lang)}>{t(ui.copy, lang)}</button>
           </div>
           <div class="cite-row">
             <h3>BibTeX</h3>
-            <pre id="cite-bib">{bibtex}</pre>
+            <pre id="cite-bib">{bibtex[0]}<span>{today}</span>{bibtex[1]}</pre>
             <button class="btn copy" type="button" data-copy="cite-bib" data-done={t(ui.copied, lang)}>{t(ui.copy, lang)}</button>
           </div>
         </details>
@@ -561,6 +564,13 @@ const jsonLd = [
 </Base>
 
 <script>
+  // the page may have been built weeks ago, but a citation gives the day on which the reader saw it
+  const now = new Date();
+  const inWords = now.toLocaleDateString(document.documentElement.lang === 'tr' ? 'tr-TR' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' });
+  const inDigits = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+  document.querySelector('#cite-apa span')!.textContent = inWords;
+  document.querySelector('#cite-bib span')!.textContent = inDigits;
+
   for (const b of document.querySelectorAll<HTMLButtonElement>('button.copy')) {
     const label = b.textContent;
     b.addEventListener('click', async () => {
