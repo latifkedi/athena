@@ -61,7 +61,8 @@ export async function checkDoi(doi, get) {
   if (r.status === 200) {
     const m = r.body.message ?? {};
     const year = m.issued?.['date-parts']?.[0]?.[0] ?? m.published?.['date-parts']?.[0]?.[0];
-    return { found: true, title: m.title?.[0] ?? '', year, container: m['container-title']?.[0] ?? '' };
+    const title = String(m.title?.[0] ?? '').replace(/\s+/g, ' ').trim(); // a line break would end the row of the report
+    return { found: true, title, year, container: m['container-title']?.[0] ?? '' };
   }
   // not a Crossref DOI (DataCite, mEDRA …): check that it resolves at all
   if (r.status === 404) return handleResult(await get(`https://doi.org/api/handles/${encodeURI(doi)}`));

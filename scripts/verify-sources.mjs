@@ -124,3 +124,6 @@ const report = [
 writeFileSync(join(ROOT, 'verify-report.md'), problems.length ? report + '\n' : '');
 for (const p of problems) console.log(`::warning file=${p.file}::${p.key} (${p.kind} ${p.id}): ${p.note}`);
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, report + '\n');
+if (unreachable.length) console.log(`::warning title=Sources::${unreachable.length} identifiers could not be checked, e.g. ${unreachable[0].id}: ${unreachable[0].note}`);
+// not one answer: the run says nothing about the sources, so it must not look like a good one
+if (entries.length && unreachable.length === entries.length) process.exit(1);

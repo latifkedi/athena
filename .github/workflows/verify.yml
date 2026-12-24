@@ -44,5 +44,5 @@ jobs:
               gh issue create --title "$title" --body-file verify-report.md "${label[@]}"
             fi
           else
-            echo "All identifiers match"
+            echo "Nothing to review; the summary lists identifiers that could not be checked"
           fi
