@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { pair, routes } from '../../src/lib/paths.mjs';
-import { archiveHref, clipDescription, scriptJson } from '../../src/lib/text.ts';
+import { archiveHref, clipDescription, fill, scriptJson } from '../../src/lib/text.ts';
 
 test('pair finds both addresses from either one', () => {
   const person = { tr: '/kisi/x/', en: '/en/person/x/' };
@@ -20,6 +20,12 @@ test('clipDescription keeps whole words and the limit', () => {
   const two = `${'a'.repeat(60)} ${'b'.repeat(50)}. ${'c'.repeat(100)}`;
   assert.ok(clipDescription(two).endsWith('b.'));
   assert.ok(clipDescription('x'.repeat(500)).length <= 160);
+});
+
+test('fill takes every value as it is', () => {
+  assert.equal(fill('“{q}”: {n}', { q: '$& $1 $$ $`', n: 3 }), '“$& $1 $$ $`”: 3');
+  assert.equal(fill('“{q}”: {n}', { q: '{n}', n: 0 }), '“{n}”: 0');
+  assert.equal(fill('{other}', { q: 'x' }), '{other}');
 });
 
 test('scriptJson cannot close its script element', () => {

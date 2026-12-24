@@ -1,4 +1,4 @@
-# Athena: insanlığın bilgi ağacı
+# Athena: kaynaklı konu kütüphanesi
 
 [![Deploy](https://github.com/latifkedi/athena/actions/workflows/deploy.yml/badge.svg)](https://github.com/latifkedi/athena/actions/workflows/deploy.yml)
 [![Kod: MIT](https://img.shields.io/badge/kod-MIT-blue.svg)](LICENSE)
@@ -8,35 +8,39 @@ Türkçe | [English](README.md)
 
 **Canlı site: <https://latifkedi.github.io/athena/>**
 
-Athena, insanlığın bilgisini ilk taş aletlerden son keşiflere kadar bir **dünya ağacı** olarak gösteren iki dilli
-(Türkçe/İngilizce) statik bir sitedir. **Dallar** (yukarı) dünyayı araştıran alanlardır: matematik, fizik, kimya,
-biyoloji, tıp, astronomi, bilişim, dilbilim, sanat ve daha fazlası. **Kökler** (aşağı) düşünce ve inanç gelenekleridir:
-felsefe, kelam, tasavvuf, dinler, mitoloji ve ezoterik gelenekler.
+Athena, ilk taş aletlerden son keşiflere kadar insanlığın bilgisini 24 alanda yaklaşık 250 konuluk bir kütüphane olarak
+sunan iki dilli (Türkçe/İngilizce) statik bir sitedir. Alanlar fizik, tıp ve bilişimden hukuka, sanata ve parapsikolojiye,
+oradan felsefe, kelam, tasavvuf, dinler ve mitolojiye uzanır. Bir konuyu ya da kişiyi arayabilir, rafları
+gezebilirsiniz.
+
+![Athena ana sayfası: arama kutusu ve 24 alanın durduğu dört raf](docs/ana-sayfa.png)
 
 ## İlkeler
 
-- **Karar vermeyiz.** Athena hiçbir iddiaya "doğru", "yanlış" ya da "makul" demez. Her düğümde iddialar, türü etiketli
+- **Karar vermeyiz.** Athena hiçbir iddiaya "doğru", "yanlış" ya da "makul" demez. Her konuda iddialar, türü etiketli
   (deney, gözlem, ispat, kutsal metin, tecrübe vb.) destekleyen ve karşı çıkan kanıtlar, farklı çevrelerin görüşleri ve
   tarihi kesin olmayan konularda tarihlendirme görüşleri yan yana sunulur.
-- **Kaynaksız düğüm yok.** Her iddia bir kaynağa dayanır; kaynağın DOI, arXiv numarası, ISBN'i ya da bağlantısı varsa
+- **Kaynaksız konu yok.** Her iddia bir kaynağa dayanır; kaynağın DOI, arXiv numarası, ISBN'i ya da bağlantısı varsa
   yazılır, mümkünse Wayback Machine arşivi de verilir. `npm run check` kaynak eksikse derlemeyi durdurur, 1970 ve
   sonrasındaki kimliksiz eserler için uyarır.
-- **Türkçe ve İngilizce eşittir.** Her düğüm, başlık ve arayüz metni iki dilde bulunur.
+- **Türkçe ve İngilizce eşittir.** Her konu, başlık ve arayüz metni iki dilde bulunur.
 
 ## Özellikler
 
-- D3 ile etkileşimli ağaç; seçilen yıla kadar belgelenmiş konularla büyüyen zaman çubuğu
-- Ağacın içinden geçen rehberli yolculuklar (`content/journeys.yaml`)
+- Yazım farklarını hoş gören anlık ad araması (Gazali, Gazzâlî, GAZZALİ) ve tam metin arama (Pagefind)
+- İlgili konuları metnin yanında gösteren konu sayfaları
+- Belgelenmiş tarihlerin zaman çizelgesi ve birkaç konuyu sırayla okutan yolculuklar (`content/journeys.yaml`)
 - Açık sorularda görüşlerin yan yana karşılaştırılması
 - Fikirler arasında türü belli bağlar: üzerine kurulur, etkilendi, eleştirir, yerini aldı
-- Kişi sayfaları, tam metin arama (Pagefind), atıf kutusu, RSS ve ağacın poster olarak indirilmesi
+- Kişi sayfaları, atıf kutusu ve RSS
+- Açık ve koyu tema; her sayfa JavaScript olmadan da okunur
 - Ölçülebilir sınırların ve açık soruların yer aldığı pano
 - Aylık otomatik işler: yeni makaleler (OpenAlex, ön baskı sunucuları), kaynak arşivleme, kırık bağlantı denetimi ve
-  mevcut düğümlerle ilgili görünen makalelerin inceleme listesi; ayrıca DOI ve arXiv bilgilerinin aylık doğrulaması
+  mevcut konularla ilgili görünen makalelerin inceleme listesi; ayrıca DOI ve arXiv bilgilerinin aylık doğrulaması
 
 ## Teknoloji
 
-[Astro](https://astro.build), [D3](https://d3js.org), [Pagefind](https://pagefind.app), Satori ve Resvg (paylaşım
+[Astro](https://astro.build), [Pagefind](https://pagefind.app), Satori ve Resvg (paylaşım
 görselleri), YAML içerik, GitHub Actions ve GitHub Pages.
 
 ## Hızlı başlangıç
@@ -54,23 +58,23 @@ npm run preview   # derlenmiş siteyi sun
 ```
 
 Diğer betikler: `npm run feed` (yeni makaleleri çek), `npm run archive` (kaynak bağlantılarını Wayback Machine'e
-arşivle), `npm run links` (kaynak bağlantılarını denetle), `npm run review` (yeni makaleleri mevcut düğümlerle eşleştir,
+arşivle), `npm run links` (kaynak bağlantılarını denetle), `npm run review` (yeni makaleleri mevcut konularla eşleştir,
 `review.md` yazar) ve `npm run verify` (DOI ve arXiv numaralarını doğrula, `verify-report.md` yazar).
 
 ## İçerik yapısı
 
 ```
-content/nodes/<dal>/      her düğüm için bir YAML dosyası
-content/tree.yaml         ana dalların gruplanması ve sırası
+content/nodes/<alan>/     her konu için bir YAML dosyası
+content/shelves.yaml      dört raf ve alanların raflardaki sırası
 content/journeys.yaml     rehberli yolculuklar
 content/dashboard.yaml    ölçülebilir sınırlar ve açık sorular
-content/shared-sources.yaml  birden çok düğümde kullanılan kaynaklar (@anahtar ile anılır)
+content/shared-sources.yaml  birden çok konuda kullanılan kaynaklar (@anahtar ile anılır)
 content/feed/, archive.json, linkcheck.json  aylık otomatik üretilen veriler
-src/                      Astro sayfaları, bileşenler ve D3 ağaç görünümü
+src/                      Astro sayfaları, bileşenler, arama ve stiller
 scripts/                  içerik denetimi, makale akışı, arşivleme, doğrulama
 ```
 
-Bir düğüm (dosya adı `id` ile aynıdır); `content/nodes/astronomi/kepler.yaml` dosyasından kısaltılmıştır:
+Bir konu (dosya adı `id` ile aynıdır); `content/nodes/astronomi/kepler.yaml` dosyasından kısaltılmıştır:
 
 ```yaml
 id: kepler
@@ -100,7 +104,7 @@ links:
   - { to: kopernik, rel: builds-on }
 ```
 
-İki isteğe bağlı alan aylık işlere yardım eder: düğümdeki `keywords: [...]`, yeni makaleleri o düğümle eşleştirecek ek
+İki isteğe bağlı alan aylık işlere yardım eder: konudaki `keywords: [...]`, yeni makaleleri o konuyla eşleştirecek ek
 sözcükleri listeler; kaynaktaki `doi_year: 2011`, DOI bir yeniden basıma gidiyorsa kayıtlı yılı verir (`year` özgün yıl
 olarak kalır, durum `note` alanında belirtilir).
 
@@ -119,7 +123,7 @@ Kendi kopyanızı GitHub Pages'te yayınlamak için Settings, Pages, Source değ
 
 ## Katkı
 
-Düzeltme, eksik kaynak, karşıt görüş ve yeni düğüm katkılarına açığız. Rehber ve inceleme kontrol listesi için
+Düzeltme, eksik kaynak, karşıt görüş ve yeni konu katkılarına açığız. Rehber ve inceleme kontrol listesi için
 [CONTRIBUTING.md](CONTRIBUTING.md) dosyasına bakın.
 
 ## Atıf

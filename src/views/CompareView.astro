@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import type { Lang, NodeData } from '../lib/data';
-import { getNode, nodeSources } from '../lib/data';
-import { ui, t, url, nodePath, comparePath, formatDate, typeLabels, evidenceKinds, otherLang } from '../lib/i18n';
+import { getNode, nodeSources, shelfOf } from '../lib/data';
+import { ui, t, url, nodePath, comparePath, routes, formatDate, typeLabels, evidenceKinds, otherLang } from '../lib/i18n';
 
 interface Props {
   node: NodeData;
@@ -32,29 +32,29 @@ const rows: { key: string; label: string }[] = [
   nodeId={node.id}
   nodeTitle={title}
 >
-  <main class="compare" id="main-content">
-    <div class="wrap head">
-      <nav class="crumbs small" aria-label="breadcrumb">
+  <main class={`compare s-${shelfOf(node.id)?.id ?? 'diger'}`} id="main-content">
+    <div class="page head">
+      <nav class="crumbs" aria-label={lang === 'tr' ? 'Konum' : 'Breadcrumb'}>
+        <a href={url(routes.list[lang])}>{t(ui.nav.list, lang)}</a>
+        <span aria-hidden="true">/</span>
         <a href={url(nodePath(node.id, lang))}>{title}</a>
-        <span aria-hidden="true">›</span>
-        <span>{t(ui.compareTitle, lang)}</span>
       </nav>
-      <h1>{title}</h1>
-      <p class="fork-box">
-        <strong>⑂ {t(ui.compareTitle, lang)}.</strong>{' '}
-        {t(ui.compareIntro, lang)}
-      </p>
-      <fieldset class="pick">
-        <legend class="small muted">{t(ui.compareShow, lang)}</legend>
+      <h1 class:list={{ long: title.length > 44 }}>{title}</h1>
+      <p class="intro">{t(ui.compareIntro, lang)}</p>
+      <details id="pick" hidden>
+        <summary>{lang === 'tr' ? 'Gösterilen görüşleri seç' : 'Choose the views shown'}</summary>
+        <fieldset class="pick">
+          <legend class="visually-hidden">{t(ui.compareShow, lang)}</legend>
         {
           views.map((v, i) => (
-            <label class="chip">
+            <label>
               <input type="checkbox" checked data-col={i} />
               {t(v.title, lang)}
             </label>
           ))
         }
-      </fieldset>
+        </fieldset>
+      </details>
     </div>
 
     <div class="scroller" tabindex="0" role="region" aria-label={t(ui.compareTitle, lang)}>
@@ -64,12 +64,12 @@ const rows: { key: string; label: string }[] = [
             <td class="corner"></td>
             {
               views.map((v, i) => (
-                <th scope="col" data-col={i} class={v.side}>
-                  <span class="small muted">
-                    {t(typeLabels[v.type], lang)}
-                    {v.date && <> · {formatDate(v.date, lang)}</>}
-                  </span>
+                <th scope="col" data-col={i}>
                   <a href={url(nodePath(v.id, lang))}>{t(v.title, lang)}</a>
+                  <span>
+                    {t(typeLabels[v.type], lang)}
+                    {v.date && <>, {formatDate(v.date, lang)}</>}
+                  </span>
                 </th>
               ))
             }
@@ -95,19 +95,20 @@ const rows: { key: string; label: string }[] = [
                             ))}
                           </ul>
                         ) : (
-                          <span class="none">—</span>
+                          <span class="none">{lang === 'tr' ? 'Kayıtlı değil' : 'Not recorded'}</span>
                         ))}
                       {(r.key === 'for' || r.key === 'against') &&
                         (ev.length ? (
                           <ul>
                             {ev.map((e) => (
                               <li>
-                                <span class="kind">{kind(e.kind)}</span> {t(e, lang)}
+                                <span class="kind">{kind(e.kind)}</span>
+                                {t(e, lang)}
                               </li>
                             ))}
                           </ul>
                         ) : (
-                          <span class="none">—</span>
+                          <span class="none">{lang === 'tr' ? 'Kayıtlı değil' : 'Not recorded'}</span>
                         ))}
                       {r.key === 'positions' &&
                         (v.positions.length ? (
@@ -119,7 +120,7 @@ const rows: { key: string; label: string }[] = [
                             ))}
                           </ul>
                         ) : (
-                          <span class="none">—</span>
+                          <span class="none">{lang === 'tr' ? 'Kayıtlı değil' : 'Not recorded'}</span>
                         ))}
                       {r.key === 'open' &&
                         (v.open.length ? (
@@ -129,7 +130,7 @@ const rows: { key: string; label: string }[] = [
                             ))}
                           </ul>
                         ) : (
-                          <span class="none">—</span>
+                          <span class="none">{lang === 'tr' ? 'Kayıtlı değil' : 'Not recorded'}</span>
                         ))}
                       {r.key === 'sources' && (
                         <a href={url(nodePath(v.id, lang)) + '#sources'}>
@@ -149,167 +150,153 @@ const rows: { key: string; label: string }[] = [
 </Base>
 
 <script>
+  document.getElementById('pick')!.hidden = false; // of no use without this script
   const table = document.querySelector<HTMLTableElement>('.compare table');
   document.querySelectorAll<HTMLInputElement>('.pick input').forEach((box) => {
-    box.addEventListener('change', () => {
+    const show = () =>
       table?.querySelectorAll<HTMLElement>(`[data-col="${box.dataset.col}"]`).forEach((c) => {
         c.hidden = !box.checked;
       });
-    });
+    box.addEventListener('change', show);
+    show(); // the browser may bring back an earlier choice
   });
 </script>
 
 <style>
-  .compare {
-    padding: 40px 0 56px;
-  }
   .head {
-    padding-bottom: 8px;
-  }
-  .crumbs {
-    display: flex;
-    gap: 6px;
-    color: var(--text-3);
-  }
-  .crumbs a {
-    color: var(--text-2);
-    text-decoration: none;
-  }
-  .fork-box {
-    background: color-mix(in srgb, var(--fork) 8%, var(--card));
-    border: 1px solid color-mix(in srgb, var(--fork) 28%, var(--border));
-    border-radius: var(--radius);
-    padding: 12px 16px;
-    max-width: 78ch;
-  }
-  .fork-box strong {
-    color: var(--fork);
+    padding-bottom: 0;
   }
   .pick {
-    border: 0;
-    padding: 0;
-    margin: 18px 0 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 4px 24px;
+    margin: 8px 0 0;
+    padding: 0;
+    border: 0;
   }
-  .pick legend {
-    margin-bottom: 6px;
+  #pick {
+    margin-top: 24px;
   }
-  .pick .chip {
+  #pick summary {
+    width: fit-content;
     cursor: pointer;
-    user-select: none;
+  }
+  .pick label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    cursor: pointer;
   }
   .pick input {
-    accent-color: var(--fork);
-    margin: 0 4px 0 0;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--ink);
   }
-  /* the table starts in line with the page text; once scrolled, the row labels stay at the left edge */
+  /* the table starts in line with the page; once scrolled, the row labels stay at the left edge */
   .scroller {
-    --gutter: max(16px, calc((100vw - var(--maxw)) / 2 + 16px));
+    --gutter: max(var(--pad), calc((100% - var(--page)) / 2));
+    margin-top: 32px;
+    padding: 0 0 96px;
     overflow-x: auto;
-    margin: 20px 0 0;
-    padding: 0 var(--gutter) 12px 0;
+  }
+  .scroller:focus-visible {
+    outline-offset: -3px;
   }
   table {
-    margin-left: var(--gutter);
+    margin: 0 var(--gutter);
     border-collapse: separate;
     border-spacing: 0;
-    font-size: 0.9rem;
-    line-height: 1.5;
   }
   th,
   td {
-    vertical-align: top;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--rule);
     text-align: left;
-    padding: 12px 14px;
-    border-bottom: 1px solid var(--border);
-    background: var(--card);
+    vertical-align: top;
   }
   thead th,
   td {
-    width: 290px;
-    min-width: 250px;
-    max-width: 320px;
-    border-left: 1px solid var(--border);
+    width: 18rem;
+    min-width: 15rem;
+    max-width: 20rem;
   }
   thead th {
-    border-top: 3px solid var(--canopy);
+    background: var(--cloth);
+    color: var(--on-cloth);
     font-weight: 400;
   }
-  thead th.roots {
-    border-top-color: var(--roots);
+  thead th + th {
+    border-left: 1px solid var(--paper);
   }
   thead th a {
     display: block;
-    margin-top: 2px;
-    font-family: var(--serif);
-    font-size: 1.12rem;
-    font-weight: 560;
-    color: var(--text);
-    text-decoration: none;
-    line-height: 1.25;
+    font: 400 1.25rem/1.25 var(--read);
+    text-decoration-color: transparent;
   }
   thead th a:hover {
-    color: var(--accent-ink);
+    text-decoration-color: currentColor;
+  }
+  thead th a:focus-visible {
+    outline-color: var(--on-cloth);
+  }
+  thead th span {
+    display: block;
+    margin-top: 4px;
+    color: var(--on-cloth-2);
+    font-size: 0.875rem;
   }
   thead td.corner {
-    position: sticky;
-    left: 0;
-    z-index: 1;
-    width: 130px;
-    min-width: 120px;
-    background: var(--surface);
+    width: var(--margin-col);
+    min-width: 0;
+    padding: 0;
     border: 0;
   }
   tbody th {
     position: sticky;
     left: 0;
     z-index: 1;
-    width: 130px;
-    min-width: 120px;
-    font-size: 0.84rem;
-    font-weight: 500;
-    text-transform: none;
-    letter-spacing: 0;
-    color: var(--text-3);
-    background: var(--surface-2);
-    border-right: 1px solid var(--border);
+    width: var(--margin-col);
+    padding-left: 0;
+    background: var(--paper);
+    font-weight: 600;
   }
-  tbody tr:first-child th {
-    border-top-left-radius: var(--radius);
+  tbody td {
+    background: var(--sheet);
+    font: 400 1.0625rem/1.5 var(--read);
   }
-  tr.for th {
-    color: var(--for);
-  }
-  tr.against th {
-    color: var(--against);
-  }
-  td p {
-    margin: 0;
-  }
-  td ul {
-    margin: 0;
-    padding-left: 1.05em;
+  tbody td + td {
+    border-left: 1px solid var(--rule);
   }
   td li + li {
-    margin-top: 6px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
   }
   .kind {
-    display: inline-block;
-    font-size: 0.75rem;
-    text-transform: none;
-    letter-spacing: 0;
-    color: var(--text-3);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 0 6px;
-    margin-right: 2px;
+    display: block;
+    color: var(--ink-3);
+    font: 400 0.875rem/1.4 var(--ui);
   }
   .none {
-    color: var(--text-3);
+    color: var(--ink-3);
+    font: 400 0.9375rem/1.5 var(--ui);
   }
-  [hidden] {
-    display: none !important;
+  @media (max-width: 759px) {
+    thead td.corner,
+    tbody th {
+      width: 6.5rem;
+      min-width: 6.5rem;
+    }
+    tbody th {
+      padding: 14px 8px 14px 0;
+      font-size: 0.875rem;
+      overflow-wrap: break-word;
+    }
+    thead th,
+    td {
+      min-width: 13.5rem;
+    }
   }
 </style>

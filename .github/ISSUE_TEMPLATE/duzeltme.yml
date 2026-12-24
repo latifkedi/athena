@@ -1,5 +1,5 @@
 name: Düzeltme öner / Suggest a correction
-description: Eksik kaynak, karşıt görüş, hatalı bilgi ya da yeni bir düğüm önerin. / Suggest a missing source, an opposing view, a factual fix or a new node.
+description: Eksik kaynak, karşıt görüş, hatalı bilgi ya da yeni bir konu önerin. / Suggest a missing source, an opposing view, a factual fix or a new topic.
 title: "[düzeltme] "
 body:
   - type: markdown
@@ -10,8 +10,8 @@ body:
   - type: input
     id: dugum
     attributes:
-      label: Düğüm kimliği / Node id
-      description: Sayfa adresindeki kimlik (ör. /d/telekinezi/ → telekinezi). Yeni düğüm için boş bırakın. / The id in the page address; leave empty for a new node.
+      label: Konu kimliği / Topic id
+      description: Sayfa adresindeki kimlik (ör. /d/telekinezi/ → telekinezi). Yeni konu için boş bırakın. / The id in the page address; leave empty for a new topic.
   - type: dropdown
     id: tur
     attributes:
@@ -21,7 +21,7 @@ body:
         - Karşıt görüş veya kanıt ekleme / Add an opposing view or evidence
         - Yanlış bilgi veya tarih / Wrong fact or date
         - Çeviri veya dil hatası / Translation or language error
-        - Yeni düğüm / New node
+        - Yeni konu / New topic
         - Diğer / Other
     validations:
       required: true

@@ -2,8 +2,10 @@
 import Base from '../layouts/Base.astro';
 import Cite from '../components/Cite.astro';
 import SourceList from '../components/SourceList.astro';
+import PaperList from '../components/PaperList.astro';
+import TopicList from '../components/TopicList.astro';
 import type { Lang, NodeData } from '../lib/data';
-import { ancestors, getNode, relatedTo, nodeSources, descendantCount, typedLinks, REL_KINDS } from '../lib/data';
+import { ancestors, getNode, relatedTo, nodeSources, descendantCount, shelfOf, typedLinks, REL_KINDS } from '../lib/data';
 import { personSlug, people, nameLang } from '../lib/people';
 import { journeysThrough } from '../lib/journeys';
 import { canCompare } from '../lib/compare';
@@ -19,9 +21,9 @@ import {
   routes,
   typeLabels,
   evidenceKinds,
-  formatDate,
-  monthsTr,
-  monthsEn,
+  formatDate, formatDay,
+  
+  
   suggestUrl,
   otherLang,
   REPO,
@@ -65,23 +67,49 @@ const preprints = split.preprints.slice(0, 4);
 const lit = literatureLinks(node, lang);
 const isFork = node.type === 'question' && (node.children.length > 0 || node.positions.length >= 2);
 const title = t(node.title, lang);
-const sideLabel = node.side === 'roots' ? t(ui.roots, lang) : node.side === 'canopy' ? t(ui.canopy, lang) : '';
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const para = (s: string) => esc(s.trim()).split(/\n\s*\n/).join('</p><p>');
 
+const tr = lang === 'tr';
+const isField = node.depth === 1;
+const field = chain.find((a) => a.depth === 1) ?? (isField ? node : undefined);
+const shelf = shelfOf(node.id);
+// where the topic stands: the list of all topics, the field, the topics above it (the page on humanity is above all)
+const crumbs = chain.filter((a) => a.depth > 0);
+// neighbours in the order of the field, for reading on
+const row: NodeData[] = [];
+const walk = (n: NodeData) => n.children.forEach((id) => (row.push(getNode(id)!), walk(getNode(id)!)));
+if (field && !isField) walk(field);
+const at = row.findIndex((n) => n.id === node.id);
+const [previous, next] = [row[at - 1], at >= 0 ? row[at + 1] : undefined];
+const siblings = (node.parent ? getNode(node.parent)!.children : [])
+  .filter((id) => id !== node.id && !relIds.has(id) && !typedIds.has(id))
+  .map((id) => getNode(id)!);
+// a long field is cut to the topics around this one
+const place = node.parent ? getNode(node.parent)!.children.indexOf(node.id) : 0;
+const around = isField ? [] : siblings.slice(Math.max(0, Math.min(place - 3, siblings.length - 6)), Math.max(6, place + 3));
+const contents = [
+  { id: 'subtopics', label: isField || node.depth === 0 ? ui.topics : ui.children, n: isField ? descendantCount(node.id) : children.length },
+  { id: 'datings', label: ui.datings, n: node.datings.length },
+  { id: 'claims', label: ui.claims, n: node.claims.length },
+  { id: 'evidence', label: ui.evidence, n: node.evidence.length },
+  { id: 'positions', label: ui.positions, n: node.positions.length },
+  { id: 'open', label: ui.open, n: node.open.length },
+  { id: 'sources', label: ui.sources, n: sources.length },
+  { id: 'related', label: ui.relatedTitle, n: relIds.size + typedIds.size },
+].filter((c) => c.n);
+const untranslated = (v: { en?: string } | undefined) => lang === 'en' && !!v && !v.en?.trim();
+
 // page history and a ready-made citation
 const dates = datesOf(node.file);
-const branch = chain.find((a) => a.depth === 1) ?? (node.depth === 1 ? node : undefined);
 const siteRoot = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const pageUrl = siteRoot + url(nodePath(node.id, lang));
 const year = (dates?.changed ?? new Date().toISOString()).slice(0, 4);
 const today = new Date().toISOString().slice(0, 10);
-const human = (d?: string) => {
-  if (!d) return '';
-  const [y, m, dd] = d.split('-').map(Number);
-  return lang === 'tr' ? `${dd} ${monthsTr[m - 1]} ${y}` : `${monthsEn[m - 1]} ${dd}, ${y}`;
-};
-const siteName = lang === 'tr' ? 'Athena: İnsanlığın bilgi ağacı' : 'Athena: The tree of human knowledge';
+const human = (d?: string) => formatDay(d, lang);
+// a short hyphenated word (el-Munkız) stays on one line of the heading
+const titleParts = title.split(/(\S*-\S*)/).map((text, i) => ({ text, whole: i % 2 === 1 && text.length < 16 }));
+const siteName = lang === 'tr' ? 'Athena: Kaynaklı konu kütüphanesi' : 'Athena: A sourced library of topics';
 const apa =
   lang === 'tr'
     ? `Athena katkıcıları. (${year}). ${title}. ${siteName}. Erişim: ${human(today)}, ${pageUrl}`
@@ -95,7 +123,6 @@ const bibtex = `@misc{athena_${node.id.replace(/-/g, '_')},
 }`;
 
 // the same facts for search engines
-const crumbs = [...chain, node];
 const org = { '@type': 'Organization', name: 'Athena', url: REPO };
 const jsonLd = [
   {
@@ -113,18 +140,15 @@ const jsonLd = [
     license: 'https://creativecommons.org/licenses/by-sa/4.0/',
     isPartOf: { '@type': 'WebSite', name: 'Athena', url: siteRoot + url(routes.home[lang]) },
   },
-  // the root has nothing above it, and a path of one step is not valid for search engines
-  crumbs.length > 1 && {
+  {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: crumbs.map((n, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: t(n.title, lang),
-      item: siteRoot + url(nodePath(n.id, lang)),
-    })),
+    itemListElement: [
+      { name: t(ui.nav.list, lang), path: routes.list[lang] },
+      ...[...crumbs, node].map((n) => ({ name: t(n.title, lang), path: nodePath(n.id, lang) })),
+    ].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: siteRoot + url(c.path) })),
   },
-].filter((x) => !!x);
+];
 ---
 
 <Base
@@ -137,372 +161,415 @@ const jsonLd = [
   ogImage={`/og/${lang}/${node.id}.png`}
   jsonLd={jsonLd}
 >
-  <main class="wrap node" id="main-content" data-pagefind-body>
-    {branch && <span hidden data-pagefind-filter={lang === 'tr' ? 'Dal' : 'Branch'}>{t(branch.title, lang)}</span>}
-    <nav class="crumbs small" aria-label="breadcrumb" data-pagefind-ignore>
+  <main class={`page topic s-${shelf?.id ?? 'diger'}`} id="main-content">
+    <nav class="crumbs" aria-label={tr ? 'Konum' : 'Breadcrumb'}>
+      <a href={url(routes.list[lang])}>{t(ui.nav.list, lang)}</a>
       {
-        chain.map((a) => (
+        crumbs.map((a) => (
           <>
+            <span aria-hidden="true">/</span>
             <a href={url(nodePath(a.id, lang))}>{t(a.title, lang)}</a>
-            <span aria-hidden="true">›</span>
           </>
         ))
       }
-      <span>{title}</span>
     </nav>
 
-    <div class="meta" data-pagefind-ignore>
-      <span class="chip"><span class={`dot ${node.side}`}></span>{t(typeLabels[node.type], lang)}</span>
-      {sideLabel && <span class="chip">{sideLabel}</span>}
-      {node.date && <span class="chip">{formatDate(node.date, lang)}</span>}
-      {node.datings.length > 0 && <a class="chip" href="#datings">{t(ui.datings, lang)}</a>}
-      {node.children.length > 0 && <span class="chip">{descendantCount(node.id)} {t(ui.nodes, lang)}</span>}
-    </div>
-
-    <h1 data-pagefind-meta="title">{title}</h1>
-    {
-      node.people.length > 0 && (
-        <p class="people muted">
-          {node.people.map((p, i) => (
-            <>
-              {i > 0 && ', '}
-              <a href={url(personPath(personSlug(p), lang))} lang={nameLang(people.get(personSlug(p)), lang)}>{t(people.get(personSlug(p))?.name, lang) || p}</a>
-            </>
-          ))}
-        </p>
-      )
-    }
-
-    {
-      isFork && (
-        <p class="fork-box">
-          <strong>⑂ {t(ui.forkBox, lang)}.</strong>{' '}
-          {t(node.children.length ? ui.forkNoteKids : ui.forkNote, lang)}
-          {canCompare(node) && (
-            <>
-              {' '}
-              <a class="compare-link" href={url(comparePath(node.id, lang))}>
-                {t(ui.compare, lang)}
-              </a>
-            </>
-          )}
-        </p>
-      )
-    }
-
-    <section class="levels">
-      <div class="level">
-        <h2>{t(ui.forEveryone, lang)}</h2>
-        <p set:html={para(t(node.summary, lang))} />
-      </div>
-      {
-        node.technical && (
-          <div class="level expert">
-            <h2>{t(ui.forExperts, lang)}</h2>
-            <p set:html={para(t(node.technical, lang))} />
-          </div>
-        )
-      }
-    </section>
-
-    {
-      node.datings.length > 0 && (
-        <section id="datings">
-          <h2>{t(ui.datings, lang)}</h2>
-          <p class="muted small">{t(ui.datingsNote, lang)}</p>
-          <table class="datings">
-            <tbody>
-              {node.datings.map((d) => (
-                <tr>
-                  <th scope="row">{t(d.view, lang)}</th>
-                  <td>
-                    {t(d.value, lang)}
-                    <Cite keys={d.src} index={index} />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
-      )
-    }
-
-    {
-      node.claims.length > 0 && (
-        <section>
-          <h2>{t(ui.claims, lang)}</h2>
-          <ul class="claims">
-            {node.claims.map((c) => (
-              <li>
-                {t(c, lang)}
-                <Cite keys={c.src} index={index} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    {
-      node.evidence.length > 0 && (
-        <section>
-          <h2>{t(ui.evidence, lang)}</h2>
-          <div class={`evidence${evFor.length === 0 || evAgainst.length === 0 ? ' single' : ''}`}>
-            {evFor.length > 0 && (
-              <div class="col for">
-                <h3>{t(ui.evFor, lang)}</h3>
-                {evFor.map((e) => (
-                  <div class="ev">
-                    <span class="kind">{t(evidenceKinds[e.kind] ?? { tr: e.kind, en: e.kind }, lang)}</span>
-                    <p>
-                      {t(e, lang)}
-                      <Cite keys={e.src} index={index} />
-                    </p>
-                  </div>
-                ))}
-              </div>
-            )}
-            {evAgainst.length > 0 && (
-              <div class="col against">
-                <h3>{t(ui.evAgainst, lang)}</h3>
-                {evAgainst.map((e) => (
-                  <div class="ev">
-                    <span class="kind">{t(evidenceKinds[e.kind] ?? { tr: e.kind, en: e.kind }, lang)}</span>
-                    <p>
-                      {t(e, lang)}
-                      <Cite keys={e.src} index={index} />
-                    </p>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
-      )
-    }
-
-    {
-      node.positions.length > 0 && (
-        <section>
-          <h2>{t(ui.positions, lang)}</h2>
-          <dl class="positions">
-            {node.positions.map((p) => (
-              <div>
-                <dt>{t(p.who, lang)}</dt>
-                <dd>
-                  {t(p, lang)}
-                  <Cite keys={p.src} index={index} />
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )
-    }
-
-    {
-      node.open.length > 0 && (
-        <section>
-          <h2>{t(ui.open, lang)}</h2>
-          <ul>
-            {node.open.map((o) => (
-              <li>{t(o, lang)}</li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    <section data-pagefind-ignore>
-      <h2>{t(ui.connections, lang)}</h2>
-      <div class="conn">
-        {
-          chain.length > 0 && (
-            <div>
-              <h3>{t(ui.parentLabel, lang)}</h3>
-              <a class="chip" href={url(nodePath(chain[chain.length - 1].id, lang))}>
-                <span class={`dot ${chain[chain.length - 1].side}`} />
-                {t(chain[chain.length - 1].title, lang)}
-              </a>
+    <div class="columns">
+      <article data-pagefind-body>
+        <div class="row head">
+          <h1 class:list={{ body: true, long: title.length > 44 }} data-pagefind-meta="title"
+            >{titleParts.map((p) => (p.whole ? <span class="whole">{p.text}</span> : p.text))}</h1
+          >
+          <dl class="record">
+            {
+              shelf && (
+                <div class="cloth place" data-pagefind-ignore>
+                  <dt>{isField ? (tr ? 'Raf' : 'Shelf') : t(ui.branch, lang)}</dt>
+                  <dd>{isField ? t(shelf.title, lang) : <a href={url(nodePath(field!.id, lang))}>{t(field!.title, lang)}</a>}</dd>
+                </div>
+              )
+            }
+            <div data-pagefind-ignore>
+              <dt>{t(ui.type, lang)}</dt>
+              <dd>{t(typeLabels[node.type], lang)}</dd>
             </div>
-          )
-        }
+            {
+              node.date && (
+                <div>
+                  <dt>{t(ui.date, lang)}</dt>
+                  <dd class="num">{formatDate(node.date, lang)}</dd>
+                </div>
+              )
+            }
+            {
+              !node.date && node.datings.length > 0 && (
+                <div>
+                  <dt>{t(ui.date, lang)}</dt>
+                  <dd>
+                    <a href="#datings">{tr ? 'Görüşler farklı' : 'Views differ'}</a>
+                  </dd>
+                </div>
+              )
+            }
+            {
+              node.people.length > 0 && (
+                <div class="people">
+                  <dt>{t(ui.people, lang)}</dt>
+                  {node.people.map((p) => (
+                    <dd>
+                      <a href={url(personPath(personSlug(p), lang))} lang={nameLang(people.get(personSlug(p)), lang)}>
+                        {t(people.get(personSlug(p))?.name, lang) || p}
+                      </a>
+                    </dd>
+                  ))}
+                </div>
+              )
+            }
+          </dl>
+          <div class="body">
+            <h2 class="first">{t(ui.forEveryone, lang)}</h2>
+            <div class="lead" lang={untranslated(node.summary) ? 'tr' : undefined}><p set:html={para(t(node.summary, lang))} /></div>
+            {untranslated(node.summary) && <p class="quiet small">{t(ui.onlyTurkish, lang)}</p>}
+            {
+              isFork && (
+                <p class="fork">
+                  {t(node.children.length ? ui.forkNoteKids : ui.forkNote, lang)}{' '}
+                  {canCompare(node) && <a href={url(comparePath(node.id, lang))}>{t(ui.compare, lang)}</a>}
+                </p>
+              )
+            }
+            <nav class="contents" aria-label={t(ui.onThisPage, lang)} data-pagefind-ignore>
+              <ul>
+                {
+                  contents.map((c) => (
+                    <li>
+                      <a href={`#${c.id}`}>{t(c.label, lang)}</a> <span class="quiet num">{c.n}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </nav>
+          </div>
+        </div>
+
         {
           children.length > 0 && (
-            <div>
-              <h3>{t(ui.children, lang)}</h3>
-              <div class="chips">
-                {children.map((c) => (
-                  <a class="chip" href={url(nodePath(c.id, lang))}>
-                    <span class={`dot ${c.side}`} />
-                    {t(c.title, lang)}
-                  </a>
-                ))}
+            <section class="row" id="subtopics" data-pagefind-ignore>
+              <h2 class="margin">{t(isField || node.depth === 0 ? ui.topics : ui.children, lang)}</h2>
+              <div class="body">
+                <TopicList nodes={children} lang={lang} />
               </div>
-            </div>
+            </section>
           )
         }
-        {typedGroups.map((g) => (
-          <div>
-            <h3>{t(relLabels[g.rel][g.dir], lang)}</h3>
-            <div class="chips">
-              {g.items.map((l) => (
-                <a class={`chip rel ${g.rel}`} href={url(nodePath(l.node.id, lang))}>
-                  <span class={`dot ${l.node.side}`} />
-                  {t(l.node.title, lang)}
-                </a>
-              ))}
-            </div>
-            {g.items.some((l) => l.note) && (
-              <ul class="rel-notes small">
-                {g.items
-                  .filter((l) => l.note)
-                  .map((l) => (
-                    <li>
-                      {g.items.length > 1 && <strong>{t(l.node.title, lang)}: </strong>}
-                      {t(l.note, lang)}
-                    </li>
-                  ))}
-              </ul>
-            )}
-          </div>
-        ))}
-        {
-          related.length > 0 && (
-            <div>
-              <h3>{t(ui.related, lang)}</h3>
-              <div class="chips">
-                {related.map((c) => (
-                  <a class="chip" href={url(nodePath(c.id, lang))}>
-                    <span class={`dot ${c.side}`} />
-                    {t(c.title, lang)}
-                  </a>
-                ))}
-              </div>
-            </div>
-          )
-        }
-        {
-          trips.length > 0 && (
-            <div>
-              <h3>{t(ui.inJourneys, lang)}</h3>
-              <div class="chips">
-                {trips.map(({ journey, step }) => (
-                  <a class="chip journey" href={url(journeyPath(journey.id, lang)) + `#durak-${step}`}>
-                    {t(journey.title, lang)}
-                    <span class="muted">
-                      {' '}
-                      · {t(ui.stop, lang).toLocaleLowerCase(lang)} {step}/{journey.steps.length}
-                    </span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          )
-        }
-        <p class="small">
-          <a href={url(routes.home[lang]) + '#' + node.id}>{lang === 'tr' ? 'Ağaçta göster' : 'Show in tree'}</a>
-        </p>
-      </div>
-    </section>
 
-    {
-      papers.length > 0 && (
-        <section data-pagefind-ignore>
-          <h2>{t(ui.latestInBranch, lang)}</h2>
-          {[
-            [ui.journalPapers, journalPapers],
-            [ui.turkishPapers, turkishPapers],
-            [ui.preprintPapers, preprints],
-          ].map(
-            ([label, list]) =>
-              (list as typeof papers).length > 0 && (
+        {
+          node.technical && (
+            <section class="row">
+              <h2 class="margin">{t(ui.forExperts, lang)}</h2>
+              <div class="body text" lang={untranslated(node.technical) ? 'tr' : undefined}>
+                <p set:html={para(t(node.technical, lang))} />
+                {untranslated(node.technical) && (
+                  <p class="quiet small" lang="en">
+                    {t(ui.onlyTurkish, lang)}
+                  </p>
+                )}
+              </div>
+            </section>
+          )
+        }
+
+        {
+          node.datings.length > 0 && (
+            <section class="row" id="datings">
+              <h2 class="margin">{t(ui.datings, lang)}</h2>
+              <div class="body">
+                <p class="quiet small">{t(ui.datingsNote, lang)}</p>
+                <dl class="pairs">
+                  {node.datings.map((d) => (
+                    <div>
+                      <dt>{t(d.view, lang)}</dt>
+                      <dd>
+                        {t(d.value, lang)}
+                        <Cite keys={d.src} index={index} sources={sources} />
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </section>
+          )
+        }
+
+        {
+          node.claims.length > 0 && (
+            <section class="row" id="claims">
+              <h2 class="margin">{t(ui.claims, lang)}</h2>
+              <ul class="body text claims">
+                {node.claims.map((c) => (
+                  <li>
+                    {t(c, lang)}
+                    <Cite keys={c.src} index={index} sources={sources} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        {
+          node.evidence.length > 0 && (
+            <section class="row" id="evidence">
+              <h2 class="margin">{t(ui.evidence, lang)}</h2>
+              <div class="body">
+                <p class="quiet small" data-pagefind-ignore>
+                  {t(ui.evidenceNote, lang)}
+                </p>
+                <div class="evidence">
+                  {(
+                    [
+                      [ui.evFor, evFor, ui.noneFor],
+                      [ui.evAgainst, evAgainst, ui.noneAgainst],
+                    ] as const
+                  ).map(([label, list, none]) => (
+                    <div>
+                      <h3>{t(label, lang)}</h3>
+                      {list.map((e) => (
+                        <div class="ev">
+                          <p class="kind">{t(evidenceKinds[e.kind] ?? { tr: e.kind, en: e.kind }, lang)}</p>
+                          <p>
+                            {t(e, lang)}
+                            <Cite keys={e.src} index={index} sources={sources} />
+                          </p>
+                        </div>
+                      ))}
+                      {list.length === 0 && (
+                        <p class="none" data-pagefind-ignore>
+                          {t(none, lang)} <a href={suggestUrl(lang, node.id, title)}>{t(ui.suggestSource, lang)}</a>
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )
+        }
+
+        {
+          node.positions.length > 0 && (
+            <section class="row" id="positions">
+              <h2 class="margin">{t(ui.positions, lang)}</h2>
+              <dl class="body pairs">
+                {node.positions.map((p) => (
+                  <div>
+                    <dt>{t(p.who, lang)}</dt>
+                    <dd>
+                      {t(p, lang)}
+                      <Cite keys={p.src} index={index} sources={sources} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )
+        }
+
+        {
+          node.open.length > 0 && (
+            <section class="row" id="open">
+              <h2 class="margin">{t(ui.open, lang)}</h2>
+              <ul class="body text claims">
+                {node.open.map((o) => (
+                  <li>{t(o, lang)}</li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        <section class="row" id="sources">
+          <h2 class="margin">{t(ui.sources, lang)}</h2>
+          <div class="body"><SourceList sources={sources} lang={lang} /></div>
+        </section>
+      </article>
+
+      <aside id="related" aria-label={t(ui.relatedTitle, lang)}>
+        {
+          relIds.size + typedIds.size > 0 && (
+            <section>
+              <h2>{t(ui.relatedTitle, lang)}</h2>
+              {typedGroups.map((g) => (
                 <>
-                  <h3>{t(label as typeof ui.journalPapers, lang)}</h3>
-                  <ul class="papers">
-                    {(list as typeof papers).map((p) => (
+                  <h3>{t(relLabels[g.rel][g.dir], lang)}</h3>
+                  <ul>
+                    {g.items.map((l) => (
                       <li>
-                        <a href={p.url} rel="noopener">
-                          {p.title}
-                        </a>
-                        <span class="muted small">
-                          {' '}
-                          — {[p.authors, p.date, p.source].filter(Boolean).join(' · ')}
-                        </span>
+                        <a href={url(nodePath(l.node.id, lang))}>{t(l.node.title, lang)}</a>
+                        {l.note && <p>{t(l.note, lang)}</p>}
                       </li>
                     ))}
                   </ul>
                 </>
-              ),
-          )}
-          <p class="small">
-            <a href={url(routes.latest[lang])}>{t(ui.nav.latest, lang)}</a>
-          </p>
-        </section>
-      )
-    }
-
-    <section id="sources">
-      <h2>{t(ui.sources, lang)}</h2>
-      <SourceList sources={sources} lang={lang} />
-    </section>
+              ))}
+              {related.length > 0 && (
+                <>
+                  {typedGroups.length > 0 && <h3>{t(ui.related, lang)}</h3>}
+                  <ul>
+                    {related.map((c) => (
+                      <li>
+                        <a href={url(nodePath(c.id, lang))}>{t(c.title, lang)}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </section>
+          )
+        }
+        {
+          around.length > 0 && (
+            <section>
+              <h2>{node.depth > 2 ? t(getNode(node.parent!)!.title, lang) : t(ui.sameField, lang)}</h2>
+              <ul>
+                {around.map((c) => (
+                  <li>
+                    <a href={url(nodePath(c.id, lang))}>{t(c.title, lang)}</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+        {
+          isField && shelf && (
+            <section>
+              <h2>{t(ui.sameShelf, lang)}</h2>
+              <ul>
+                {shelf.fields
+                  .filter((f) => f.id !== node.id)
+                  .map((f) => (
+                    <li>
+                      <a href={url(nodePath(f.id, lang))}>{t(f.title, lang)}</a>
+                    </li>
+                  ))}
+              </ul>
+            </section>
+          )
+        }
+        {
+          trips.length > 0 && (
+            <section>
+              <h2>{t(ui.nav.journeys, lang)}</h2>
+              <ul>
+                {trips.map(({ journey, step }) => (
+                  <li>
+                    <a href={url(journeyPath(journey.id, lang)) + `#durak-${step}`}>{t(journey.title, lang)}</a>
+                    <p>{tr ? `${journey.steps.length} duraktan ${step}.` : `Stop ${step} of ${journey.steps.length}`}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+      </aside>
+    </div>
 
     {
-      lit.length > 0 && (
-        <section class="lit" data-pagefind-ignore>
-          <h2>{t(ui.literature, lang)}</h2>
-          <p class="muted small">{t(ui.literatureNote, lang)}</p>
-          <div class="chips">
-            {lit.map((l) => (
-              <a class="chip" href={l.href} rel="noopener">
-                {l.label} ↗
-              </a>
-            ))}
+      papers.length > 0 && (
+        <section class="row">
+          <h2 class="margin">{t(ui.latestInBranch, lang)}</h2>
+          <div class="body narrow">
+            {(
+              [
+                [ui.journalPapers, journalPapers],
+                [ui.turkishPapers, turkishPapers],
+                [ui.preprintPapers, preprints],
+              ] as const
+            ).map(([label, list]) => list.length > 0 && <PaperList label={t(label, lang)} papers={list} lang={lang} />)}
+            <p class="small">
+              <a href={url(routes.latest[lang])}>{tr ? 'Bütün alanların yeni makaleleri' : 'New papers in all fields'}</a>
+            </p>
           </div>
         </section>
       )
     }
 
-    <section class="cite" data-pagefind-ignore>
-      <h2>{t(ui.cite, lang)}</h2>
-      <div class="cite-box">
-        <div class="cite-row">
-          <span class="cite-label">APA</span>
-          <p class="cite-text" id="cite-apa">{apa}</p>
-          <button class="btn copy" type="button" data-copy="cite-apa" data-done={t(ui.copied, lang)}>{t(ui.copy, lang)}</button>
-        </div>
-        <div class="cite-row">
-          <span class="cite-label">BibTeX</span>
-          <pre class="cite-text" id="cite-bib">{bibtex}</pre>
-          <button class="btn copy" type="button" data-copy="cite-bib" data-done={t(ui.copied, lang)}>{t(ui.copy, lang)}</button>
-        </div>
+    <section class="row after">
+      <h2 class="margin">{tr ? 'Bu sayfa' : 'This page'}</h2>
+      <div class="body narrow">
+        <p class="links">
+          <a href={suggestUrl(lang, node.id, title)}>{t(ui.suggest, lang)}</a>
+          {dates && <a href={`${REPO}/commits/HEAD/${node.file}`}>{t(ui.history, lang)}</a>}
+        </p>
+        {
+          dates && (
+            <p class="quiet small">
+              {t(ui.added, lang)}: {human(dates.created)}. {t(ui.lastChanged, lang)}: {human(dates.changed)}.
+            </p>
+          )
+        }
+        <details class="cite">
+          <summary>{t(ui.cite, lang)}</summary>
+          <div class="cite-row">
+            <h3>APA</h3>
+            <p id="cite-apa">{apa}</p>
+            <button class="btn copy" type="button" data-copy="cite-apa" data-done={t(ui.copied, lang)}>{t(ui.copy, lang)}</button>
+          </div>
+          <div class="cite-row">
+            <h3>BibTeX</h3>
+            <pre id="cite-bib">{bibtex}</pre>
+            <button class="btn copy" type="button" data-copy="cite-bib" data-done={t(ui.copied, lang)}>{t(ui.copy, lang)}</button>
+          </div>
+        </details>
+        {
+          lit.length > 0 && (
+            <div class="lit">
+              <p>{t(ui.literatureNote, lang)}</p>
+              <p class="links">
+                {lit.map((l) => (
+                  <a href={l.href} rel="noopener">
+                    {l.label}
+                  </a>
+                ))}
+              </p>
+            </div>
+          )
+        }
       </div>
-      {
-        dates && (
-          <p class="small muted page-dates">
-            {t(ui.added, lang)}: {human(dates.created)} · {t(ui.lastChanged, lang)}: {human(dates.changed)} ·{' '}
-            <a href={`${REPO}/commits/HEAD/${node.file}`}>{t(ui.history, lang)}</a>
-          </p>
-        )
-      }
     </section>
 
-    <p class="suggest" data-pagefind-ignore>
-      <a class="btn" href={suggestUrl(lang, node.id, title)}>✎ {t(ui.suggest, lang)}</a>
-    </p>
+    {
+      (previous || next) && (
+        <nav class="on" aria-label={t(field!.title, lang)}>
+          {previous && (
+            <a href={url(nodePath(previous.id, lang))} rel="prev">
+              <span>{t(ui.previous, lang)}</span>
+              {t(previous.title, lang)}
+            </a>
+          )}
+          {next && (
+            <a class="next" href={url(nodePath(next.id, lang))} rel="next">
+              <span>{t(ui.next, lang)}</span>
+              {t(next.title, lang)}
+            </a>
+          )}
+        </nav>
+      )
+    }
   </main>
 </Base>
 
 <script>
   for (const b of document.querySelectorAll<HTMLButtonElement>('button.copy')) {
+    const label = b.textContent;
     b.addEventListener('click', async () => {
       const el = document.getElementById(b.dataset.copy!);
       if (!el) return;
       try {
         await navigator.clipboard.writeText(el.textContent ?? '');
-        const old = b.textContent;
-        b.textContent = b.dataset.done ?? '✓';
-        setTimeout(() => (b.textContent = old), 1600);
+        b.textContent = b.dataset.done ?? null;
+        setTimeout(() => (b.textContent = label), 1600);
       } catch {
         getSelection()?.selectAllChildren(el);
       }
@@ -511,355 +578,342 @@ const jsonLd = [
 </script>
 
 <style>
-  .cite-box {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-sm);
-    overflow: hidden;
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, calc(var(--margin-col) + var(--gap) + var(--measure))) minmax(0, 15.5rem);
+    justify-content: space-between;
+    column-gap: 48px;
+  }
+  .columns + .row {
+    margin-top: 64px;
+  }
+  .narrow {
+    max-width: var(--measure);
+  }
+
+  /* the title, with the record of the topic in the margin */
+  .head {
+    align-items: start;
+    margin-bottom: 56px;
+  }
+  .head {
+    grid-template-rows: auto 1fr;
+  }
+  .head .body {
+    grid-column: 2;
+  }
+  .whole {
+    white-space: nowrap;
+  }
+  .first {
+    margin: 28px 0 8px;
+    font: 600 1rem/1.4 var(--ui);
+  }
+  .record {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    display: grid;
+    gap: 12px;
+    margin: 8px 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+  .record dt {
+    color: var(--ink-3);
+    font-size: 0.875rem;
+  }
+  .record dd {
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+  .record .place {
+    padding: 12px;
+  }
+  .record .place dt {
+    color: var(--on-cloth-2);
+  }
+  .record .place dd {
+    font: 400 1.25rem/1.25 var(--read);
+  }
+  .record .place a {
+    text-decoration-color: transparent;
+  }
+  .record .place a:hover {
+    text-decoration-color: currentColor;
+  }
+  .record .place a:focus-visible {
+    outline-color: var(--on-cloth);
+  }
+
+  .lead {
+    font: 400 1.375rem/1.55 var(--read);
+  }
+  .text {
+    font: 400 1.1875rem/1.6 var(--read);
+  }
+  .lead :global(p + p),
+  .text :global(p + p) {
+    margin-top: 0.8em;
+  }
+  .fork {
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+    margin-top: 20px;
+    padding: 16px 20px;
+    border: 1px solid var(--rule-2);
+    background: var(--sheet);
+  }
+  .fork a {
+    font-weight: 600;
+  }
+  .contents {
+    margin-top: 24px;
+    font-size: 0.9375rem;
+  }
+  .contents ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+
+  .claims {
+    display: grid;
+    gap: 12px;
+  }
+  .claims li + li {
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* both sides look the same on purpose: neither a colour nor a size favours one */
+  .evidence {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    margin-top: 16px;
+  }
+  .evidence h3 {
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .ev {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+    font: 400 1.0625rem/1.5 var(--read);
+  }
+  .kind {
+    margin-bottom: 2px;
+    color: var(--ink-3);
+    font: 400 0.875rem/1.4 var(--ui);
+  }
+  .none {
+    padding: 12px 0;
+    color: var(--ink-3);
+    font-size: 0.9375rem;
+  }
+
+  .pairs {
+    margin: 0;
+  }
+  p + .pairs {
+    margin-top: 12px;
+  }
+  .pairs > div {
+    padding: 12px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .pairs > div:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .pairs dt {
+    font-weight: 600;
+  }
+  .pairs dd {
+    margin: 2px 0 0;
+    font: 400 1.125rem/1.5 var(--read);
+  }
+
+  aside {
+    display: grid;
+    gap: 32px;
+    align-content: start;
+    padding-top: 8px;
+  }
+  aside h2 {
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+    font: 600 1rem/1.4 var(--ui);
+  }
+  aside h3 {
+    margin-top: 12px;
+    color: var(--ink-3);
+    font-weight: 400;
+    font-size: 0.875rem;
+  }
+  aside li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  aside li a {
+    font: 400 1.125rem/1.3 var(--read);
+    text-decoration-color: transparent;
+  }
+  aside li a:hover {
+    text-decoration-color: currentColor;
+  }
+  aside li p {
+    margin-top: 4px;
+    color: var(--ink-2);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .after .body {
+    display: grid;
+    gap: 16px;
+  }
+  .cite summary {
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--rule-2);
+    text-underline-offset: 0.2em;
   }
   .cite-row {
     display: grid;
-    grid-template-columns: 72px 1fr auto;
-    gap: 12px;
+    grid-template-columns: 5rem minmax(0, 1fr) auto;
+    gap: 16px;
     align-items: start;
-    padding: 14px 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.9375rem;
   }
-  .cite-row + .cite-row {
-    border-top: 1px solid var(--border);
+  .cite-row p {
+    overflow-wrap: anywhere;
   }
-  .cite-label {
-    font-size: 0.78rem;
-    font-weight: 500;
-    letter-spacing: 0;
-    text-transform: none;
-    color: var(--text-3);
-    padding-top: 3px;
-  }
-  .cite-text {
+  pre {
     margin: 0;
-    font-size: 0.88rem;
-    color: var(--text-2);
-    line-height: 1.55;
-    word-break: break-word;
-  }
-  pre.cite-text {
-    font-family: var(--mono);
-    font-size: 0.8rem;
+    font: 0.8125rem/1.5 var(--mono);
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
-  .page-dates {
-    margin-top: 12px;
+  .lit {
+    color: var(--ink-2);
   }
-  @media (max-width: 560px) {
-    .cite-row {
-      grid-template-columns: 1fr auto;
+  .lit .links {
+    margin-top: 4px;
+  }
+
+  .on {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: 64px;
+    border: 1px solid var(--rule);
+    background: var(--rule);
+  }
+  .on a {
+    padding: 20px;
+    background: var(--sheet);
+    font: 400 1.25rem/1.3 var(--read);
+    text-decoration: none;
+  }
+  .on a:hover {
+    background: var(--hover);
+  }
+  .on a:only-child {
+    grid-column: 1 / -1;
+  }
+  .on span {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--ink-3);
+    font: 400 0.875rem/1.4 var(--ui);
+  }
+  .on .next {
+    text-align: right;
+  }
+
+  /* no room beside the text: the neighbours follow it, in two columns */
+  @media (max-width: 1179px) {
+    .columns {
+      grid-template-columns: minmax(0, 1fr);
     }
-    .cite-label {
+    article .body {
+      max-width: var(--measure);
+    }
+    aside {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 40px;
+      margin-top: 64px;
+    }
+  }
+  @media (max-width: 759px) {
+    .head {
+      row-gap: 20px;
+      margin-bottom: 32px;
+    }
+    .head .body {
+      grid-column: 1;
+    }
+    .head {
+      grid-template-rows: none;
+    }
+    .record {
+      grid-row: 2;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin: 0;
+    }
+    .record .people {
       grid-column: 1 / -1;
     }
-  }
-  .node {
-    padding-top: 28px;
-  }
-  .crumbs {
-    color: var(--text-3);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    font-size: 0.85rem;
-  }
-  .crumbs a {
-    color: var(--text-2);
-    text-decoration: none;
-  }
-  .crumbs a:hover {
-    color: var(--text);
-    text-decoration: underline;
-  }
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 18px 0 6px;
-  }
-  a.chip {
-    text-decoration: none;
-    transition: border-color 0.15s;
-  }
-  a.chip:hover {
-    border-color: var(--border-strong);
-    color: var(--text);
-  }
-  h1 {
-    margin-bottom: 0.25em;
-  }
-  .people a {
-    color: inherit;
-    text-decoration: none;
-    border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent);
-  }
-  .people a:hover {
-    color: var(--accent-ink);
-    border-bottom-color: currentColor;
-  }
-  .compare-link {
-    font-weight: 600;
-    color: var(--fork);
-    white-space: nowrap;
-  }
-  .chip.journey {
-    border-style: dashed;
-  }
-  .people {
-    margin: 0 0 18px;
-    font-family: var(--font);
-    font-style: normal;
-    font-size: 0.96rem;
-    color: var(--text-2);
-  }
-  .note {
-    color: var(--text-3);
-    margin: 10px 0 26px;
-  }
-  .fork-box {
-    border: 1px solid color-mix(in srgb, var(--fork) 30%, var(--border));
-    border-left: 3px solid var(--fork);
-    background: color-mix(in srgb, var(--fork) 6%, var(--card));
-    padding: 12px 16px;
-    border-radius: 4px var(--radius-sm) var(--radius-sm) 4px;
-    font-size: 0.93rem;
-    color: var(--text-2);
-    margin: 0 0 24px;
-  }
-  .fork-box strong {
-    color: var(--fork);
-  }
-  .levels {
-    display: grid;
-    gap: 22px;
-    margin-top: 8px;
-  }
-  .level h2 {
-    font-family: var(--font);
-    font-size: 0.875rem;
-    font-weight: 500;
-    text-transform: none;
-    letter-spacing: 0;
-    color: var(--text-3);
-    margin: 0 0 8px;
-  }
-  .level p {
-    margin: 0;
-  }
-  .level:not(.expert) p {
-    font-size: 1.14rem;
-    line-height: 1.75;
-  }
-  .level:not(.expert) p + p {
-    margin-top: 0.9em;
-  }
-  .level.expert {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px 20px;
-    box-shadow: var(--shadow-sm);
-  }
-  .level.expert p {
-    font-size: 0.97rem;
-    line-height: 1.7;
-    color: var(--text-2);
-  }
-  table.datings {
-    border-collapse: separate;
-    border-spacing: 0;
-    width: 100%;
-    font-size: 0.95rem;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: var(--shadow-sm);
-  }
-  table.datings th,
-  table.datings td {
-    text-align: left;
-    vertical-align: top;
-    padding: 12px 16px;
-  }
-  table.datings tr + tr th,
-  table.datings tr + tr td {
-    border-top: 1px solid var(--border);
-  }
-  table.datings th {
-    width: 34%;
-    font-weight: 600;
-    background: var(--surface-2);
-  }
-  .claims {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    gap: 10px;
-  }
-  .claims li {
-    position: relative;
-    padding-left: 22px;
-  }
-  .claims li::before {
-    content: '';
-    position: absolute;
-    left: 3px;
-    top: 0.62em;
-    width: 7px;
-    height: 7px;
-    border-radius: 2px;
-    transform: rotate(45deg);
-    background: var(--bark);
-    opacity: 0.7;
-  }
-  .evidence {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-  .evidence.single {
-    grid-template-columns: 1fr;
-  }
-  .col {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-left: 2px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px 18px 6px;
-    box-shadow: var(--shadow-sm);
-    position: relative;
-    overflow: hidden;
-  }
-  .col.for {
-    border-left-color: var(--for);
-  }
-  .col.against {
-    border-left-color: var(--against);
-  }
-  .evidence h3 {
-    margin: 2px 0 12px;
-    font-size: 0.875rem;
-    font-weight: 500;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-  .col.for h3 {
-    color: var(--for);
-  }
-  .col.against h3 {
-    color: var(--against);
-  }
-  .ev {
-    padding: 0 0 12px;
-    margin-bottom: 12px;
-    border-bottom: 1px solid var(--border);
-  }
-  .ev:last-child {
-    border-bottom: 0;
-    margin-bottom: 0;
-  }
-  .ev p {
-    margin: 4px 0 0;
-    font-size: 0.95rem;
-    line-height: 1.6;
-  }
-  .kind {
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 500;
-    text-transform: none;
-    letter-spacing: 0;
-    color: var(--text-3);
-    background: var(--surface-2);
-    border-radius: 999px;
-    padding: 1px 8px;
-  }
-  .positions {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 12px;
-    margin: 0;
-  }
-  .positions div {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 14px 16px;
-    box-shadow: var(--shadow-sm);
-  }
-  .positions dt {
-    font-weight: 650;
-    font-size: 0.95rem;
-  }
-  .positions dd {
-    margin: 6px 0 0;
-    color: var(--text-2);
-    font-size: 0.93rem;
-    line-height: 1.6;
-  }
-  .conn {
-    display: grid;
-    gap: 4px;
-  }
-  .conn h3 {
-    font-size: 0.85rem;
-    font-weight: 500;
-    text-transform: none;
-    letter-spacing: 0;
-    color: var(--text-3);
-    margin: 12px 0 8px;
-  }
-  .rel-notes {
-    list-style: none;
-    padding: 0;
-    margin: 6px 0 0;
-    color: var(--text-2);
-    max-width: 68ch;
-  }
-  .rel-notes strong {
-    font-weight: 600;
-  }
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .papers {
-    padding-left: 1.1em;
-  }
-  .papers li {
-    margin-bottom: 8px;
-  }
-  .papers li::marker {
-    color: var(--text-3);
-  }
-  .lit .chip {
-    text-decoration: none;
-    color: var(--text);
-  }
-  .lit .chip:hover {
-    border-color: var(--accent);
-  }
-  .suggest {
-    margin-top: 36px;
-  }
-  @media (max-width: 640px) {
+    .people dd {
+      display: inline-block;
+      margin-right: 16px;
+    }
+    .first {
+      margin-top: 8px;
+      font-size: 1.125rem;
+    }
+    .record .place {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 8px 12px;
+    }
+    .lead {
+      font-size: 1.25rem;
+      line-height: 1.5;
+    }
+    .text {
+      font-size: 1.125rem;
+    }
+    .contents li {
+      padding: 4px 0;
+    }
     .evidence {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
     }
-    table.datings th {
-      width: 40%;
+    aside {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 48px;
     }
-    .level:not(.expert) p {
-      font-size: 1.06rem;
+    .cite-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px 12px;
+    }
+    .cite-row h3 {
+      grid-column: 1 / -1;
+    }
+    .on {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 48px;
+    }
+    .on .next {
+      text-align: left;
     }
   }
 </style>

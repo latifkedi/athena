@@ -4,71 +4,32 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
-import { allNodes, ancestors, type Lang } from '../../../lib/data';
+import { allNodes, fields, shelfOf, shelves, topicCount, topLevel, type Lang } from '../../../lib/data';
 import { t, typeLabels, formatDate, ui } from '../../../lib/i18n';
 
 const require = createRequire(import.meta.url);
 const font = (pkg: string, file: string) => readFileSync(require.resolve(`${pkg}/files/${file}`));
-const fonts = [
-  { name: 'Inter', weight: 400 as const, data: font('@fontsource/inter', 'inter-latin-400-normal.woff') },
-  { name: 'Inter Ext', weight: 400 as const, data: font('@fontsource/inter', 'inter-latin-ext-400-normal.woff') },
-  { name: 'Inter', weight: 600 as const, data: font('@fontsource/inter', 'inter-latin-600-normal.woff') },
-  { name: 'Inter Ext', weight: 600 as const, data: font('@fontsource/inter', 'inter-latin-ext-600-normal.woff') },
-  { name: 'Fraunces', weight: 600 as const, data: font('@fontsource/fraunces', 'fraunces-latin-600-normal.woff') },
-  { name: 'Fraunces Ext', weight: 600 as const, data: font('@fontsource/fraunces', 'fraunces-latin-ext-600-normal.woff') },
-];
-
+const gentium = (file: string) => font('@fontsource/gentium-book-plus', `gentium-book-plus-${file}.woff`);
+const atkinson = (file: string) => font('@fontsource/atkinson-hyperlegible-next', `atkinson-hyperlegible-next-${file}.woff`);
 // the latin-ext files carry ş, ğ, ı, İ and friends; they are listed as fallbacks
-const SANS = 'Inter, "Inter Ext"';
-const SERIF = 'Fraunces, "Fraunces Ext"';
+const fonts = [
+  { name: 'Gentium', weight: 400 as const, data: gentium('latin-400-normal') },
+  { name: 'Gentium Ext', weight: 400 as const, data: gentium('latin-ext-400-normal') },
+  { name: 'Atkinson', weight: 400 as const, data: atkinson('latin-400-normal') },
+  { name: 'Atkinson Ext', weight: 400 as const, data: atkinson('latin-ext-400-normal') },
+];
+const READ = 'Gentium, "Gentium Ext"';
+const UI = 'Atkinson, "Atkinson Ext"';
 
-const C = {
-  paper: '#F7F4EC',
-  ink: '#1A1916',
-  ink2: '#524E46',
-  ink3: '#7D776C',
-  border: '#E0DAD0',
-  canopy: '#1B7F5A',
-  roots: '#C25124',
-  bark: '#6E6157',
-};
+// the light palette of src/styles/global.css
+const C = { paper: '#f6f6f3', ink: '#1c1d1f', ink2: '#474b50', ink3: '#62676c', onCloth: '#ffffff' };
+const CLOTH: Record<string, string> = { doga: '#4e5726', teknik: '#1d4f5a', insan: '#6b4a1f', dusunce: '#6e2436' };
+const cloth = (shelf?: string): string => CLOTH[shelf ?? ''] ?? '#4a4d50';
 
 type El = { type: string; props: Record<string, unknown> };
 const h = (type: string, style: Record<string, unknown>, ...children: unknown[]): El => ({
   type,
   props: { style, children: children.length === 1 ? children[0] : children },
-});
-
-const mark = (size: number): El => ({
-  type: 'svg',
-  props: {
-    width: size,
-    height: size,
-    viewBox: '0 0 32 32',
-    children: [
-      {
-        type: 'path',
-        props: {
-          d: 'M16 17.5c-.9-3.6-3.1-6.2-6.6-7.5M16 17.5c.9-3.6 3.1-6.2 6.6-7.5M16 17.5V4.5M16 11c-1.6-1.9-3.6-3-5.8-3.3M16 11c1.6-1.9 3.6-3 5.8-3.3',
-          fill: 'none',
-          stroke: C.canopy,
-          strokeWidth: 2.2,
-          strokeLinecap: 'round',
-        },
-      },
-      {
-        type: 'path',
-        props: {
-          d: 'M16 17.5v3.2M16 20.7c-1.2 2.5-3.3 4.2-6 5M16 20.7c1.2 2.5 3.3 4.2 6 5M16 20.7v7',
-          fill: 'none',
-          stroke: C.roots,
-          strokeWidth: 2,
-          strokeLinecap: 'round',
-        },
-      },
-      { type: 'path', props: { d: 'M5 19h22', stroke: C.bark, strokeWidth: 1.4, strokeLinecap: 'round' } },
-    ],
-  },
 });
 
 /** Normalize non-Latin-Ext glyphs (Greek, transliteration dots, minus) so Satori never drops/garbles glyphs. */
@@ -87,47 +48,46 @@ const clip = (s: string, n: number) => {
   return clean.length > n ? clean.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : clean;
 };
 
-function card(o: { title: string; kicker: string; text: string; accent: string; footer: string }): El {
-  const size = o.title.length > 54 ? 58 : o.title.length > 34 ? 70 : 84;
+/** The sign of the shelf on the left, the topic on the right. */
+function card(o: { title: string; text: string; meta: string; signs: { color: string; name: string }[] }): El {
+  const size = o.title.length > 54 ? 58 : o.title.length > 34 ? 68 : 82;
   return h(
     'div',
-    {
-      boxSizing: 'border-box', // satori counts padding outside the width unless told otherwise
-      width: 1200,
-      height: 630,
-      display: 'flex',
-      flexDirection: 'column',
-      background: C.paper,
-      padding: '64px 72px',
-      fontFamily: SANS,
-      color: C.ink,
-      borderTop: `14px solid ${o.accent}`,
-    },
+    { width: 1200, height: 630, display: 'flex', background: C.paper, color: C.ink },
     h(
       'div',
-      { display: 'flex', alignItems: 'center', gap: 14 },
-      mark(44),
-      h('div', { fontFamily: SERIF, fontWeight: 600, fontSize: 36 }, 'Athena'),
-      h('div', { marginLeft: 'auto', fontSize: 24, color: o.accent, fontWeight: 600 }, safeOgText(o.kicker)),
+      { width: 320, height: 630, display: 'flex', flexDirection: 'column' },
+      ...o.signs.map((s) =>
+        h(
+          'div',
+          {
+            boxSizing: 'border-box', // satori counts padding outside the width unless told otherwise
+            flexGrow: 1,
+            flexBasis: 0,
+            width: 320,
+            display: 'flex',
+            padding: o.signs.length > 1 ? '26px 32px' : '56px 36px',
+            background: s.color,
+            color: C.onCloth,
+            fontFamily: READ,
+            fontSize: o.signs.length > 1 ? 32 : 44,
+            lineHeight: 1.15,
+          },
+          safeOgText(s.name),
+        ),
+      ),
     ),
     h(
       'div',
-      {
-        display: 'flex',
-        marginTop: 54,
-        fontFamily: SERIF,
-        fontWeight: 600,
-        fontSize: size,
-        lineHeight: 1.08,
-        letterSpacing: -1,
-      },
-      safeOgText(o.title),
-    ),
-    h('div', { display: 'flex', marginTop: 26, fontSize: 28, lineHeight: 1.45, color: C.ink2 }, safeOgText(o.text)),
-    h(
-      'div',
-      { display: 'flex', marginTop: 'auto', fontSize: 22, color: C.ink3, borderTop: `1px solid ${C.border}`, paddingTop: 20 },
-      safeOgText(o.footer),
+      { boxSizing: 'border-box', width: 880, height: 630, display: 'flex', flexDirection: 'column', padding: '52px 64px 48px 56px' },
+      h('div', { display: 'flex', fontFamily: READ, fontSize: size, lineHeight: 1.08, letterSpacing: -1, textWrap: 'balance' }, safeOgText(o.title)),
+      h('div', { display: 'flex', marginTop: 24, fontFamily: UI, fontSize: 28, lineHeight: 1.4, color: C.ink2 }, safeOgText(o.text)),
+      h(
+        'div',
+        { display: 'flex', marginTop: 'auto', alignItems: 'flex-end', justifyContent: 'space-between' },
+        h('div', { display: 'flex', fontFamily: READ, fontSize: 44, lineHeight: 1 }, 'Athena'),
+        h('div', { display: 'flex', fontFamily: UI, fontSize: 24, color: C.ink3 }, safeOgText(o.meta)),
+      ),
     ),
   );
 }
@@ -149,28 +109,30 @@ export function getStaticPaths() {
 
 export const GET: APIRoute = async ({ params }) => {
   const lang = params.lang as Lang;
-  const footer = 'latifkedi.github.io/athena';
   let el: El;
   if (params.id === 'athena') {
     el = card({
-      title: lang === 'tr' ? 'İnsanlığın bilgi ağacı' : 'The tree of human knowledge',
-      kicker: lang === 'tr' ? 'İddialar · kanıtlar · kaynaklar' : 'Claims · evidence · sources',
-      text: clip(t(ui.principle, lang), 190),
-      accent: C.canopy,
-      footer,
+      title:
+        lang === 'tr'
+          ? `${fields.length} alanda ${topicCount} konu, her iddia kaynağıyla`
+          : `${topicCount} topics in ${fields.length} fields, every claim with its source`,
+      text:
+        lang === 'tr'
+          ? 'Destekleyen ve karşı çıkan kanıtlar yan yana durur. Athena hüküm vermez, kararı siz verirsiniz.'
+          : 'Supporting and challenging evidence stand side by side. Athena gives no verdict; you decide.',
+      meta: 'latifkedi.github.io/athena',
+      signs: shelves.map((s) => ({ color: cloth(s.id), name: t(s.title, lang) })),
     });
   } else {
     const n = allNodes.find((x) => x.id === params.id)!;
-    const chain = ancestors(n.id)
-      .filter((a) => a.depth >= 1)
-      .map((a) => t(a.title, lang));
-    const bits = [t(typeLabels[n.type], lang), n.date ? formatDate(n.date, lang) : ''].filter(Boolean);
+    const shelf = shelfOf(n.id);
+    const title = t(n.title, lang);
     el = card({
-      title: t(n.title, lang),
-      kicker: bits.join(' · '),
-      text: clip(t(n.summary, lang), 200),
-      accent: n.side === 'roots' ? C.roots : C.canopy,
-      footer: [footer, ...chain].join('  ›  '),
+      title,
+      // a long title takes the room of the text
+      text: clip(t(n.summary, lang), title.length > 54 ? 120 : 190),
+      meta: [t(typeLabels[n.type], lang), n.date ? formatDate(n.date, lang) : ''].filter(Boolean).join(', '),
+      signs: [{ color: cloth(shelf?.id), name: t(n.depth > 1 ? topLevel(n.id)!.title : (shelf?.title ?? n.title), lang) }],
     });
   }
   return new Response(await png(el), { headers: { 'Content-Type': 'image/png' } });

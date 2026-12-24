@@ -17,7 +17,7 @@ export default defineConfig({
   outputDir: 'test-results',
   use: {
     baseURL: `${server}/`,
-    contextOptions: { reducedMotion: 'reduce' }, // the tree is drawn at once instead of growing
+    contextOptions: { reducedMotion: 'reduce' },
     launchOptions: { executablePath: process.env.CHROMIUM_PATH || undefined },
     screenshot: 'only-on-failure',
   },

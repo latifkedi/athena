@@ -8,10 +8,12 @@ export const routes = /** @type {const} */ ({
   dashboard: { tr: '/pano/', en: '/en/dashboard/' },
   latest: { tr: '/yeni/', en: '/en/latest/' },
   method: { tr: '/yontem/', en: '/en/method/' },
-  search: { tr: '/ara/', en: '/en/search/' },
   journeys: { tr: '/yolculuklar/', en: '/en/journeys/' },
   people: { tr: '/kisiler/', en: '/en/people/' },
 });
+
+/** Former pages that only lead on to another one: kept out of the site map. */
+export const moved = ['/ara/', '/en/search/'];
 
 /** Pages made from an id: the part before the id. */
 export const prefixes = /** @type {const} */ ({

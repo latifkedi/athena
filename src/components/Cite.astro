@@ -1,30 +1,42 @@
 ---
+// The numbers after a statement that lead to its sources; pointing at one names the source.
+import type { Source } from '../lib/data';
+
 interface Props {
   keys?: string[];
   index: Record<string, number>;
+  sources: Source[];
 }
-const { keys = [], index } = Astro.props;
-const valid = keys.filter((k) => index[k] !== undefined);
+const { keys = [], index, sources } = Astro.props;
+const cited = keys.filter((k) => index[k] !== undefined).map((k) => ({ n: index[k], s: sources[index[k] - 1] }));
+const name = (s: Source) => [s.authors, s.year !== undefined ? `(${s.year})` : '', s.title].filter(Boolean).join(' ');
 ---
 
 {
-  valid.length > 0 && (
-    <sup class="cite">
-      {valid.map((k) => (
-        <a href={`#src-${k.replace('@', '_')}`}>[{index[k]}]</a>
+  cited.length > 0 && (
+    <span class="cite" data-pagefind-ignore>
+      {cited.map(({ n, s }) => (
+        <a href={`#src-${s.key.replace('@', '_')}`} title={name(s)}>
+          [{n}]
+        </a>
       ))}
-    </sup>
+    </span>
   )
 }
 
 <style>
   .cite {
-    font-size: 0.72em;
-    margin-left: 2px;
+    margin-left: 0.15em;
+    font: 500 0.8125rem/1 var(--ui);
     white-space: nowrap;
   }
   .cite a {
+    padding: 4px 1px;
+    color: var(--ink-2);
     text-decoration: none;
-    margin-left: 1px;
+  }
+  .cite a:hover {
+    color: var(--ink);
+    text-decoration: underline;
   }
 </style>

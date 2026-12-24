@@ -12,7 +12,7 @@ for (const f of readdirSync(DIST, { recursive: true })) {
   const path = f.replaceAll('\\', '/');
   if (!path.endsWith('.html') || /^(en|pagefind)\//.test(path)) continue;
   const html = readFileSync(join(DIST, f), 'utf8');
-  const main = html.match(/<main[^>]*data-pagefind-body[^>]*>([\s\S]*)<\/main>/)?.[1];
+  const main = html.match(/<(main|article)[^>]*data-pagefind-body[^>]*>([\s\S]*)<\/\1>/)?.[2];
   if (!main) continue;
   texts.push(
     main

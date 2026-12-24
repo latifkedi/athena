@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import type { Lang } from '../lib/data';
 import { allPeople, nameLang } from '../lib/people';
 import { ui, t, url, personPath } from '../lib/i18n';
-import { fold } from '../lib/norm';
+import { loose } from '../lib/find';
+import { initial } from '../lib/norm';
 
 interface Props {
   lang: Lang;
@@ -12,83 +13,77 @@ const { lang } = Astro.props;
 
 const name = (p: (typeof allPeople)[number]) => t(p.name, lang);
 const sorted = [...allPeople].sort((a, b) => name(a).localeCompare(name(b), lang));
-// group by first letter; Turkish keeps Ç, Ö, Ş, Ü, İ as letters of their own
-const letterOf = (s: string) => {
-  const c = s.replace(/^(al-|el-|an-|en-|ar-|er-|as-|es-|at-|et-)/i, '').charAt(0);
-  const up = c.toLocaleUpperCase(lang);
-  return lang === 'tr' ? up : up.normalize('NFD').replace(/[̀-ͯ]/g, '');
-};
 const groups = new Map<string, typeof sorted>();
 for (const p of sorted) {
-  const l = letterOf(name(p));
+  const l = initial(name(p), lang);
   if (!groups.has(l)) groups.set(l, []);
   groups.get(l)!.push(p);
 }
 const letters = [...groups.keys()].sort((a, b) => a.localeCompare(b, lang));
-const most = [...allPeople].sort((a, b) => b.nodes.length - a.nodes.length).filter((p) => p.nodes.length > 1);
+const most = [...allPeople].sort((a, b) => b.nodes.length - a.nodes.length).filter((p) => p.nodes.length > 2);
 ---
 
 <Base lang={lang} title={t(ui.nav.people, lang)} route="people">
-  <main class="wrap" id="main-content">
+  <main class="page" id="main-content">
     <h1>{t(ui.nav.people, lang)}</h1>
-    <p class="muted lead">{t(ui.peopleIntro, lang)}</p>
+    <p class="intro">{t(ui.peopleIntro, lang)}</p>
 
     {
       most.length > 0 && (
-        <div class="most">
+        <p class="links most">
+          <span>{lang === 'tr' ? 'En çok konuda anılanlar:' : 'Named in most topics:'}</span>
           {most.map((p) => (
-            <a class="chip" href={url(personPath(p.slug, lang))} lang={nameLang(p, lang)}>
-              {name(p)} <span class="n">{p.nodes.length}</span>
-            </a>
+            <span>
+              <a href={url(personPath(p.slug, lang))} lang={nameLang(p, lang)}>
+                {name(p)}
+              </a>{' '}
+              <span class="num quiet">{p.nodes.length}</span>
+            </span>
           ))}
-        </div>
+        </p>
       )
     }
 
     <div class="tools">
-      <label class="visually-hidden" for="people-filter">{t(ui.filterPlaceholder, lang)}</label>
-      <input
-        id="people-filter"
-        type="search"
-        placeholder={lang === 'tr' ? 'İsimlerde ara…' : 'Filter names…'}
-        autocomplete="off"
-      />
-      <nav class="letters small" aria-label={lang === 'tr' ? 'Harfler' : 'Letters'}>
+      <label class="field" for="people-filter" id="people-filter-label" hidden>
+        {lang === 'tr' ? 'İsimlerde ara' : 'Search the names'}
+        <input id="people-filter" type="search" autocomplete="off" spellcheck="false" />
+      </label>
+      <nav class="letters" aria-label={lang === 'tr' ? 'Harfler' : 'Letters'}>
         {letters.map((l) => <a href={`#harf-${encodeURIComponent(l)}`}>{l}</a>)}
       </nav>
     </div>
+    <p id="people-empty" class="empty" role="status" hidden>{lang === 'tr' ? 'Bu yazılışla kayıtlı bir isim yok.' : 'No name is recorded with this spelling.'}</p>
 
-    <div class="index">
-      {
-        letters.map((l) => (
-          <section class="letter" id={`harf-${encodeURIComponent(l)}`}>
-            <h2>{l}</h2>
-            <ul>
-              {groups.get(l)!.map((p) => (
-                <li data-name={fold(`${p.name.tr} ${p.name.en}`, lang)}>
-                  <a href={url(personPath(p.slug, lang))} lang={nameLang(p, lang)}>{name(p)}</a>
-                  <span class="muted small">
-                    {' '}
-                    {p.nodes.length}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))
-      }
-    </div>
-    <p id="people-empty" class="muted" hidden>—</p>
+    {
+      letters.map((l) => (
+        <section class="row letter" id={`harf-${encodeURIComponent(l)}`}>
+          <h2>{l}</h2>
+          <ul class="body">
+            {groups.get(l)!.map((p) => (
+              <li data-name={loose(`${p.name.tr} ${p.name.en}`, lang)}>
+                <a href={url(personPath(p.slug, lang))} lang={nameLang(p, lang)}>
+                  {name(p)}
+                </a>
+                {p.nodes.length > 1 && <span class="num quiet"> {p.nodes.length}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
   </main>
 </Base>
 
 <script>
-  import { fold } from '../lib/norm';
+  import { loose } from '../lib/find';
+import { initial } from '../lib/norm';
   const input = document.getElementById('people-filter') as HTMLInputElement | null;
   const empty = document.getElementById('people-empty')!;
   const lang = document.documentElement.lang || 'tr';
+  document.getElementById('people-filter-label')!.hidden = false; // of no use without this script
   input?.addEventListener('input', () => {
-    const q = fold(input.value.trim(), lang);
+    const q = loose(input.value, lang);
     let any = false;
     document.querySelectorAll<HTMLElement>('.letter').forEach((sec) => {
       let shown = 0;
@@ -105,82 +100,74 @@ const most = [...allPeople].sort((a, b) => b.nodes.length - a.nodes.length).filt
 </script>
 
 <style>
-  .lead {
-    max-width: 68ch;
-  }
   .most {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 20px 0 8px;
-  }
-  .most .chip {
-    text-decoration: none;
-    color: var(--text);
-  }
-  .most .n {
-    color: var(--text-3);
-    font-size: 0.8em;
-    margin-left: 2px;
+    max-width: 52rem;
+    margin-top: 24px;
   }
   .tools {
-    position: sticky;
-    top: var(--header-h, 61px);
-    z-index: 2;
-    background: var(--surface);
-    padding: 14px 0 10px;
-    margin-top: 12px;
-    border-bottom: 1px solid var(--border);
-  }
-  .tools input {
-    width: 100%;
-    max-width: 420px;
+    display: grid;
+    grid-template-columns: 20rem minmax(0, 1fr);
+    gap: 16px 32px;
+    align-items: end;
+    margin-top: 32px;
   }
   .letters {
     display: flex;
     flex-wrap: wrap;
-    gap: 2px 8px;
-    margin-top: 10px;
+    grid-column: -2;
   }
   .letters a {
-    color: var(--text-2);
+    min-width: 32px;
+    padding: 8px 6px;
+    text-align: center;
     text-decoration: none;
-    font-weight: 600;
+    font-weight: 500;
   }
   .letters a:hover {
-    color: var(--accent-ink);
+    background: var(--hover);
   }
-  .index {
-    columns: 3 240px;
-    column-gap: 36px;
-    margin-top: 12px;
+  .empty {
+    margin-top: 32px;
   }
   .letter {
-    break-inside: avoid;
-    padding-top: 6px;
+    margin-top: 0;
+    padding: 24px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .tools ~ .letter:first-of-type {
+    margin-top: 32px;
+  }
+  .letter + .letter {
+    margin-top: 0;
   }
   .letter h2 {
-    font-size: 1.4rem;
-    margin: 14px 0 4px;
-    color: var(--canopy);
+    font-size: 2rem;
+    line-height: 1;
   }
   .letter ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+    columns: 3 14rem;
+    column-gap: 32px;
   }
   .letter li {
-    padding: 2px 0;
+    break-inside: avoid;
+    padding: 4px 0;
   }
-  .letter a {
-    color: var(--text);
-    text-decoration: none;
+  .letter li a {
+    font: 400 1.125rem/1.35 var(--read);
+    text-decoration-color: transparent;
   }
-  .letter a:hover {
-    color: var(--accent-ink);
-    text-decoration: underline;
+  .letter li a:hover {
+    text-decoration-color: currentColor;
   }
-  [hidden] {
-    display: none !important;
+  @media (max-width: 759px) {
+    .tools {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .letters {
+      grid-column: 1;
+    }
+    .letters a {
+      min-width: 36px;
+    }
   }
 </style>

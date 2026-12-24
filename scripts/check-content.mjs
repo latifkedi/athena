@@ -185,28 +185,23 @@ for (const n of nodes.values()) {
   }
 }
 
-// tree groups: every top-level node sits in exactly one group on its own side
-const treeFile = join(ROOT, 'content/tree.yaml');
-if (existsSync(treeFile)) {
-  const t = yaml.load(readFileSync(treeFile, 'utf8')) ?? {};
+// shelves: every top-level node (a field) stands on exactly one shelf
+const shelfFile = join(ROOT, 'content/shelves.yaml');
+if (existsSync(shelfFile)) {
   const center = [...nodes.values()].find((n) => n.parent == null);
-  const top = [...nodes.values()].filter((n) => center && n.parent === center.id);
-  const placedIn = new Map();
-  for (const side of ['canopy', 'roots']) {
-    for (const g of t[side] ?? []) {
-      if (!g.id) err('tree.yaml', `a ${side} group has no id`);
-      l10n('tree.yaml', `${side}.${g.id}.title`, g.title);
-      for (const id of g.fields ?? []) {
-        const n = nodes.get(id);
-        if (!n) err('tree.yaml', `${g.id}: node "${id}" does not exist`);
-        else if (n.parent !== center?.id) err('tree.yaml', `${g.id}: "${id}" is not a top-level node`);
-        else if (n.side !== side) err('tree.yaml', `${g.id}: "${id}" is on the ${n.side} side, not ${side}`);
-        if (placedIn.has(id)) err('tree.yaml', `"${id}" is in both ${placedIn.get(id)} and ${g.id}`);
-        placedIn.set(id, g.id);
-      }
+  const placedOn = new Map();
+  for (const s of yaml.load(readFileSync(shelfFile, 'utf8')) ?? []) {
+    if (!s.id) err('shelves.yaml', 'a shelf has no id');
+    l10n('shelves.yaml', `${s.id}.title`, s.title);
+    for (const id of s.fields ?? []) {
+      if (!nodes.has(id)) err('shelves.yaml', `${s.id}: node "${id}" does not exist`);
+      else if (nodes.get(id).parent !== center?.id) err('shelves.yaml', `${s.id}: "${id}" is not a top-level node`);
+      if (placedOn.has(id)) err('shelves.yaml', `"${id}" is on both ${placedOn.get(id)} and ${s.id}`);
+      placedOn.set(id, s.id);
     }
   }
-  for (const n of top) if (!placedIn.has(n.id)) warn('tree.yaml', `"${n.id}" is in no group (drawn in an extra group)`);
+  for (const n of nodes.values())
+    if (center && n.parent === center.id && !placedOn.has(n.id)) warn('shelves.yaml', `"${n.id}" is on no shelf (shown on an extra one)`);
 }
 
 // journeys: every step points to an existing node

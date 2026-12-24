@@ -6,7 +6,30 @@ export function fold(s: string, lang: string): string {
     .toLocaleLowerCase(lang)
     .normalize('NFD')
     .replace(/[\u0300-\u036F\u02BE\u02BF\u2018\u2019']/g, '')
-    .replace(/ı/g, 'i');
+    .replace(/[ıłøđ]/g, (c) => ({ ı: 'i', ł: 'l', ø: 'o', đ: 'd' })[c]!); // letters without a decomposition
+}
+
+/**
+ * Whether a text really has the words of a search. For a word it does not know Pagefind returns the pages of a shortened
+ * form ("zzzz" finds "z"), so the first half of every word has to begin a word of the text; endings may differ
+ * (kitaplar, kitap), but "ışık" is not in "kişi".
+ */
+export function hasWords(text: string, search: string, lang: string): boolean {
+  const body = ` ${fold(text, lang).replace(/[^\p{L}\p{N}]+/gu, ' ')}`;
+  return (fold(search, lang).match(/[\p{L}\p{N}]+/gu) ?? []).every((w) => body.includes(` ${w.slice(0, Math.max(3, Math.ceil(w.length / 2)))}`));
+}
+
+/** The letter a name stands under. Turkish keeps Ç, Ğ, İ, Ö, Ş, Ü as letters of their own; other marks (É, Ł, Ō) are left out. */
+export function initial(name: string, lang: string): string {
+  const up = name
+    .normalize('NFC')
+    .replace(/^[ʿʾ‘’']+/, '')
+    .replace(/^(al-|el-|an-|en-|ar-|er-|as-|es-|at-|et-)[ʿʾ‘’']*/i, '')
+    .charAt(0)
+    .toLocaleUpperCase(lang);
+  if (lang === 'tr' && 'ÇĞIİÖŞÜ'.includes(up)) return up;
+  const bare = up.normalize('NFD').replace(/[\u0300-\u036F]/g, '').replace('Ł', 'L').replace('Ø', 'O').replace('Đ', 'D');
+  return lang === 'tr' && bare === 'I' ? 'İ' : bare; // Î is a long i, not an ı
 }
 
 /** Lower case without accents, but with ı and i kept apart: the form in which words are compared below. */
@@ -45,6 +68,9 @@ function known(word: string, words: string[]): number {
   return most;
 }
 
+/** What is left of a word without accents, dots and doubled letters. */
+const skeleton = (w: string): string => fold(w, 'tr').replace(/(\p{L})\1+/gu, '$1');
+
 /** Every way to read the capital I's of a word, the Turkish one (all ı) first. */
 function readings(w: string): string[] {
   const n = w.split('I').length - 1;
@@ -64,17 +90,22 @@ function readings(w: string): string[] {
  * the site can tell which: of all readings the one that is a word there is taken, else the one that shares the
  * longest beginning with a word there. (Searching for every reading would not do: for a word it does not have,
  * Pagefind returns the pages of a shortened form.)
+ * A word the site spells with other letters ("isik" for ışık, "gazali" for Gazzâlî) is replaced by the word of the site.
  */
 export function turkishTerm(term: string, words: string[]): string {
-  return term.replace(/\p{L}+/gu, (w, at: number) => {
-    const ending = at > 1 && /['’]/.test(term[at - 1]);
-    if (ending || !w.includes('I') || !words.length) return w.toLocaleLowerCase('tr');
+  const whole = term.normalize('NFC'); // a pasted İ may be an I and a dot
+  return whole.replace(/\p{L}+/gu, (w, at: number) => {
+    const ending = at > 1 && /['’]/.test(whole[at - 1]);
+    if (ending || !words.length) return w.toLocaleLowerCase('tr');
     let best = '';
     let most = -1;
     for (const r of readings(w)) {
       const n = known(plain(r), words);
       if (n > most) [best, most] = [r, n];
     }
-    return best;
+    const bare = skeleton(w);
+    if (most === Infinity || bare.length < 3) return best;
+    // the last one has the most ı: a word that begins with I is in the list with an i as well (isık, ısık)
+    return words.filter((x) => skeleton(x) === bare).at(-1) ?? best;
   });
 }
