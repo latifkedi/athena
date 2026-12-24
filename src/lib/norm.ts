@@ -9,6 +9,15 @@ export function fold(s: string, lang: string): string {
     .replace(/ı/g, 'i');
 }
 
+/**
+ * Whether a text really has the words of a search. For a word it does not know Pagefind returns the pages of a shortened
+ * form ("zzzz" finds "z"), so the first half of every word has to be there; endings may differ (kitaplar, kitap).
+ */
+export function hasWords(text: string, search: string, lang: string): boolean {
+  const body = fold(text, lang);
+  return (fold(search, lang).match(/[\p{L}\p{N}]+/gu) ?? []).every((w) => body.includes(w.slice(0, Math.max(3, Math.ceil(w.length / 2)))));
+}
+
 /** Lower case without accents, but with ı and i kept apart: the form in which words are compared below. */
 const plain = (w: string): string =>
   w

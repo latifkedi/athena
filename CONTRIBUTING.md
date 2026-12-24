@@ -1,11 +1,11 @@
 # Athena'ya katkı
 
-Athena'ya herkes katkı verebilir: eksik bir kaynak, karşıt bir görüş, yanlış bir tarih ya da yepyeni bir düğüm.
+Athena'ya herkes katkı verebilir: eksik bir kaynak, karşıt bir görüş, yanlış bir tarih ya da yepyeni bir konu.
 Bu rehber, katkının nasıl yapılacağını ve sitenin temel ilkesinin nasıl korunduğunu anlatır.
 
 ## Temel ilke: hüküm vermeyiz
 
-Athena bir iddianın "doğru", "yanlış", "makul" ya da "sözde bilim" olduğunu söylemez. Her düğümde:
+Athena bir iddianın "doğru", "yanlış", "makul" ya da "sözde bilim" olduğunu söylemez. Her konuda:
 
 - iddialar,
 - destekleyen ve karşı çıkan / sorgulayan kanıtlar (türüyle birlikte: deney, gözlem, ispat, kutsal metin, tecrübe…),
@@ -19,7 +19,7 @@ Bu yüzden katkılarda:
 1. **Hüküm bildiren sözcükler kullanılmaz.** "Çürütülmüştür", "kanıtlanmış gerçektir", "batıl", "sözde bilim",
    "hurafe" gibi ifadeler yerine "X şu deneyi yaptı, sonuç şu çıktı" gibi betimleyici cümleler yazılır. İçerik denetimi
    (`npm run check`) bu sözcükleri uyarı olarak işaretler.
-2. **Her iddia kaynaklıdır.** Kaynaksız düğüm kabul edilmez; denetim bunu hata sayar.
+2. **Her iddia kaynaklıdır.** Kaynaksız konu kabul edilmez; denetim bunu hata sayar.
 3. **Birincil kaynak önceliklidir.** Hakemli makale (DOI), kitap (ISBN), kutsal metin, el yazması. Haber ve ansiklopedi
    ek okuma olarak eklenebilir. 1970 ve sonrasındaki kitap, makale ve raporlarda DOI, arXiv numarası, ISBN ya da
    bağlantı beklenir; denetim eksikleri uyarı olarak listeler. Bulunamayan kimlik uydurulmaz, uyarıda bırakılır.
@@ -34,16 +34,16 @@ Bu yüzden katkılarda:
 ### 1. Düzeltme ya da öneri (GitHub hesabı yeterli)
 
 Her sayfanın altındaki **Düzeltme öner** bağlantısı hazır bir form açar. Yeni bir konu önermek için
-[Yeni düğüm öner](https://github.com/latifkedi/athena/issues/new?template=yeni-dugum.yml) formunu kullanın.
+[Yeni konu öner](https://github.com/latifkedi/athena/issues/new?template=yeni-dugum.yml) formunu kullanın.
 Önerinizde kaynağı mutlaka belirtin.
 
 ### 2. Doğrudan düzenleme (pull request)
 
 1. Depoyu çatallayın (fork) ve yeni bir dal açın.
-2. `content/nodes/<dal>/` altında düğümün YAML dosyasını düzenleyin ya da yeni bir dosya ekleyin. Dosya adı düğümün
+2. `content/nodes/<alan>/` altında konunun YAML dosyasını düzenleyin ya da yeni bir dosya ekleyin. Dosya adı konunun
    `id` değeriyle aynı olmalıdır. Şablon için [README](README.tr.md#içerik-yapısı) dosyasına bakın.
 3. `npm install` ve ardından `npm run check` çalıştırın; hata kalmamalıdır.
-4. İsterseniz `npm run dev` ile siteyi yerelde açıp düğüm sayfasına bakın.
+4. İsterseniz `npm run dev` ile siteyi yerelde açıp konu sayfasına bakın.
 5. Pull request açın ve aşağıdaki kontrol listesini doldurun.
 
 ## İnceleme kontrol listesi
@@ -59,14 +59,14 @@ Her katkı birleştirilmeden önce şu sorularla gözden geçirilir:
 - [ ] Tarih kesin değilse tek tarih yerine `datings` kullanılmış mı?
 - [ ] `npm run check` hatasız geçiyor mu?
 
-## Düğüm türleri ve ilişkiler
+## Konu türleri ve ilişkiler
 
 - `type`: `field` (alan), `idea` (fikir/kuram), `event` (olay/yayın/deney), `tradition` (gelenek/ekol),
   `practice` (uygulama), `question` (açık soru; görüşler burada ayrılır), `technology` (teknoloji), `text` (metin/eser).
-- `related`: bağlantılı düğümler. Bağlantının türü biliniyorsa `links` alanı kullanılır. Bağ, düğümün kendisinden
-  diğerine doğru okunur ("bu düğüm … o düğümü"):
+- `related`: bağlantılı konular. Bağlantının türü biliniyorsa `links` alanı kullanılır. Bağ, konunun kendisinden
+  diğerine doğru okunur ("bu konu … o konuyu"):
   `builds-on` (üzerine kurulur / geliştirir), `influenced-by` (ondan etkilendi), `opposes` (eleştirir / karşı çıkar),
-  `replaces` (yaygın kullanımda yerini aldı). Diğer düğümün sayfasında bağ ters yönden gösterilir.
+  `replaces` (yaygın kullanımda yerini aldı). Diğer konunun sayfasında bağ ters yönden gösterilir.
 
   ```yaml
   links:
@@ -81,7 +81,7 @@ Her katkı birleştirilmeden önce şu sorularla gözden geçirilir:
 
 ## Yolculuklar
 
-`content/journeys.yaml` ağacın içinden geçen rehberli yürüyüşleri tanımlar. Her durak var olan bir düğüme işaret eder;
+`content/journeys.yaml` birkaç konuyu sırayla okutan rehberleri tanımlar. Her durak var olan bir konuya işaret eder;
 durak metni yalnızca bir duraktan ötekine bağ kurar, hüküm vermez. Görüş ayrılığı olan konularda yolculuk görüşleri
 sırayla gezer ve hiçbirini sonuç olarak sunmaz.
 
@@ -94,17 +94,17 @@ odaklanın.
 
 # Contributing to Athena
 
-Anyone can contribute: a missing source, an opposing view, a wrong date or a whole new node.
+Anyone can contribute: a missing source, an opposing view, a wrong date or a whole new topic.
 
 **Core principle: we deliver no verdicts.** Athena never labels a claim as true, false, plausible or pseudoscience. Every
-node lays out claims, supporting and challenging evidence (with its kind), positions and, where a date is uncertain,
+topic lays out claims, supporting and challenging evidence (with its kind), positions and, where a date is uncertain,
 the dating views of different traditions, each with its sources. Readers decide for themselves.
 
 When contributing:
 
 1. Avoid words that pass judgement ("debunked", "proven fact", "superstition", "pseudoscience"); describe what was done
    and what was found. `npm run check` warns about such words.
-2. Every claim has a source; nodes without sources fail the check.
+2. Every claim has a source; topics without sources fail the check.
 3. Prefer primary sources (peer-reviewed papers with DOI, books with ISBN, scriptures, manuscripts); news and
    encyclopedias are extra reading. Books, articles and reports from 1970 on should carry a DOI, arXiv id, ISBN or URL;
    the check lists the missing ones as warnings. Never invent an identifier: leave the warning instead.
@@ -113,5 +113,5 @@ When contributing:
 6. Where a date is uncertain, give the views (`datings`) instead of a single date.
 
 **How:** use the "Suggest a correction" link on any page, the
-[new node form](https://github.com/latifkedi/athena/issues/new?template=yeni-dugum.yml), or open a pull request that edits
+[new topic form](https://github.com/latifkedi/athena/issues/new?template=yeni-dugum.yml), or open a pull request that edits
 `content/nodes/…/*.yaml` and passes `npm run check`. Reviews follow the checklist above.

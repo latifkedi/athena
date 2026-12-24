@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "Athena'yı kullanırsanız lütfen şöyle kaynak gösterin. / If you use Athena, please cite it as below."
-title: "Athena: İnsanlığın bilgi ağacı / The tree of human knowledge"
+title: "Athena: Kaynaklı konu kütüphanesi / A sourced library of topics"
 abstract: >-
-  A bilingual (Turkish/English) map of human knowledge drawn as a world tree: fields of inquiry as branches,
-  traditions of thought and belief as roots. Every node presents claims, supporting and challenging evidence,
+  A bilingual (Turkish/English) library of topics from the sciences, the humanities and the traditions of
+  thought and belief. Every topic presents claims, supporting and challenging evidence,
   positions and dating views with archived sources, without delivering verdicts.
 type: dataset
 authors:

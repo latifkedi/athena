@@ -1,0 +1,16 @@
+# The shelves of the library: every top-level node (a field) stands on exactly one shelf. Shelves group the fields
+# on the home page and the topic list and give a page its cloth colour (src/styles/global.css, one per shelf id).
+# Neither the grouping nor the order is a ranking, and it says nothing about the content.
+
+- id: doga
+  title: { tr: Doğa ve yaşam, en: Nature and life }
+  fields: [fizik, kimya, astronomi, yer-bilimleri, biyoloji, tip]
+- id: teknik
+  title: { tr: "Sayı, araç ve teknik", en: "Number, tools and technology" }
+  fields: [ilk-bilgiler, matematik, bilisim, enerji, teknoloji, uzay-kesfi]
+- id: insan
+  title: { tr: "İnsan, zihin ve toplum", en: "Mind, people and society" }
+  fields: [toplum, hukuk, dilbilim, sanat, psikoloji, parapsikoloji]
+- id: dusunce
+  title: { tr: Düşünce ve inanç, en: Thought and belief }
+  fields: [felsefe, kelam, tasavvuf, dinler, mitoloji, ezoterik]

@@ -49,8 +49,8 @@ export function papersFeed(ctx: APIContext, lang: Lang) {
     title: lang === 'tr' ? 'Athena: yeni makaleler' : 'Athena: new papers',
     description:
       lang === 'tr'
-        ? 'Her dal için hakemli dergilerden ve ön baskı sunucularından aylık derlenen yeni araştırmalar.'
-        : 'New research for every branch, collected monthly from peer-reviewed journals and preprint servers.',
+        ? 'Her alan için hakemli dergilerden ve ön baskı sunucularından aylık derlenen yeni araştırmalar.'
+        : 'New research for every field, collected monthly from peer-reviewed journals and preprint servers.',
     site: site(ctx) + url(lang === 'tr' ? '/yeni/' : '/en/latest/'),
     items,
     customData: `<language>${lang === 'tr' ? 'tr-TR' : 'en-US'}</language>`,

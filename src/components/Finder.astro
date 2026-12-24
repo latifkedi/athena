@@ -1,0 +1,197 @@
+---
+// The search box with instant results. Without JavaScript it is a plain form that leads to the list of all topics.
+import type { Lang } from '../lib/data';
+import { routes, t, ui, url } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  id: string;
+  size?: 'large' | 'small';
+}
+const { lang, id, size = 'small' } = Astro.props;
+const strings = {
+  all: t(ui.allResults, lang),
+  none: t(ui.noQuick, lang),
+  near: t(ui.didYouMean, lang),
+  count: t(ui.resultCount, lang),
+  failed: t(ui.indexFailed, lang),
+};
+---
+
+<form
+  class={`finder ${size}`}
+  action={url(routes.list[lang])}
+  method="get"
+  role="search"
+  data-finder
+  data-index={url(`/dizin/${lang}.json`)}
+  data-base={url('/').replace(/\/$/, '')}
+  data-strings={JSON.stringify(strings)}
+>
+  <label class="visually-hidden" for={id}>{t(ui.search, lang)}</label>
+  <input
+    id={id}
+    type="search"
+    name="q"
+    role="combobox"
+    aria-autocomplete="list"
+    aria-expanded="false"
+    aria-controls={`${id}-list`}
+    placeholder={t(size === 'large' ? ui.filterPlaceholder : ui.searchButton, lang)}
+    autocomplete="off"
+    autocapitalize="off"
+    spellcheck="false"
+    enterkeyhint="search"
+  />
+  <button type="submit" aria-label={t(ui.searchButton, lang)}>
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"
+      ><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m13 13 4.5 4.5"></path></svg
+    >
+    {size === 'large' && <span>{t(ui.searchButton, lang)}</span>}
+  </button>
+  <div class="results" hidden>
+    <p class="note" data-note></p>
+    <div role="listbox" id={`${id}-list`} aria-label={t(ui.search, lang)}></div>
+  </div>
+  <p class="visually-hidden" role="status"></p>
+</form>
+
+<script>
+  import '../scripts/finder';
+</script>
+
+<style is:global>
+  .finder {
+    position: relative;
+    display: flex;
+  }
+  .finder input {
+    border-right: 0;
+    border-radius: var(--radius) 0 0 var(--radius);
+  }
+  .finder > button {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 12px;
+    border: 1px solid var(--rule-2);
+    border-left: 0;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: var(--sheet);
+    color: var(--ink);
+    font: 600 1.125rem/1 var(--ui);
+    cursor: pointer;
+  }
+  .finder input:focus-visible {
+    outline-offset: -1px;
+    position: relative;
+    z-index: 1;
+  }
+  .finder.small input,
+  .finder.small > button {
+    height: 40px;
+  }
+  .finder.large input {
+    height: 72px;
+    padding: 0 20px;
+    border: 2px solid var(--ink);
+    border-right: 0;
+    font: 400 1.5rem/1.2 var(--read);
+  }
+  .finder.large > button {
+    padding: 0 28px;
+    border: 2px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .finder.large > button:hover {
+    background: var(--ink-2);
+  }
+  .finder .results {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 40;
+    max-height: min(480px, 70vh);
+    overflow-y: auto;
+    border: 1px solid var(--rule-2);
+    border-radius: var(--radius);
+    background: var(--sheet);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.14);
+  }
+  .finder .note {
+    padding: 12px 16px 4px;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+  .finder [role='option'] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: baseline;
+    padding: 10px 16px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .finder [role='option'] + [role='option'] {
+    border-top: 1px solid var(--rule);
+  }
+  .finder [role='option'] .t {
+    font: 400 1.125rem/1.3 var(--read);
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+  .finder [role='option'] .k {
+    max-width: 14rem;
+    color: var(--ink-3);
+    font-size: 0.875rem;
+    text-align: right;
+  }
+  .finder [role='option']:hover {
+    background: var(--hover);
+  }
+  .finder [role='option'][aria-selected='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .finder [aria-selected='true'] .k {
+    color: inherit;
+  }
+  .finder .all .t {
+    font: 600 0.9375rem/1.4 var(--ui);
+  }
+  .finder.small .results {
+    left: auto;
+    width: min(440px, calc(100vw - 32px));
+  }
+  @media (max-width: 759px) {
+    .finder.large input {
+      height: 60px;
+      padding: 0 14px;
+      font-size: 1.1875rem;
+    }
+    .finder.large > button {
+      padding: 0 18px;
+    }
+    .finder.large > button span {
+      display: none;
+    }
+    .finder .results,
+    .finder.small .results {
+      left: 0;
+      width: auto;
+      max-height: 56vh;
+    }
+    .finder [role='option'] {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+    .finder [role='option'] .k {
+      max-width: none;
+      text-align: left;
+    }
+  }
+</style>

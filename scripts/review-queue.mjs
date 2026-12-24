@@ -51,7 +51,7 @@ if (!matches.size) {
   const lines = [
     `# Aylık inceleme listesi / Monthly review list (${month})`,
     '',
-    'Bu ayki yeni makalelerden bazıları mevcut düğümlerle ilgili görünüyor. Her biri için şunlara bakın: yeni bir kanıt',
+    'Bu ayki yeni makalelerden bazıları mevcut konularla ilgili görünüyor. Her biri için şunlara bakın: yeni bir kanıt',
     '(destekleyen ya da karşı çıkan), yeni bir görüş ya da güncellenmesi gereken bir bilgi var mı? Eşleştirme kelime',
     'benzerliğine dayanır; yanlış eşleşmeler olabilir. Hiçbir şey otomatik olarak değiştirilmez.',
     '',

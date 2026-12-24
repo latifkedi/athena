@@ -1,6 +1,6 @@
-name: Yeni düğüm öner / Suggest a new node
-description: Ağaca eklenmesini istediğiniz bir konu, fikir, olay, gelenek ya da açık soru. / A topic, idea, event, tradition or open question to add to the tree.
-title: "[yeni düğüm] "
+name: Yeni konu öner / Suggest a new topic
+description: Kütüphaneye eklenmesini istediğiniz bir konu, fikir, olay, gelenek ya da açık soru. / A topic, idea, event, tradition or open question to add to the library.
+title: "[yeni konu] "
 labels: ["yeni düğüm"]
 body:
   - type: markdown
@@ -19,8 +19,8 @@ body:
   - type: input
     id: ust
     attributes:
-      label: Üst dal / Parent branch
-      description: Hangi dalın altına eklenmeli? (ör. felsefe, fizik, kelam) / Which branch should it grow from?
+      label: Alan / Field
+      description: Hangi alana eklenmeli? (ör. felsefe, fizik, kelam) / Which field does it belong to?
     validations:
       required: true
   - type: dropdown

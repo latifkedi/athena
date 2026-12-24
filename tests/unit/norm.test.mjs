@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fold, wordList, turkishTerm } from '../../src/lib/norm.ts';
+import { fold, wordList, turkishTerm, hasWords } from '../../src/lib/norm.ts';
 
 test('fold ignores case, accents and the dotless ı in both languages', () => {
   for (const s of ['Hârezmî', 'HAREZMİ', 'harezmi']) assert.equal(fold(s, 'tr'), 'harezmi');
@@ -54,4 +54,10 @@ test('words the site does not have follow the word they share the longest beginn
   assert.equal(term("IŞIK'IN"), "ışık'ın");
   assert.equal(term('IIIIIIIIIIII').length, 12);
   assert.equal(turkishTerm('IŞIK LIGO', []), 'ışık lıgo'); // the list has not arrived
+});
+
+test('a page counts as found only when the words are there, whatever their endings', () => {
+  const text = "Kitap ve ışık üzerine: Hârezmî'nin eseri";
+  for (const q of ['kitaplar', 'ışığın', 'harezmi', 'kitap ışık', 'eserleri', '"kitap"']) assert.ok(hasWords(text, q, 'tr'), q);
+  for (const q of ['zzzzqqq', 'kitap yokluk', 'kütüphane']) assert.ok(!hasWords(text, q, 'tr'), q);
 });

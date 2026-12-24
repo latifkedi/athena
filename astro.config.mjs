@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { pair, DEFAULT_LANG } from './src/lib/paths.mjs';
+import { pair, moved, DEFAULT_LANG } from './src/lib/paths.mjs';
 
 // GitHub Pages: https://latifkedi.github.io/athena/
 const site = 'https://latifkedi.github.io';
@@ -13,6 +13,7 @@ export default defineConfig({
   build: { format: 'directory' },
   integrations: [
     sitemap({
+      filter: (page) => !moved.some((path) => page === site + base + path),
       // the Turkish and English address of a page often differ (/kisi/ and /en/person/), so pair them here
       serialize(item) {
         const pages = pair(item.url.slice((site + base).length));

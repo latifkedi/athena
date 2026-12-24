@@ -25,13 +25,9 @@ export function t(v: L10n | undefined, lang: Lang): string {
 }
 
 export const ui = {
-  siteTagline: {
-    tr: 'İnsanlığın bilgi ağacı: iddialar, kanıtlar ve kaynaklar',
-    en: 'The tree of human knowledge: claims, evidence and sources',
-  },
   nav: {
-    home: { tr: 'Ağaç', en: 'Tree' },
-    list: { tr: 'Liste', en: 'List' },
+    home: { tr: 'Ana sayfa', en: 'Home' },
+    list: { tr: 'Konular', en: 'Topics' },
     timeline: { tr: 'Zaman', en: 'Timeline' },
     journeys: { tr: 'Yolculuklar', en: 'Journeys' },
     people: { tr: 'Kişiler', en: 'People' },
@@ -49,51 +45,6 @@ export const ui = {
     en: 'This page delivers no verdict; it presents claims and evidence with their sources. No theory in science is absolute.',
   },
   theme: { tr: 'Tema', en: 'Theme' },
-  search: { tr: 'Ağaçta ara…', en: 'Search the tree…' },
-  expandAll: { tr: 'Tümünü aç', en: 'Expand all' },
-  collapseAll: { tr: 'Toparla', en: 'Collapse' },
-  fit: { tr: 'Ortala', en: 'Fit' },
-  canopyLabel: { tr: 'Dallar — araştırma alanları', en: 'Branches — fields of inquiry' },
-  rootsLabel: { tr: 'Kökler — düşünce ve inanç gelenekleri', en: 'Roots — traditions of thought and belief' },
-  legendFork: { tr: 'Açık soru: dalın görüşlere ayrıldığı yer', en: 'Open question: where the branch splits into views' },
-  legendGrowth: { tr: 'Her dalda uca doğru daha yeni', en: 'Newer toward the tip of each branch' },
-  treeHelp: {
-    tr: 'Ağaçta ok tuşlarıyla gezin: sağ ok dalı açar ve içine girer, sol ok üst dala döner, yukarı ve aşağı ok komşu dallara geçer. Enter özeti açar, Escape kapatır.',
-    en: 'Move through the tree with the arrow keys: right opens a branch and enters it, left returns to its parent, up and down go to its neighbours. Enter shows the summary, Escape closes it.',
-  },
-  timeView: { tr: 'Zamanda gez', en: 'Travel in time' },
-  timePlay: { tr: 'Oynat', en: 'Play' },
-  timeYear: { tr: 'Yıl', en: 'Year' },
-  timeNote: {
-    tr: 'Ağaç, seçilen yıla kadar belgelenmiş konularla büyür. Tarihi kesin olmayan konular bu görünümde gösterilmez.',
-    en: 'The tree grows with the topics documented up to the chosen year. Topics without a documented date are not shown here.',
-  },
-  legendBloom: { tr: '2020 ve sonrasındaki gelişmeler', en: 'Developments from 2020 on' },
-  forkNote: {
-    tr: 'Bu soruda görüşler ayrılır; ağaçtaki her çatal bir görüştür.',
-    en: 'Views diverge on this question; each prong on the tree is one position.',
-  },
-  forkNoteKids: {
-    tr: 'Görüşler burada ayrılır; her alt dal ayrı bir görüştür ve kendi kanıtlarıyla sunulur.',
-    en: 'Views diverge here; each sub-branch is a separate view, presented with its own evidence.',
-  },
-  openPage: { tr: 'Ayrıntılı sayfa', en: 'Full page' },
-  close: { tr: 'Kapat', en: 'Close' },
-  children: { tr: 'Alt dallar', en: 'Sub-branches' },
-  related: { tr: 'Bağlantılı', en: 'Related' },
-  noJs: {
-    tr: 'Etkileşimli ağaç için JavaScript gerekir. Tüm düğümler Liste sayfasında.',
-    en: 'The interactive tree needs JavaScript. All nodes are on the List page.',
-  },
-  searchTitle: { tr: 'Ara', en: 'Search' },
-  searchIntro: {
-    tr: 'Bütün düğümlerde, iddialarda, kanıtlarda, görüşlerde ve kaynaklarda arayın. Sonuçlar dala göre süzülebilir.',
-    en: 'Search every node, claim, piece of evidence, position and source. Results can be filtered by branch.',
-  },
-  searchNoJs: {
-    tr: 'Arama JavaScript gerektirir. Bütün düğümler Liste sayfasında.',
-    en: 'Search needs JavaScript. All nodes are on the List page.',
-  },
   cite: { tr: 'Bu sayfayı kaynak göster', en: 'Cite this page' },
   copy: { tr: 'Kopyala', en: 'Copy' },
   copied: { tr: 'Kopyalandı', en: 'Copied' },
@@ -119,10 +70,8 @@ export const ui = {
   sources: { tr: 'Kaynaklar', en: 'Sources' },
   archive: { tr: 'arşiv', en: 'archive' },
   connections: { tr: 'Bağlantılar', en: 'Connections' },
-  parentLabel: { tr: 'Üst dal', en: 'Parent' },
   people: { tr: 'Kişiler', en: 'People' },
   date: { tr: 'Tarih', en: 'Date' },
-  latestInBranch: { tr: 'Bu dalda yeni araştırmalar', en: 'New research in this branch' },
   journalPapers: { tr: 'Hakemli dergilerde öne çıkanlar', en: 'Notable in peer-reviewed journals' },
   preprintPapers: { tr: 'Ön baskılar (henüz hakemden geçmemiş olabilir)', en: 'Preprints (may not be peer-reviewed yet)' },
   turkishPapers: { tr: 'Türkçe yayınlar (DergiPark ve diğer Türkçe dergiler)', en: 'Turkish-language papers' },
@@ -132,36 +81,18 @@ export const ui = {
     en: 'Look for scholarly work on this topic in other indexes:',
   },
   forkBox: { tr: 'Görüş ayrılığı', en: 'Divergence of views' },
-  nodes: { tr: 'düğüm', en: 'nodes' },
-  undated: { tr: 'Tarihi kesin olmayanlar', en: 'Without a certain date' },
   undatedNote: {
     tr: 'Aşağıdakilerin tarihi tartışmalıdır; her birinin sayfasında farklı görüşler listelenir.',
     en: 'The dates of the following are disputed; each page lists the different views.',
   },
   filterAll: { tr: 'Tümü', en: 'All' },
-  filterPlaceholder: { tr: 'Başlıkta veya özette ara…', en: 'Search titles and summaries…' },
   type: { tr: 'Tür', en: 'Type' },
-  branch: { tr: 'Dal', en: 'Branch' },
   era: { tr: 'Dönem', en: 'Period' },
-  branchList: { tr: 'Dalları listele', en: 'List the branches' },
-  side: { tr: 'Konum', en: 'Position' },
-  canopy: { tr: 'Dallar', en: 'Branches' },
-  roots: { tr: 'Kökler', en: 'Roots' },
-  generalLabel: { tr: 'Anlatım', en: 'Reading level' },
   lastUpdate: { tr: 'Son güncelleme', en: 'Last updated' },
-  journeysIntro: {
-    tr: 'Yolculuklar ağacın içinden geçen kısa rehberli yürüyüşlerdir. Her durak bir düğümdür; iddialar, kanıtlar ve kaynaklar o düğümün sayfasındadır. Duraklar birbirine bağlanır ama hiçbiri sonuç olarak sunulmaz.',
-    en: 'Journeys are short guided walks through the tree. Each stop is a node; the claims, evidence and sources are on that node’s page. The stops are connected, but none of them is presented as the conclusion.',
-  },
   stops: { tr: 'durak', en: 'stops' },
   stop: { tr: 'Durak', en: 'Stop' },
-  startJourney: { tr: 'Yolculuğa başla', en: 'Start the journey' },
   otherJourneys: { tr: 'Diğer yolculuklar', en: 'Other journeys' },
   inJourneys: { tr: 'Bu konu şu yolculuklarda geçer', en: 'This topic is a stop on these journeys' },
-  peopleIntro: {
-    tr: 'Düğümlerde adı geçen kişiler, ekipler ve kurumlar. Her sayfa o kişinin anıldığı konuları tarih sırasıyla listeler.',
-    en: 'People, teams and institutions named on the nodes. Each page lists the topics that mention them, in date order.',
-  },
   personNodes: { tr: 'Anıldığı konular', en: 'Topics that mention them' },
   companions: { tr: 'Aynı konularda anılanlar', en: 'Named on the same topics' },
   mentions: { tr: 'konu', en: 'topics' },
@@ -172,17 +103,75 @@ export const ui = {
     en: 'The views on this question, side by side under the same headings. The table is not a score: the number of pieces of evidence says nothing about their strength or truth. Details and sources are on each view’s own page.',
   },
   compareShow: { tr: 'Gösterilen görüşler', en: 'Views shown' },
-  poster: { tr: 'Poster', en: 'Poster' },
-  posterPng: { tr: 'PNG olarak indir', en: 'Download as PNG' },
-  posterSvg: { tr: 'SVG olarak indir', en: 'Download as SVG' },
-  posterNote: {
-    tr: 'Ağacın şu anki hâli, açık dallarıyla birlikte indirilir.',
-    en: 'The tree is saved as it is now, with the branches you have opened.',
+  siteTagline: {
+    tr: 'Kaynaklı konu kütüphanesi: iddialar, kanıtlar ve görüşler',
+    en: 'A sourced library of topics: claims, evidence and views',
   },
-  typedLinks: { tr: 'Fikir bağları', en: 'Lines of influence' },
-  posterPrinciple: {
-    tr: 'Athena karar vermez: iddiaları, kanıtları ve görüşleri kaynaklarıyla sunar.',
-    en: 'Athena delivers no verdicts: it presents claims, evidence and views with their sources.',
+  forkNote: {
+    tr: 'Bu soruda görüşler ayrılıyor. Her görüş aşağıda kendi kaynağıyla yazılı.',
+    en: 'Views diverge on this question. Each view is given below with its own source.',
+  },
+  forkNoteKids: {
+    tr: 'Bu soruda görüşler ayrılıyor. Her görüşün kendi iddiaları ve kanıtlarıyla ayrı bir sayfası var.',
+    en: 'Views diverge on this question. Each view has a page of its own, with its claims and evidence.',
+  },
+  children: {
+    tr: 'Alt konular',
+    en: 'Subtopics',
+  },
+  related: {
+    tr: 'Bağlantılı konular',
+    en: 'Connected topics',
+  },
+  latestInBranch: {
+    tr: 'Bu alanda yeni araştırmalar',
+    en: 'New research in this field',
+  },
+  filterPlaceholder: {
+    tr: 'Konu, kişi ya da kavram',
+    en: 'Topic, person or concept',
+  },
+  branch: {
+    tr: 'Alan',
+    en: 'Field',
+  },
+  peopleIntro: {
+    tr: 'Konularda adı geçen kişiler, ekipler ve kurumlar. Her sayfa, o kişinin anıldığı konuları tarih sırasıyla listeler.',
+    en: 'People, teams and institutions named in the topics. Each page lists the topics that mention them, in date order.',
+  },
+  undated: {
+    tr: 'Tarihi kesin olmayanlar',
+    en: 'Without a certain date',
+  },
+  journeysIntro: {
+    tr: 'Yolculuk, birkaç konuyu belli bir sırayla okutan kısa bir rehberdir. İddialar, kanıtlar ve kaynaklar her durağın kendi sayfasındadır. Son durak bir sonuç değildir.',
+    en: 'A journey is a short guide that takes you through several topics in order. The claims, evidence and sources are on the page of each stop. The last stop is not a conclusion.',
+  },
+  evidenceNote: {
+    tr: 'Her kanıtın türü yazılıdır. Kanıtların sayısı ya da sırası bir puan değildir.',
+    en: 'Each piece of evidence is labelled with its kind. Neither the number nor the order is a score.',
+  },
+  noneFor: { tr: 'Bu sayfada kayıtlı destekleyen kanıt yok.', en: 'No supporting evidence is recorded on this page.' },
+  noneAgainst: { tr: 'Bu sayfada kayıtlı karşı kanıt yok.', en: 'No challenging evidence is recorded on this page.' },
+  suggestSource: { tr: 'Kaynak öner', en: 'Suggest a source' },
+  onlyTurkish: { tr: '', en: 'This passage has not been translated yet and is shown in Turkish.' },
+  topics: { tr: 'Konular', en: 'Topics' },
+  relatedTitle: { tr: 'İlgili konular', en: 'Related topics' },
+  sameField: { tr: 'Aynı alandan', en: 'From the same field' },
+  sameShelf: { tr: 'Aynı raftaki alanlar', en: 'Fields on the same shelf' },
+  previous: { tr: 'Önceki konu', en: 'Previous topic' },
+  next: { tr: 'Sonraki konu', en: 'Next topic' },
+  onThisPage: { tr: 'Bu sayfada', en: 'On this page' },
+  search: { tr: 'Konu, kişi ya da kavram ara', en: 'Search topics, people and concepts' },
+  searchButton: { tr: 'Ara', en: 'Search' },
+  searchHint: { tr: 'Gazzâlî, kuantum, evrim', en: 'Al-Ghazali, quantum, evolution' },
+  allResults: { tr: '“{q}” için tüm sonuçlar', en: 'All results for “{q}”' },
+  noQuick: { tr: 'Başlıklarda ve kişilerde “{q}” yok.', en: 'No title or person matches “{q}”.' },
+  didYouMean: { tr: 'Yakın yazılışlar:', en: 'Close spellings:' },
+  resultCount: { tr: '{n} sonuç', en: '{n} results' },
+  indexFailed: {
+    tr: 'Arama dizini yüklenemedi. Enter ile tüm konulara gidebilirsiniz.',
+    en: 'The search index could not be loaded. Press Enter to go to all topics.',
   },
 } satisfies Record<string, any>;
 
@@ -268,6 +257,13 @@ export function formatDate(d: NodeDate | undefined, lang: Lang): string {
     s = d.day ? (lang === 'tr' ? `${d.day} ${m} ${s}` : `${m} ${d.day}, ${s}`) : `${m} ${s}`;
   }
   return approx + s;
+}
+
+/** A day written as 2026-12-24 in the files, in words. */
+export function formatDay(day: string | undefined, lang: Lang): string {
+  if (!day) return '';
+  const [year, month, d] = day.split('-').map(Number);
+  return formatDate({ year, month, day: d }, lang);
 }
 
 export function otherLang(lang: Lang): Lang {

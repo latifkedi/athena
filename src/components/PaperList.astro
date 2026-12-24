@@ -1,0 +1,53 @@
+---
+// New papers of one kind (peer-reviewed, Turkish, preprints).
+import type { Lang } from '../lib/data';
+import type { Paper } from '../lib/feed';
+import { formatDay } from '../lib/i18n';
+
+interface Props {
+  label: string;
+  papers: Paper[];
+  lang: Lang;
+}
+const { label, papers, lang } = Astro.props;
+---
+
+<h3>{label}</h3>
+<ul>
+  {
+    papers.map((p) => (
+      <li>
+        <a href={p.url} rel="noopener">
+          {p.title}
+        </a>
+        <p>{[p.authors, `${p.source} ${p.category ?? ''}`.trim(), formatDay(p.date, lang)].filter(Boolean).join(', ')}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  h3 {
+    padding-bottom: 4px;
+  }
+  ul {
+    margin-bottom: 28px;
+  }
+  li {
+    padding: 10px 0;
+    border-top: 1px solid var(--rule);
+  }
+  a {
+    font: 400 1.125rem/1.35 var(--read);
+    text-decoration-color: transparent;
+    overflow-wrap: break-word;
+  }
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+  p {
+    color: var(--ink-3);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+</style>

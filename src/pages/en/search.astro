@@ -1,4 +1,5 @@
 ---
-import SearchView from '../../views/SearchView.astro';
+import MovedView from '../../views/MovedView.astro';
+import { routes, t, ui } from '../../lib/i18n';
 ---
-<SearchView lang="en" />
+<MovedView lang="en" to={routes.list.en} title={t(ui.nav.list, 'en')} />

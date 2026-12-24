@@ -1,4 +1,4 @@
-// Loads every node YAML file under /content/nodes and builds the tree.
+// Loads every node YAML file under /content/nodes and builds the hierarchy of fields and topics.
 // Validation lives in scripts/check-content.mjs (runs before every build).
 import * as yaml from 'js-yaml';
 import { archiveHref } from './text';
@@ -117,19 +117,17 @@ const linkDown: Record<string, { show?: boolean; since?: string }> =
   JSON.parse(Object.values(linkRaw)[0] ?? '{}').urls ?? {};
 export const isLinkDown = (u?: string): boolean => !!u && !!linkDown[u]?.show;
 
-const treeRaw = import.meta.glob('/content/tree.yaml', {
+const shelfRaw = import.meta.glob('/content/shelves.yaml', {
   query: '?raw',
   import: 'default',
   eager: true,
 }) as Record<string, string>;
 
-export interface TreeGroup {
+export interface Shelf {
   id: string;
   title: L10n;
-  fields: string[];
+  fields: NodeData[];
 }
-const treeText = Object.values(treeRaw)[0] ?? '';
-const treeConfig = (treeText.trim() ? yaml.load(treeText) : {}) as Partial<Record<'canopy' | 'roots', TreeGroup[]>>;
 
 function load(): Map<string, NodeData> {
   const map = new Map<string, NodeData>();
@@ -172,11 +170,6 @@ function load(): Map<string, NodeData> {
     walk(center.id, 0, 'center');
   }
   for (const n of map.values()) n.children.sort((a, b) => compareNodes(map.get(a)!, map.get(b)!));
-  // at the centre list the branches before the roots
-  if (center) {
-    const rank = (id: string) => (map.get(id)!.side === 'roots' ? 1 : 0);
-    center.children.sort((a, b) => rank(a) - rank(b));
-  }
   return map;
 }
 
@@ -197,18 +190,25 @@ export const nodes = load();
 export const allNodes = [...nodes.values()];
 export const centerNode = allNodes.find((n) => n.side === 'center')!;
 
-/** The limbs of the tree view: groups of related top-level nodes, left to right (see content/tree.yaml). */
-export function treeGroups(side: 'canopy' | 'roots'): TreeGroup[] {
-  const top = centerNode.children.map((id) => nodes.get(id)!).filter((n) => n.side === side);
-  const used = new Set<string>();
-  const groups = (treeConfig[side] ?? []).map((g) => {
-    const fields = g.fields.filter((id) => top.some((n) => n.id === id));
-    fields.forEach((id) => used.add(id));
-    return { ...g, fields };
-  });
-  const rest = top.filter((n) => !used.has(n.id)).map((n) => n.id);
-  if (rest.length) groups.push({ id: `diger-${side}`, title: { tr: 'Diğer', en: 'Other' }, fields: rest });
-  return groups.filter((g) => g.fields.length);
+/** The shelves with their fields, in the order of content/shelves.yaml; fields that stand on none come last. */
+export const shelves: Shelf[] = (() => {
+  const text = Object.values(shelfRaw)[0] ?? '';
+  const config = (text.trim() ? yaml.load(text) : []) as { id: string; title: L10n; fields: string[] }[];
+  const placed = new Set(config.flatMap((s) => s.fields));
+  const rest = centerNode.children.filter((id) => !placed.has(id));
+  if (rest.length) config.push({ id: 'diger', title: { tr: 'Diğer alanlar', en: 'Other fields' }, fields: rest });
+  return config.map((s) => ({ ...s, fields: s.fields.map((id) => nodes.get(id)!).filter(Boolean) }));
+})();
+
+/** All fields, shelf by shelf. */
+export const fields: NodeData[] = shelves.flatMap((s) => s.fields);
+
+/** The topics that stand under a field; the fields themselves and the page on humanity are not counted. */
+export const topicCount = allNodes.filter((n) => n.depth > 1).length;
+
+export function shelfOf(id: string): Shelf | undefined {
+  const field = topLevel(id);
+  return field && shelves.find((s) => s.fields.includes(field));
 }
 
 export function getNode(id: string): NodeData | undefined {
@@ -232,7 +232,8 @@ export function descendantCount(id: string): number {
 }
 
 export function topLevel(id: string): NodeData | undefined {
-  const chain = [...ancestors(id), nodes.get(id)!];
+  const self = nodes.get(id);
+  const chain = self ? [...ancestors(id), self] : [];
   return chain.find((n) => n.depth === 1);
 }
 

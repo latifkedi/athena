@@ -1,0 +1,43 @@
+---
+// Topics one under another: title, date, what each is about, and the topics that stand under it.
+import type { Lang, NodeData } from '../lib/data';
+import { getNode } from '../lib/data';
+import { formatDate, nodePath, t, ui, url } from '../lib/i18n';
+import { clipDescription } from '../lib/text';
+
+interface Props {
+  nodes: NodeData[];
+  lang: Lang;
+}
+const { nodes, lang } = Astro.props;
+const under = (n: NodeData): NodeData[] => n.children.flatMap((id) => [getNode(id)!, ...under(getNode(id)!)]);
+---
+
+<ul class="entries">
+  {
+    nodes.map((n) => (
+      <li>
+        <a class="name" href={url(nodePath(n.id, lang))}>
+          {t(n.title, lang)}
+        </a>
+        {n.date && <span class="when">{formatDate(n.date, lang)}</span>}
+        <p class="about">{clipDescription(t(n.summary, lang), 150)}</p>
+        {n.children.length > 0 && (
+          <p class="about links under">
+            <span>{t(ui.children, lang)}:</span>
+            {under(n).map((c) => (
+              <a href={url(nodePath(c.id, lang))}>{t(c.title, lang)}</a>
+            ))}
+          </p>
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .under {
+    gap: 2px 16px;
+    margin-top: 4px;
+  }
+</style>

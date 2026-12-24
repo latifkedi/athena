@@ -1,8 +1,10 @@
 ---
-import '@fontsource-variable/inter';
-import '@fontsource-variable/fraunces/soft.css';
-import '@fontsource-variable/fraunces/soft-italic.css';
+// Gentium was drawn for scholarly transliteration (ḥ, ṣ, ʿ, â); Atkinson Hyperlegible keeps I, ı, i and l apart
+import '@fontsource/gentium-book-plus/400.css';
+import '@fontsource/gentium-book-plus/400-italic.css';
+import '@fontsource-variable/atkinson-hyperlegible-next';
 import '../styles/global.css';
+import Finder from '../components/Finder.astro';
 import type { Lang } from '../lib/data';
 import { ui, url, routes, t, otherLang, suggestUrl, REPO, type RouteKey } from '../lib/i18n';
 import { DEFAULT_LANG } from '../lib/paths.mjs';
@@ -15,7 +17,8 @@ interface Props {
   route?: RouteKey;
   /** Path (without base) of the same page in the other language. */
   altPath?: string;
-  bleed?: boolean;
+  /** the page has a search box of its own, so the header shows none */
+  ownSearch?: boolean;
   nodeId?: string;
   nodeTitle?: string;
   /** path (without base) of the page's social preview image */
@@ -26,13 +29,14 @@ interface Props {
   noindex?: boolean;
 }
 
-const { lang, title, description, route, altPath, bleed = false, nodeId, nodeTitle, ogImage, jsonLd = [], noindex = false } =
+const { lang, title, description, route, altPath, ownSearch = false, nodeId, nodeTitle, ogImage, jsonLd = [], noindex = false } =
   Astro.props;
 const other = otherLang(lang);
 const alt = altPath ?? (route ? routes[route][other] : routes.home[other]);
-const fullTitle = title ? `${title} · Athena` : `Athena — ${t(ui.siteTagline, lang)}`;
+const fullTitle = title ? `${title} | Athena` : `Athena: ${t(ui.siteTagline, lang)}`;
 const desc = clipDescription(description ?? t(ui.siteTagline, lang));
-const navKeys: RouteKey[] = ['home', 'list', 'timeline', 'journeys', 'dashboard', 'latest', 'method'];
+const navKeys: RouteKey[] = ['list', 'timeline', 'people', 'journeys', 'method'];
+const moreKeys: RouteKey[] = ['dashboard', 'latest'];
 const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const canonical = site + Astro.url.pathname;
 const versions = { [lang]: canonical, [other]: site + url(alt) };
@@ -101,28 +105,11 @@ const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER;
       } catch (e) {}
     </script>
   </head>
-  <body class={bleed ? 'bleed' : ''}>
+  <body>
     <a class="skip-link" href="#main-content">{lang === 'tr' ? 'İçeriğe atla' : 'Skip to content'}</a>
-    <header class="site-header">
+    <header class="site-header" id="site-header">
       <div class="bar">
-        <a class="brand" href={url(routes.home[lang])} aria-label="Athena">
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <path
-              d="M16 17.5c-.9-3.6-3.1-6.2-6.6-7.5M16 17.5c.9-3.6 3.1-6.2 6.6-7.5M16 17.5V4.5M16 11c-1.6-1.9-3.6-3-5.8-3.3M16 11c1.6-1.9 3.6-3 5.8-3.3"
-              fill="none"
-              stroke="var(--canopy)"
-              stroke-width="2.2"
-              stroke-linecap="round"></path>
-            <path
-              d="M16 17.5v3.2M16 20.7c-1.2 2.5-3.3 4.2-6 5M16 20.7c1.2 2.5 3.3 4.2 6 5M16 20.7v7"
-              fill="none"
-              stroke="var(--roots)"
-              stroke-width="2"
-              stroke-linecap="round"></path>
-            <path d="M5 19h22" stroke="var(--bark)" stroke-width="1.4" stroke-linecap="round"></path>
-          </svg>
-          <span>Athena</span>
-        </a>
+        <a class="brand" href={url(routes.home[lang])}>Athena</a>
         <nav class="nav" aria-label={lang === 'tr' ? 'Ana menü' : 'Main menu'}>
           {
             navKeys.map((k) => (
@@ -133,42 +120,30 @@ const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER;
           }
         </nav>
         <div class="tools">
-          <button
-            class="btn nav-menu-btn"
-            id="nav-menu-btn"
-            type="button"
-            aria-expanded="false"
-            aria-controls="mobile-nav-panel"
-          >
-            {lang === 'tr' ? 'Menü' : 'Menu'}
-          </button>
-          <a
-            class="btn icon"
-            href={url(routes.search[lang])}
-            aria-label={t(ui.searchTitle, lang)}
-            title={t(ui.searchTitle, lang)}
-            aria-current={route === 'search' ? 'page' : undefined}
-          >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"
-              ><circle cx="7" cy="7" r="5"></circle><path d="m11 11 3.5 3.5" stroke-linecap="round"></path></svg
-            >
-          </a>
-          <a class="btn" href={url(alt)} hreflang={other} lang={other} title={other === 'en' ? 'English' : 'Türkçe'}>
+          {!ownSearch && <Finder lang={lang} id="site-search" />}
+          {
+            !ownSearch && (
+              <a class="btn search-btn" id="search-btn" href={url(routes.list[lang])}>
+                {t(ui.searchButton, lang)}
+              </a>
+            )
+          }
+          <a class="btn" href={url(alt)} hreflang={other} lang={other} aria-label={other === 'en' ? 'EN, English' : 'TR, Türkçe'}>
             {other.toUpperCase()}
           </a>
-          <button class="btn" id="theme-btn" type="button" aria-label={t(ui.theme, lang)} title={t(ui.theme, lang)} aria-pressed="false">
-            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"
-              ><path
-                fill="currentColor"
-                d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"
-              ></path></svg
+          <button class="btn theme-btn" id="theme-btn" type="button" aria-label={lang === 'tr' ? 'Koyu tema' : 'Dark theme'} aria-pressed="false">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"
+              ><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M9 2a7 7 0 0 1 0 14z" fill="currentColor"></path></svg
             >
+          </button>
+          <button class="btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+            {lang === 'tr' ? 'Menü' : 'Menu'}
           </button>
         </div>
       </div>
-      <nav class="mobile-nav-panel" id="mobile-nav-panel" hidden aria-label={lang === 'tr' ? 'Mobil menü' : 'Mobile menu'}>
+      <nav class="menu" id="menu" hidden aria-label={lang === 'tr' ? 'Bütün sayfalar' : 'All pages'}>
         {
-          navKeys.map((k) => (
+          [...navKeys, ...moreKeys].map((k) => (
             <a href={url(routes[k][lang])} aria-current={route === k ? 'page' : undefined}>
               {t(ui.nav[k], lang)}
             </a>
@@ -179,48 +154,33 @@ const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER;
 
     <slot />
 
-    {
-      !bleed && (
-        <footer class="site-footer">
-          <div class="wrap">
-            <svg class="foot-mark" viewBox="0 0 32 32" aria-hidden="true">
-              <path
-                d="M16 17.5c-.9-3.6-3.1-6.2-6.6-7.5M16 17.5c.9-3.6 3.1-6.2 6.6-7.5M16 17.5V4.5M16 11c-1.6-1.9-3.6-3-5.8-3.3M16 11c1.6-1.9 3.6-3 5.8-3.3"
-                fill="none"
-                stroke="var(--canopy)"
-                stroke-width="2"
-                stroke-linecap="round"></path>
-              <path
-                d="M16 17.5v3.2M16 20.7c-1.2 2.5-3.3 4.2-6 5M16 20.7c1.2 2.5 3.3 4.2 6 5M16 20.7v7"
-                fill="none"
-                stroke="var(--roots)"
-                stroke-width="1.8"
-                stroke-linecap="round"></path>
-              <path d="M5 19h22" stroke="var(--bark)" stroke-width="1.3" stroke-linecap="round"></path>
-            </svg>
-            <p class="principle">{t(ui.principle, lang)}</p>
-            <p class="foot-links">
-              <a href={suggestUrl(lang, nodeId, nodeTitle)}>{t(ui.suggest, lang)}</a>
-              <a href={url(routes.method[lang])}>{t(ui.nav.method, lang)}</a>
-              <a href={url(routes.people[lang])}>{t(ui.nav.people, lang)}</a>
-              <a href={url(routes.journeys[lang])}>{t(ui.nav.journeys, lang)}</a>
-              <a href={url(`${rssPrefix}/rss.xml`)}>RSS</a>
-              <a href={REPO}>GitHub</a>
-            </p>
-            <p class="small foot-license">
-              <span>
-                {lang === 'tr' ? 'İçerik' : 'Content'}:{' '}
-                <a href={`https://creativecommons.org/licenses/by-sa/4.0/deed.${lang}`} rel="license">CC BY-SA 4.0</a>
-              </span>
-              {' — '}
-              <span>
-                {lang === 'tr' ? 'Kod' : 'Code'}: <a href={`${REPO}/blob/HEAD/LICENSE`}>MIT</a>
-              </span>
-            </p>
-          </div>
-        </footer>
-      )
-    }
+    <footer class="site-footer">
+      <div class="foot">
+        <p class="principle">{t(ui.principle, lang)}</p>
+        <nav aria-label={lang === 'tr' ? 'Altbilgi' : 'Footer'}>
+          <ul>
+            {
+              [...navKeys, ...moreKeys].map((k) => (
+                <li>
+                  <a href={url(routes[k][lang])}>{t(ui.nav[k], lang)}</a>
+                </li>
+              ))
+            }
+          </ul>
+          <ul>
+            <li><a href={suggestUrl(lang, nodeId, nodeTitle)}>{t(ui.suggest, lang)}</a></li>
+            <li><a href={url(`${rssPrefix}/rss.xml`)}>RSS</a></li>
+            <li><a href={REPO}>GitHub</a></li>
+          </ul>
+        </nav>
+        <p class="license">
+          {lang === 'tr' ? 'İçerik' : 'Content'}{' '}
+          <a href={`https://creativecommons.org/licenses/by-sa/4.0/deed.${lang}`} rel="license">CC BY-SA 4.0</a>,{' '}
+          {lang === 'tr' ? 'kod' : 'code'}{' '}
+          <a href={`${REPO}/blob/HEAD/LICENSE`}>MIT</a>
+        </p>
+      </div>
+    </footer>
 
     <script is:inline>
       (function () {
@@ -242,36 +202,224 @@ const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER;
             try {
               localStorage.setItem('athena-theme', next);
             } catch (e) {}
-            window.dispatchEvent(new CustomEvent('athena-theme'));
           });
         }
-        const menuBtn = document.getElementById('nav-menu-btn');
-        const menuPanel = document.getElementById('mobile-nav-panel');
-        if (menuBtn && menuPanel) {
-          const closeMenu = (returnFocus) => {
-            if (menuPanel.hidden) return;
-            menuPanel.hidden = true;
-            menuBtn.setAttribute('aria-expanded', 'false');
-            if (returnFocus) menuBtn.focus();
-          };
-          menuBtn.addEventListener('click', function () {
-            const open = menuPanel.hidden;
-            menuPanel.hidden = !open;
-            menuBtn.setAttribute('aria-expanded', String(open));
+        // phones: the menu and the search box open under the header, one at a time
+        const header = document.getElementById('site-header');
+        const menuBtn = document.getElementById('menu-btn');
+        const menu = document.getElementById('menu');
+        const searchBtn = document.getElementById('search-btn');
+        const box = document.getElementById('site-search');
+        const setMenu = (open) => {
+          menu.hidden = !open;
+          menuBtn.setAttribute('aria-expanded', String(open));
+        };
+        const setSearch = (open) => {
+          if (!searchBtn) return;
+          header.classList.toggle('searching', open);
+          searchBtn.setAttribute('aria-expanded', String(open));
+        };
+        menuBtn.addEventListener('click', () => {
+          setSearch(false);
+          setMenu(menu.hidden);
+        });
+        if (searchBtn && box) {
+          searchBtn.setAttribute('role', 'button');
+          setSearch(false);
+          searchBtn.addEventListener('click', (e) => {
+            if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+            e.preventDefault();
+            setMenu(false);
+            setSearch(!header.classList.contains('searching'));
+            if (header.classList.contains('searching')) box.focus();
           });
-          document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && !menuPanel.hidden) {
-              closeMenu(true);
-              e.preventDefault();
-            }
-          });
-          document.addEventListener('click', function (e) {
-            if (!menuPanel.hidden && !menuPanel.contains(e.target) && !menuBtn.contains(e.target)) {
-              closeMenu(false);
-            }
+          searchBtn.addEventListener('keydown', (e) => {
+            if (e.key !== ' ') return;
+            e.preventDefault();
+            searchBtn.click();
           });
         }
+        document.addEventListener('keydown', (e) => {
+          if (e.key !== 'Escape' || e.defaultPrevented) return;
+          if (!menu.hidden) {
+            setMenu(false);
+            menuBtn.focus();
+          } else if (header.classList.contains('searching')) {
+            setSearch(false);
+            searchBtn.focus();
+          }
+        });
+        document.addEventListener('click', (e) => {
+          if (header.contains(e.target)) return;
+          setMenu(false);
+          setSearch(false);
+        });
       })();
     </script>
   </body>
 </html>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    max-width: calc(var(--page) + 2 * var(--pad));
+    height: calc(var(--header-h) - 1px);
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+  .brand {
+    flex: none;
+    font: 400 1.75rem/1 var(--read);
+    text-decoration: none;
+  }
+  .nav {
+    display: flex;
+    gap: 24px;
+    align-self: stretch;
+    white-space: nowrap;
+  }
+  .nav a {
+    display: flex;
+    align-items: center;
+    color: var(--ink-2);
+    text-decoration: none;
+    border-block: 3px solid transparent;
+  }
+  .nav a:hover {
+    color: var(--ink);
+    border-bottom-color: var(--rule-2);
+  }
+  .nav a[aria-current] {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+  .tools {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+    min-width: 0;
+  }
+  .tools :global(.finder) {
+    width: 240px;
+  }
+  .theme-btn {
+    padding: 0 10px;
+  }
+  .search-btn,
+  .menu-btn,
+  .menu {
+    display: none;
+  }
+  .site-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--hover);
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+  .foot {
+    display: grid;
+    grid-template-columns: minmax(0, 34rem) auto;
+    gap: 32px 64px;
+    justify-content: space-between;
+    max-width: calc(var(--page) + 2 * var(--pad));
+    margin: 0 auto;
+    padding: 48px var(--pad);
+  }
+  .principle {
+    color: var(--ink);
+    font: 400 1.125rem/1.5 var(--read);
+  }
+  .foot nav {
+    display: flex;
+    gap: 48px;
+  }
+  .foot li {
+    padding: 4px 0;
+  }
+  .foot nav a {
+    text-decoration-color: transparent;
+  }
+  .foot nav a:hover {
+    text-decoration-color: currentColor;
+  }
+  .license {
+    grid-column: 1;
+  }
+  @media (max-width: 1023px) {
+    .bar {
+      gap: 20px;
+    }
+    .nav {
+      display: none;
+    }
+    .menu-btn {
+      display: inline-flex;
+    }
+    .menu:not([hidden]) {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      position: absolute;
+      inset: 100% 0 auto;
+      padding: 8px var(--pad) 16px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule-2);
+    }
+    .menu a {
+      padding: 12px 0;
+      font-size: 1.125rem;
+      text-decoration: none;
+    }
+    .menu a[aria-current] {
+      font-weight: 600;
+    }
+  }
+  @media (max-width: 759px) {
+    .bar {
+      gap: 12px;
+    }
+    .brand {
+      font-size: 1.5rem;
+    }
+    .tools {
+      gap: 6px;
+    }
+    .tools .btn {
+      padding: 0 10px;
+    }
+    .search-btn {
+      display: inline-flex;
+    }
+    .tools :global(.finder) {
+      display: none;
+    }
+    .searching .tools :global(.finder) {
+      display: flex;
+      position: absolute;
+      inset: 100% 0 auto;
+      width: auto;
+      padding: 8px var(--pad) 12px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule-2);
+    }
+    .searching .tools :global(.finder input),
+    .searching .tools :global(.finder > button) {
+      height: 48px;
+    }
+    .searching .tools :global(.finder .results) {
+      inset: 100% var(--pad) auto;
+    }
+    .foot {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 32px var(--pad);
+    }
+  }
+</style>

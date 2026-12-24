@@ -1,988 +1,280 @@
 ---
 import Base from '../layouts/Base.astro';
+import Finder from '../components/Finder.astro';
 import type { Lang } from '../lib/data';
-import { allNodes, centerNode, getNode, topLevel, treeGroups, REL_KINDS } from '../lib/data';
-import { canCompare } from '../lib/compare';
-import { scriptJson } from '../lib/text';
-import { ui, t, url, nodePath, comparePath, routes, typeLabels, formatDate, relLabels } from '../lib/i18n';
+import { allNodes, descendantCount, fields, getNode, shelves, topicCount } from '../lib/data';
+import { compareNodes } from '../lib/compare';
+import { allPeople, people } from '../lib/people';
+import { journeys } from '../lib/journeys';
+import { comparePath, nodePath, personPath, routes, t, ui, url, yearLabel, type RouteKey } from '../lib/i18n';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
+const tr = lang === 'tr';
 
-const payload = {
-  lang,
-  center: centerNode.id,
-  strings: {
-    openPage: t(ui.openPage, lang),
-    close: t(ui.close, lang),
-    children: t(ui.children, lang),
-    related: t(ui.related, lang),
-    canopy: t(ui.canopyLabel, lang),
-    roots: t(ui.rootsLabel, lang),
-    canopyShort: t(ui.canopy, lang),
-    rootsShort: t(ui.roots, lang),
-    datings: t(ui.datings, lang),
-    forkNote: t(ui.forkNote, lang),
-    forkNoteKids: t(ui.forkNoteKids, lang),
-    positions: t(ui.positions, lang),
-    compare: t(ui.compare, lang),
-    tagline: t(ui.siteTagline, lang),
-    principleShort: t(ui.posterPrinciple, lang),
+const examples = [
+  people.has('gazzali') && { path: personPath('gazzali', lang), label: tr ? 'Gazzâlî' : 'Al-Ghazali' },
+  getNode('kuantum-mekanigi') && { path: nodePath('kuantum-mekanigi', lang), label: tr ? 'kuantum mekaniği' : 'quantum mechanics' },
+  getNode('bilinc') && { path: nodePath('bilinc', lang), label: tr ? 'bilinç' : 'consciousness' },
+].filter((e) => !!e);
+const first = yearLabel(Math.min(...allNodes.flatMap((n) => (n.date ? [n.date.year] : []))), lang);
+
+const questions = compareNodes();
+const ways: { route: RouteKey; text: string }[] = [
+  {
+    route: 'timeline',
+    text: tr ? `Tarihi belgelenmiş konular, ${first} yılından bugüne` : `Topics with a documented date, from ${first} to today`,
   },
-  rels: Object.fromEntries(
-    REL_KINDS.map((k) => [k, { out: t(relLabels[k].out, lang), in: t(relLabels[k].in, lang) }]),
-  ),
-  groups: {
-    canopy: treeGroups('canopy').map((g) => ({ id: g.id, t: t(g.title, lang), f: g.fields })),
-    roots: treeGroups('roots').map((g) => ({ id: g.id, t: t(g.title, lang), f: g.fields })),
+  {
+    route: 'people',
+    text: tr ? `${allPeople.length} kişi, ekip ve kurum, anıldıkları konularla` : `${allPeople.length} people, teams and institutions, with their topics`,
   },
-  nodes: allNodes.map((n) => ({
-    id: n.id,
-    p: n.parent,
-    s: n.side,
-    k: n.children,
-    ty: t(typeLabels[n.type], lang),
-    t: t(n.title, lang),
-    sum: t(n.summary, lang),
-    d: n.date ? formatDate(n.date, lang) : '',
-    dv: n.datings.length,
-    href: url(nodePath(n.id, lang)),
-    rel: n.related,
-    top: n.depth >= 1 ? topLevel(n.id)?.id : null,
-    // on open questions the branch splits into one prong per position
-    pw: n.type === 'question' ? n.positions.map((p) => t(p.who, lang)) : undefined,
-    y: n.date?.year,
-    ln: n.links.length ? n.links.map((l) => [l.to, l.rel]) : undefined,
-    cmp: canCompare(n) ? url(comparePath(n.id, lang)) : undefined,
-  })),
-};
+  {
+    route: 'journeys',
+    text: tr ? `Birkaç konuyu sırayla okutan ${journeys.length} kısa rehber` : `${journeys.length} short guides that lead through several topics`,
+  },
+  {
+    route: 'dashboard',
+    text: tr ? 'Ölçülebilen sınırlar ve bugün açık duran sorular' : 'Measurable limits and the questions still open today',
+  },
+  {
+    route: 'latest',
+    text: tr ? 'Her alan için ayda bir derlenen yeni yayınlar' : 'New publications for every field, collected once a month',
+  },
+];
 ---
 
-<Base lang={lang} route="home" bleed>
-  <main class="tree-app" id="main-content">
-    <h1 class="visually-hidden">Athena: {t(ui.siteTagline, lang)}</h1>
-    <p class="visually-hidden" id="tree-help">{t(ui.treeHelp, lang)}</p>
-    <div class="tree-toolbar">
-      <div class="search">
-        <label class="visually-hidden" for="tree-search">{t(ui.search, lang)}</label>
-        <input
-          id="tree-search"
-          type="search"
-          role="combobox"
-          aria-autocomplete="list"
-          aria-controls="search-results"
-          aria-expanded="false"
-          placeholder={t(ui.search, lang)}
-          autocomplete="off"
-        />
-        <ul id="search-results" role="listbox" hidden></ul>
-      </div>
-      <button
-        class="btn tb-mobile-toggle"
-        type="button"
-        id="btn-tb-tools"
-        aria-expanded="false"
-        aria-controls="tb-buttons"
-      >
-        {lang === 'tr' ? 'Araçlar' : 'Tools'}
-      </button>
-      <div class="tb-buttons" id="tb-buttons">
-        <button class="btn" type="button" id="btn-expand">{t(ui.expandAll, lang)}</button>
-        <button class="btn" type="button" id="btn-collapse">{t(ui.collapseAll, lang)}</button>
-        <button class="btn" type="button" id="btn-fit">{t(ui.fit, lang)}</button>
-        <button class="btn accent" type="button" id="btn-time">
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"
-            ><circle cx="8" cy="8" r="6.2"></circle><path d="M8 4.6V8l2.4 1.6" stroke-linecap="round"></path></svg
-          >{t(ui.timeView, lang)}
-        </button>
-        <div class="poster-wrap">
-          <button class="btn" type="button" id="btn-poster" aria-haspopup="true" aria-expanded="false" title={t(ui.posterNote, lang)}>
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"
-              ><path d="M8 2.5v8M4.8 7.4 8 10.6l3.2-3.2M3 13.5h10" stroke-linecap="round" stroke-linejoin="round"></path></svg
-            >{t(ui.poster, lang)}
-          </button>
-          <div id="poster-menu" class="poster-menu" hidden>
-            <p class="small">{t(ui.posterNote, lang)}</p>
-            <button type="button" data-format="png">{t(ui.posterPng, lang)}</button>
-            <button type="button" data-format="svg">{t(ui.posterSvg, lang)}</button>
-          </div>
-        </div>
-      </div>
+<Base lang={lang} route="home" ownSearch>
+  <main class="page home" id="main-content">
+    <div class="hero">
+      <h1>
+        {tr ? `${fields.length} alanda ${topicCount} konu, her iddia kaynağıyla` : `${topicCount} topics in ${fields.length} fields, every claim with its source`}
+      </h1>
+      <p class="intro">
+        {
+          tr
+            ? 'Destekleyen ve karşı çıkan kanıtlar yan yana durur. Athena hüküm vermez, kararı siz verirsiniz.'
+            : 'Supporting and challenging evidence stand side by side. Athena gives no verdict; you decide.'
+        }
+      </p>
+      <Finder lang={lang} id="home-search" size="large" />
+      <p class="examples">
+        {tr ? 'Örnek:' : 'For example:'}{' '}
+        {examples.map((e) => <a href={url(e.path)}>{e.label}</a>)}
+      </p>
     </div>
 
-    {/* phones: the names on the tree are small there, so the branches can also be picked from a list */}
-    <details class="branch-list" id="branch-list">
-      <summary class="btn">{t(ui.branchList, lang)}</summary>
-      <div class="bl-box">
+    <h2 class="visually-hidden">{tr ? 'Alanlar' : 'Fields'}</h2>
+    {
+      shelves.map((s) => (
+        <section class={`shelf s-${s.id}`}>
+          <h3 class="cloth">{t(s.title, lang)}</h3>
+          <ul>
+            {s.fields.map((f) => (
+              <li>
+                <a class="field" href={url(nodePath(f.id, lang))}>
+                  <span class="name">{t(f.title, lang)}</span>
+                  <span class="count">
+                    {descendantCount(f.id)} {t(ui.mentions, lang)}
+                  </span>
+                </a>
+                <p class="sample">
+                  {f.children.slice(0, 2).map((id) => (
+                    <a href={url(nodePath(id, lang))}>{t(getNode(id)!.title, lang)}</a>
+                  ))}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+
+    <section class="row questions">
+      <h2 class="margin">{tr ? 'Görüşlerin ayrıldığı sorular' : 'Questions on which views diverge'}</h2>
+      <ul class="body entries">
         {
-          [...treeGroups('canopy'), ...treeGroups('roots')].map((g) => (
-            <div>
-              <p class="small">{t(g.title, lang)}</p>
-              <ul>
-                {g.fields.map((id) => (
-                  <li>
-                    <a class="chip" href={url(nodePath(id, lang))} data-node={id}>
-                      <span class={`dot ${getNode(id)!.side}`} />
-                      {t(getNode(id)!.title, lang)}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          questions.map((n) => (
+            <li>
+              <a class="name" href={url(comparePath(n.id, lang))}>
+                {t(n.title, lang)}
+              </a>
+              <span class="when">{tr ? `${n.children.length} görüş yan yana` : `${n.children.length} views side by side`}</span>
+            </li>
           ))
         }
-      </div>
-    </details>
+      </ul>
+    </section>
 
-    <div id="time-watermark" class="time-watermark" aria-hidden="true"></div>
-    <div id="time-panel" class="time-panel" hidden>
-      <div class="time-row">
-        <button class="btn icon" type="button" id="time-play" aria-pressed="false" aria-label={t(ui.timePlay, lang)}>▶</button>
-        <input id="time-range" type="range" min="0" max="1000" step="1" value="1000" aria-label={t(ui.timeYear, lang)} />
-        <output id="time-year" class="time-year"></output>
-        <button class="btn icon" type="button" id="time-close" aria-label={t(ui.close, lang)}>✕</button>
-      </div>
-      <p class="time-note">{t(ui.timeNote, lang)}</p>
-    </div>
-
-    <div class="legend small">
-      <span><span class="dot canopy"></span>{t(ui.canopyLabel, lang)}</span>
-      <span><span class="dot roots"></span>{t(ui.rootsLabel, lang)}</span>
-      <span>
-        <svg class="lg-fork" viewBox="0 0 14 14" aria-hidden="true"
-          ><path d="M7 13V7M7 7L2.5 2M7 7l4.5-5"></path><circle cx="2.5" cy="2" r="1.4"></circle><circle
-            cx="11.5"
-            cy="2"
-            r="1.4"></circle></svg
-        >{t(ui.legendFork, lang)}
-      </span>
-      <span>
-        <svg class="lg-bloom" viewBox="0 0 14 14" aria-hidden="true"
-          >{
-            [0, 72, 144, 216, 288].map((a) => (
-              <ellipse
-                cx={7 + 3.3 * Math.cos((a * Math.PI) / 180)}
-                cy={7 + 3.3 * Math.sin((a * Math.PI) / 180)}
-                rx="2.9"
-                ry="2.2"
-                transform={`rotate(${a} ${7 + 3.3 * Math.cos((a * Math.PI) / 180)} ${7 + 3.3 * Math.sin((a * Math.PI) / 180)})`}
-              />
-            ))
-          }<circle cx="7" cy="7" r="1.6"></circle></svg
-        >{t(ui.legendBloom, lang)}
-      </span>
-      <span><span class="lg-grow" aria-hidden="true">→</span>{t(ui.legendGrowth, lang)}</span>
-    </div>
-
-    <svg id="tree" role="region" aria-label={t(ui.nav.home, lang)} aria-describedby="tree-help"></svg>
-
-    <noscript>
-      <p class="noscript">
-        {t(ui.noJs, lang)} <a href={url(routes.list[lang])}>{t(ui.nav.list, lang)}</a>
-      </p>
-    </noscript>
-
-    <aside id="panel" class="panel" hidden aria-live="polite"></aside>
+    <section class="row">
+      <h2 class="margin">{tr ? 'Başka yollardan' : 'Other ways in'}</h2>
+      <ul class="body entries">
+        {
+          ways.map((w) => (
+            <li class="way">
+              <a class="name" href={url(routes[w.route][lang])}>
+                {t(ui.nav[w.route], lang)}
+              </a>
+              <span class="about">{w.text}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
   </main>
-
-  <script type="application/json" id="tree-data" set:html={scriptJson(payload)} />
 </Base>
 
-<script>
-  import { initTree } from '../scripts/tree';
-  initTree();
+<script is:inline define:vars={{ base: url('/'), node: url(nodePath('', lang)), index: url(`/dizin/${lang}.json`) }}>
+  // Addresses such as /athena/#kelam opened a topic on the former home page; they lead to its page now.
+  (function () {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!/^[a-z0-9-]+$/.test(id) || document.getElementById(id)) return;
+    fetch(index)
+      .then((r) => r.json())
+      .then((all) => all.some((e) => e.i === id) && location.replace(node.replace(/\/*$/, '/') + id + '/'))
+      .catch(() => {});
+  })();
 </script>
 
-<style is:global>
-  body.bleed {
-    overflow: hidden;
+<style>
+  .hero {
+    max-width: 52rem;
+    margin: 24px 0 72px;
   }
-  .tree-app {
-    position: relative;
-    height: calc(100dvh - 61px);
-    overflow: hidden;
+  .hero .intro {
+    margin: 16px 0 32px;
   }
-  #tree {
-    width: 100%;
-    height: 100%;
-    display: block;
-    touch-action: none;
-    cursor: grab;
-  }
-  #tree:active {
-    cursor: grabbing;
-  }
-  .tree-toolbar {
-    position: absolute;
-    top: 12px;
-    left: 16px;
-    right: 16px;
+  .examples {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    z-index: 5;
-    pointer-events: none;
+    gap: 4px 16px;
+    margin-top: 16px;
+    color: var(--ink-2);
   }
-  .tree-toolbar > * {
-    pointer-events: auto;
+  .examples a {
+    color: var(--ink);
   }
-  .search {
-    position: relative;
-    flex: 1 1 220px;
-    max-width: 340px;
+  .shelf {
+    display: grid;
+    grid-template-columns: var(--margin-col) minmax(0, 1fr);
+    border: 1px solid var(--rule);
+    background: var(--sheet);
   }
-  .search input {
-    width: 100%;
-    padding-left: 36px;
-    background: var(--card)
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23837d72' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 3.5 3.5'/%3E%3C/svg%3E")
-      no-repeat 12px center;
-    box-shadow: var(--shadow);
+  .shelf + .shelf {
+    margin-top: 16px;
   }
-  #search-results {
-    position: absolute;
-    top: calc(100% + 4px);
-    left: 0;
-    right: 0;
-    margin: 0;
-    padding: 4px;
-    list-style: none;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    box-shadow: var(--shadow-lg);
-    max-height: 50vh;
-    overflow: auto;
+  .shelf h3 {
+    margin: -1px;
+    padding: 20px 16px;
+    font: 400 1.5rem/1.2 var(--read);
   }
-  #search-results li {
-    padding: 6px 8px;
-    border-radius: 6px;
-    cursor: pointer;
+  .shelf ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    margin-left: 1px;
+    background: var(--rule);
+  }
+  .shelf li {
     display: flex;
-    gap: 8px;
-    align-items: center;
-    font-size: 0.9rem;
+    flex-direction: column;
+    background: var(--sheet);
   }
-  #search-results li[aria-selected='true'],
-  #search-results li:hover {
-    background: var(--surface-2);
-  }
-  #search-results .hint {
-    color: var(--text-3);
-    font-size: 0.78rem;
-    margin-left: auto;
-    white-space: nowrap;
-  }
-  .tb-mobile-toggle {
-    display: none;
-  }
-  .tb-buttons {
+  .field {
     display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .tb-buttons .btn {
-    box-shadow: none;
-  }
-  .branch-list {
-    display: none;
-  }
-  .legend {
-    position: absolute;
-    left: 16px;
-    right: 16px;
-    width: fit-content;
-    bottom: 12px;
-    z-index: 4;
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 4px 14px;
-    color: var(--text-2);
-    background: var(--card);
-    border: 1px solid var(--border);
-    box-shadow: none;
-    padding: 6px 12px;
-    border-radius: var(--radius-sm);
-  }
-  .legend span {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .noscript {
-    position: absolute;
-    top: 80px;
-    left: 16px;
-  }
-
-  /* tree marks */
-  .t-soil {
-    fill: url(#soil);
-  }
-  .soil-top {
-    stop-color: var(--soil);
-    stop-opacity: 1;
-  }
-  .soil-bottom {
-    stop-color: var(--soil);
-    stop-opacity: 0;
-  }
-  .t-ground {
-    fill: url(#ground-fade);
-  }
-  .ground-in {
-    stop-color: var(--ground);
-    stop-opacity: 1;
-  }
-  .ground-out {
-    stop-color: var(--ground);
-    stop-opacity: 0;
-  }
-  .t-side-label {
-    fill: var(--text-3);
-    font-size: 12px;
-    letter-spacing: 0.02em;
-  }
-  .bark-dark {
-    stop-color: color-mix(in srgb, var(--bark) 74%, #000);
-  }
-  .bark-mid {
-    stop-color: var(--bark);
-  }
-  .bark-light {
-    stop-color: color-mix(in srgb, var(--bark) 80%, #fff);
-  }
-  .t-trunk {
-    fill: url(#bark-shade);
-    cursor: pointer;
-  }
-  #tree.intro .t-trunk {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-    animation: trunk-grow 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-  @keyframes trunk-grow {
-    from {
-      transform: scaleY(0.04);
-    }
-    to {
-      transform: scaleY(1);
-    }
-  }
-  .t-branch {
-    stroke: none;
-    cursor: pointer;
-    transition: fill 0.2s;
-  }
-  .t-branch.limb {
-    cursor: default;
-  }
-  .t-branch.l0 {
-    fill: var(--bark);
-  }
-  .t-branch.canopy.l1 {
-    fill: color-mix(in srgb, var(--bark) 55%, hsl(var(--gh, 158) 48% var(--gl)));
-  }
-  .t-branch.canopy.l2 {
-    fill: color-mix(in srgb, var(--bark) 24%, hsl(var(--gh, 158) 48% var(--gl)));
-  }
-  .t-branch.canopy.l3 {
-    fill: hsl(var(--gh, 158) 48% var(--gl));
-  }
-  .t-branch.roots.l1 {
-    fill: color-mix(in srgb, var(--bark) 55%, var(--roots));
-  }
-  .t-branch.roots.l2 {
-    fill: color-mix(in srgb, var(--bark) 25%, var(--roots));
-  }
-  .t-branch.roots.l3 {
-    fill: var(--roots);
-  }
-  .t-branch.on,
-  .t-trunk.on {
-    fill: var(--accent);
-  }
-  .t-branch:not(.limb):hover {
-    fill: color-mix(in srgb, var(--accent) 70%, var(--bark));
-  }
-  .t-group {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0;
-    text-transform: none;
-    fill: var(--text-3);
-    text-anchor: middle;
-    pointer-events: none;
-    paint-order: stroke;
-    stroke: var(--surface);
-    stroke-width: 3px;
-    stroke-linejoin: round;
-  }
-  .t-group.on {
-    fill: var(--accent-ink);
-  }
-  .t-rel {
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 1.4;
-    stroke-dasharray: 4 4;
-    stroke-opacity: 0.8;
-    pointer-events: none;
-  }
-  .t-node {
-    cursor: pointer;
-    outline: none;
-  }
-  .t-node .hit {
-    fill: transparent;
-  }
-  .t-node .mark {
-    fill: var(--surface);
-    stroke-width: 1.8;
-  }
-  .t-node.canopy .mark {
-    stroke: color-mix(in srgb, var(--bark) 30%, hsl(var(--gh, 158) 48% var(--gl)));
-  }
-  .t-node.roots .mark {
-    stroke: color-mix(in srgb, var(--bark) 30%, var(--roots));
-  }
-  .t-node.open .mark {
-    fill: color-mix(in srgb, var(--bark) 30%, hsl(var(--gh, 158) 48% var(--gl)));
-  }
-  .t-node.roots.open .mark {
-    fill: color-mix(in srgb, var(--bark) 30%, var(--roots));
-  }
-  .t-node.leaf .mark {
-    display: none;
-  }
-  .t-node.roots.leaf .mark,
-  .t-node.fork .mark {
-    display: inline;
-  }
-  .t-node.roots.leaf .mark {
-    fill: var(--roots);
-  }
-  .t-node.center .mark {
-    fill: var(--bark);
-    stroke: none;
-  }
-  .t-node .leaf {
-    fill: hsl(var(--gh, 158) 50% calc(var(--gl) + var(--lv, 0) * 6%));
-  }
-  .t-node .rib {
-    fill: none;
-    stroke: hsl(var(--gh, 158) 45% calc(var(--gl) + 26%));
-    stroke-width: 0.8;
-    stroke-linecap: round;
-    opacity: 0.75;
-  }
-  .t-node .stalk {
-    stroke: hsl(var(--gh, 158) 48% var(--gl));
-    stroke-width: 1.3;
-    stroke-linecap: round;
-  }
-  .t-node .petal {
-    fill: var(--bloom);
-    stroke: color-mix(in srgb, var(--bloom) 70%, #7a4300);
-    stroke-width: 0.5;
-  }
-  .t-node .eye {
-    fill: color-mix(in srgb, var(--bloom) 45%, #6b3a00);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    #tree.intro .t-trunk {
-      animation: none;
-    }
-  }
-  .t-node .prong path,
-  .t-node .prong circle {
-    fill: var(--fork);
-  }
-  .t-node.fork .mark {
-    stroke: var(--fork);
-    fill: var(--fork);
-  }
-  .t-node.fork.open .mark {
-    fill: var(--surface);
-    stroke-width: 2.2;
-  }
-  .t-node .ring {
-    fill: none;
-    stroke-width: 1.2;
-    stroke-opacity: 0.6;
-    stroke-dasharray: 2 2.4;
-  }
-  .t-node.canopy .ring {
-    stroke: var(--canopy);
-  }
-  .t-node.roots .ring {
-    stroke: var(--roots);
-  }
-  .t-node.sel .hit {
-    fill: color-mix(in srgb, var(--accent) 14%, transparent);
-    stroke: var(--accent);
-    stroke-width: 2;
-  }
-  .t-node:focus-visible .hit {
-    stroke: var(--accent);
-    stroke-width: 2;
-  }
-  .t-node text {
-    font-size: 12.5px;
-    fill: var(--text);
-    paint-order: stroke;
-    stroke: var(--surface);
-    stroke-width: 4px;
-    stroke-linejoin: round;
-  }
-  .t-node.lv1 text {
-    font-family: var(--serif);
-    font-size: 15.5px;
-    font-weight: 600;
-  }
-  .t-node:not(.lv0):not(.lv1):not(.sel):not(.hov) text {
-    fill: var(--text-2);
-  }
-  .t-node.center text {
-    font-family: var(--serif);
-    font-size: 18px;
-    font-weight: 600;
-  }
-  .t-node.dim text {
-    fill: var(--text-2);
-  }
-  .t-node.sel text {
-    fill: var(--accent-ink);
-    font-weight: 700;
-  }
-  /* semantic zoom: when zoomed out, keep main-branch labels readable and
-     show deeper labels only for the selection, its path and on hover */
-  #tree.far .t-node.lv1 text {
-    font-size: calc(15.5px * min(4.2, max(1, 0.85 / var(--k, 1))));
-  }
-  #tree .t-node.lv1.lv1-hidden:not(.sel):not(.hov):not(:focus-visible) text {
-    display: none;
-  }
-  #tree.far .t-node.center text {
-    font-size: calc(15px * min(3.6, max(1, 0.8 / var(--k, 1))));
-  }
-  #tree.far .t-group {
-    display: none;
-  }
-  #tree.far .t-side-label {
-    font-size: calc(12px * min(5, 1 / var(--k, 1)));
-  }
-  #tree.far .t-node:not(.lv0):not(.lv1):not(.lbl):not(.hov):not(:focus-visible) text {
-    display: none;
-  }
-  #tree.far .t-node.lbl:not(.lv1):not(.center) text,
-  #tree.far .t-node.hov:not(.lv1):not(.center) text {
-    font-size: calc(12.5px * min(2, 0.8 / var(--k, 1)));
-  }
-  .legend .lg-fork {
-    width: 14px;
-    height: 14px;
-    flex: none;
-  }
-  .legend .lg-fork path {
-    fill: none;
-    stroke: var(--fork);
-    stroke-width: 1.6;
-    stroke-linecap: round;
-  }
-  .legend .lg-fork circle {
-    fill: var(--fork);
-  }
-  .tb-buttons .btn.accent {
-    border-color: color-mix(in srgb, var(--canopy) 45%, var(--border));
-  }
-  .tree-app.timing #btn-time {
-    background: color-mix(in srgb, var(--canopy) 14%, var(--card));
-    border-color: var(--canopy);
-  }
-  .time-watermark {
-    position: absolute;
-    left: 24px;
-    top: 118px;
-    text-align: left;
-    font-family: var(--serif);
-    font-size: clamp(3rem, 9vw, 6.5rem);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    opacity: 0.07;
-    pointer-events: none;
-    z-index: 1;
-    font-variant-numeric: lining-nums;
-  }
-  .time-panel {
-    position: absolute;
-    left: 50%;
-    bottom: 16px;
-    transform: translateX(-50%);
-    width: min(620px, calc(100vw - 32px));
-    z-index: 7;
-    background: color-mix(in srgb, var(--card) 88%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    box-shadow: var(--shadow-lg);
-    padding: 12px 14px 10px;
-  }
-  .time-row {
-    display: flex;
-    align-items: center;
+    justify-content: space-between;
+    align-items: baseline;
     gap: 12px;
+    padding: 20px 20px 4px;
+    text-decoration: none;
   }
-  .time-row input[type='range'] {
-    flex: 1;
-    accent-color: var(--canopy);
+  .field .name {
+    min-width: 0;
+    font: 400 1.375rem/1.2 var(--read);
+    overflow-wrap: break-word;
   }
-  .time-year {
-    min-width: 88px;
-    text-align: right;
-    font-family: var(--serif);
-    font-size: 1.35rem;
-    font-weight: 600;
-    font-variant-numeric: lining-nums tabular-nums;
+  .field:hover .name {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
   }
-  .time-note {
-    margin: 6px 2px 0;
-    font-size: 0.78rem;
-    color: var(--text-3);
-  }
-  .tree-app.timing .legend,
-  .tree-app.timing .principle-float {
-    display: none;
-  }
-  .legend .lg-bloom {
-    width: 14px;
-    height: 14px;
+  .field .count {
     flex: none;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
   }
-  .legend .lg-bloom ellipse {
-    fill: var(--bloom);
+  .sample {
+    display: grid;
+    gap: 2px;
+    padding: 0 20px 20px;
+    font-size: 0.9375rem;
   }
-  .legend .lg-bloom circle {
-    fill: color-mix(in srgb, var(--bloom) 45%, #6b3a00);
+  .sample a {
+    padding: 2px 0;
+    color: var(--ink-2);
+    text-decoration-color: transparent;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .legend .lg-grow {
-    width: 14px;
-    text-align: center;
-    color: var(--text-3);
-    flex: none;
+  .sample a:hover {
+    color: var(--ink);
+    text-decoration-color: currentColor;
   }
-  .panel .fork-note {
-    border-left: 3px solid var(--fork);
-    padding: 6px 10px;
-    margin: 0 0 8px;
-    font-size: 0.85rem;
-    color: var(--text-2);
-    background: var(--surface-2);
-    border-radius: 0 8px 8px 0;
+  .questions {
+    margin-top: 80px;
   }
-  .panel ul.views {
-    margin: 0 0 4px;
-    padding-left: 18px;
-    font-size: 0.88rem;
+  .way {
+    grid-template-columns: 11rem minmax(0, 1fr) !important;
   }
-  .panel ul.views li::marker {
-    color: var(--fork);
+  .way .about {
+    grid-column: 2;
+    font-size: 1rem;
   }
-
-  /* panel */
-  .panel {
-    position: absolute;
-    top: 64px;
-    right: 16px;
-    bottom: 64px;
-    width: min(380px, calc(100vw - 32px));
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    box-shadow: var(--shadow-lg);
-    padding: 18px 20px;
-    overflow: auto;
-    z-index: 6;
+  @media (max-width: 1023px) {
+    .shelf ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
-  .panel h2 {
-    margin: 10px 0 4px;
-    font-size: 1.55rem;
-    line-height: 1.15;
-    padding-right: 36px;
-  }
-  .panel .meta {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-  .panel .close {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-  }
-  .panel p.sum {
-    margin: 10px 0 14px;
-  }
-  .panel h3 {
-    font-size: 0.875rem;
-    font-weight: 500;
-    text-transform: none;
-    letter-spacing: 0;
-    color: var(--text-3);
-    margin: 16px 0 6px;
-  }
-  .panel ul.links {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .panel ul.links button {
-    appearance: none;
-    font: inherit;
-    font-size: 0.82rem;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    border-radius: 999px;
-    padding: 4px 11px;
-    cursor: pointer;
-    text-align: left;
-    transition: border-color 0.15s;
-  }
-  .panel ul.links button:hover {
-    border-color: var(--accent);
-  }
-  .panel .go {
-    display: inline-block;
-    margin-top: 18px;
-    font-weight: 600;
-  }
-  .panel .cmp {
-    display: block;
-    width: fit-content;
-    margin: 10px 0 0;
-    font-weight: 600;
-    color: var(--fork);
-  }
-  /* typed links: one colour and dash per kind, the same on the arcs and in the panel */
-  .t-rel.k-builds-on {
-    stroke: var(--canopy);
-    stroke-dasharray: none;
-  }
-  .t-rel.k-opposes {
-    stroke: var(--roots);
-    stroke-dasharray: 2 4;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-  }
-  .t-rel.k-replaces {
-    stroke: var(--fork);
-    stroke-dasharray: 9 5;
-  }
-  .t-rel.k-related {
-    stroke-opacity: 0.5;
-  }
-  .panel ul.links[class*='k-'] button {
-    border-left-width: 3px;
-  }
-  .panel ul.k-builds-on button {
-    border-left-color: var(--canopy);
-  }
-  .panel ul.k-influenced-by button {
-    border-left-color: var(--accent);
-  }
-  .panel ul.k-opposes button {
-    border-left-color: var(--roots);
-  }
-  .panel ul.k-replaces button {
-    border-left-color: var(--fork);
-  }
-
-  .poster-wrap {
-    position: relative;
-    display: flex;
-  }
-  #btn-poster.busy {
-    cursor: progress;
-    opacity: 0.6;
-  }
-  .poster-menu {
-    position: absolute;
-    right: 0;
-    top: calc(100% + 6px);
-    z-index: 20;
-    width: 240px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    box-shadow: var(--shadow-lg, var(--shadow));
-    padding: 10px;
-  }
-  .poster-menu p {
-    margin: 2px 4px 8px;
-    color: var(--text-3);
-    line-height: 1.4;
-  }
-  .poster-menu button {
-    display: block;
-    width: 100%;
-    appearance: none;
-    font: inherit;
-    font-size: 0.9rem;
-    text-align: left;
-    background: none;
-    border: 0;
-    border-radius: 8px;
-    padding: 8px 10px;
-    color: var(--text);
-    cursor: pointer;
-  }
-  .poster-menu button:hover {
-    background: var(--surface-2);
-  }
-
-  @media (max-width: 900px) {
-    .legend > span:nth-child(n + 3) {
+  @media (max-width: 759px) {
+    .hero {
+      margin: 8px 0 40px;
+    }
+    .hero .intro {
+      margin: 12px 0 20px;
+    }
+    .shelf {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .shelf h3 {
+      padding: 12px 16px;
+      font-size: 1.25rem;
+    }
+    .shelf ul {
+      grid-template-columns: minmax(0, 1fr);
+      margin-left: 0;
+    }
+    /* the names are enough on a phone: all fields fit in about two screens */
+    .sample {
       display: none;
     }
-  }
-  @media (max-width: 720px) {
-    .panel {
-      top: auto;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      width: 100%;
-      max-height: 55dvh;
-      border-radius: 16px 16px 0 0;
+    .field {
+      padding: 12px 16px;
     }
-    .legend {
-      bottom: 8px;
-      left: 8px;
-      right: 8px;
+    .field .name {
+      font-size: 1.25rem;
     }
-  }
-  /* a phone on its side: the drawing needs the height more than the key to the colours does */
-  @media (max-height: 480px) {
-    .legend {
-      display: none;
+    .questions {
+      margin-top: 48px;
     }
-  }
-  @media (max-width: 640px), (max-height: 480px) {
-    .t-side-label {
-      display: none;
+    .way {
+      grid-template-columns: minmax(0, 1fr) !important;
     }
-    .branch-list {
-      display: block;
-      position: absolute;
-      top: 62px;
-      left: 10px;
-      right: 10px;
-      z-index: 4;
-      pointer-events: none;
-    }
-    .tree-app.timing .branch-list {
-      display: none;
-    }
-    .branch-list > * {
-      pointer-events: auto;
-    }
-    .branch-list summary {
-      list-style: none;
-    }
-    .branch-list summary::-webkit-details-marker {
-      display: none;
-    }
-    .branch-list summary::after {
-      content: '';
-      width: 7px;
-      height: 7px;
-      margin: -4px 2px 0 4px;
-      border: solid currentColor;
-      border-width: 0 1.6px 1.6px 0;
-      transform: rotate(45deg);
-    }
-    .branch-list[open] summary::after {
-      margin-top: 4px;
-      transform: rotate(225deg);
-    }
-    .bl-box {
-      margin-top: 6px;
-      max-height: calc(100dvh - 61px - 170px);
-      overflow: auto;
-      padding: 4px 14px 14px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-lg);
-    }
-    .bl-box p {
-      margin: 12px 0 6px;
-      color: var(--text-3);
-    }
-    .bl-box ul {
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 0;
-      padding: 0;
-    }
-    .bl-box .chip {
-      padding: 7px 12px;
-      font-size: 0.85rem;
-      color: var(--text);
-      text-decoration: none;
-    }
-    .tree-toolbar {
-      flex-wrap: nowrap;
-      align-items: center;
-      top: 10px;
-      left: 10px;
-      right: 10px;
-      gap: 6px;
-    }
-    .search {
-      flex: 1 1 auto;
-      max-width: none;
-      min-width: 0;
-    }
-    .tb-mobile-toggle {
-      display: inline-flex;
-      flex: none;
-    }
-    .tb-buttons {
-      display: none;
-      position: absolute;
-      top: calc(100% + 6px);
-      right: 0;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-lg);
-      padding: 8px;
-      flex-direction: column;
-      align-items: stretch;
-      min-width: 180px;
-      z-index: 15;
-    }
-    .tb-buttons.open {
-      display: flex;
-    }
-    .tb-buttons .btn,
-    .tb-buttons .poster-wrap,
-    .tb-buttons .poster-wrap .btn {
-      width: 100%;
-      justify-content: flex-start;
+    .way .about {
+      grid-column: 1;
     }
   }
 </style>

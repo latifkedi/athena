@@ -1,4 +1,4 @@
-// Guided walks along the tree (content/journeys.yaml). Steps point to nodes; check-content.mjs
+// Guided walks through several topics (content/journeys.yaml). Steps point to nodes; check-content.mjs
 // makes sure every step's node exists.
 import * as yaml from 'js-yaml';
 import type { L10n } from './data';

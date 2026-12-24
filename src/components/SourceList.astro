@@ -17,28 +17,27 @@ const { sources, lang } = Astro.props;
       const arch = archiveLink(s);
       return (
         <li id={`src-${s.key.replace('@', '_')}`}>
-          <span class="stype">{t(sourceTypes[s.type] ?? { tr: s.type, en: s.type }, lang)}</span>
-          {s.authors && <span class="authors">{s.authors}</span>}
-          {s.year !== undefined && <span class="year"> ({s.year}). </span>}
-          <cite>{s.title}</cite>
-          {s.in && <span class="in">. {s.in}</span>}
-          {s.isbn && <span class="isbn"> · ISBN {s.isbn}</span>}
-          {s.note && <span class="note"> — {t(s.note, lang)}</span>}
-          {(links.length > 0 || arch) && (
-            <span class="links">
-              {links.map((l) => (
-                <a href={l.href} rel="noopener">
-                  {l.label}
-                </a>
-              ))}
-              {arch && (
-                <a href={arch} rel="noopener" class="arch">
-                  {t(ui.archive, lang)}
-                </a>
-              )}
-              {isLinkDown(s.url) && <span class="down">⚠ {t(ui.linkDown, lang)}</span>}
-            </span>
-          )}
+          <p>
+            {s.authors && <span>{s.authors}</span>}
+            {s.year !== undefined && <span class="num"> ({s.year}).</span>} <cite>{s.title}</cite>
+            {s.in && <span>. {s.in}</span>}
+            {s.isbn && <span>, ISBN {s.isbn}</span>}
+          </p>
+          {s.note && <p class="note">{t(s.note, lang)}</p>}
+          <p class="where">
+            <span>{t(sourceTypes[s.type] ?? { tr: s.type, en: s.type }, lang)}</span>
+            {links.map((l) => (
+              <a href={l.href} rel="noopener">
+                {l.label}
+              </a>
+            ))}
+            {arch && (
+              <a href={arch} rel="noopener">
+                {t(ui.archive, lang)}
+              </a>
+            )}
+            {isLinkDown(s.url) && <span class="down">{t(ui.linkDown, lang)}</span>}
+          </p>
         </li>
       );
     })
@@ -47,78 +46,55 @@ const { sources, lang } = Astro.props;
 
 <style>
   .sources {
-    list-style: none;
     counter-reset: src;
-    padding: 0;
-    margin: 0;
-    font-size: 0.9rem;
-    color: var(--text-2);
-    display: grid;
-    gap: 2px;
   }
-  .sources li {
+  li {
     counter-increment: src;
     position: relative;
-    padding: 10px 12px 10px 42px;
-    border-radius: 10px;
-    line-height: 1.55;
-    scroll-margin-top: 90px;
-    transition: background 0.2s;
+    padding: 12px 0 12px 40px;
+    border-top: 1px solid var(--rule);
+    line-height: 1.5;
+    overflow-wrap: break-word;
   }
-  .sources li::before {
+  li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  li::before {
     content: counter(src);
     position: absolute;
-    left: 10px;
-    top: 10px;
-    min-width: 22px;
-    font-size: 0.78rem;
+    left: 0;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-    color: var(--text-3);
-    text-align: right;
   }
-  .sources li:hover {
-    background: var(--surface-2);
-  }
-  .sources li:target {
-    background: color-mix(in srgb, var(--accent) 12%, transparent);
-  }
-  .stype {
-    display: inline-block;
-    font-size: 0.74rem;
-    font-weight: 500;
-    text-transform: none;
-    letter-spacing: 0;
-    color: var(--text-3);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 0 7px;
-    margin-right: 6px;
-    vertical-align: 1px;
-  }
-  .authors {
-    color: var(--text);
-    font-weight: 500;
+  li:target {
+    background: var(--mark);
   }
   cite {
-    font-style: italic;
-    color: var(--text);
+    font: 400 1.125rem/1.4 var(--read);
   }
-  .links {
+  .note {
+    margin-top: 4px;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+  .where {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 12px;
+    gap: 4px 16px;
     margin-top: 4px;
+    font-size: 0.875rem;
   }
-  .links a {
-    font-size: 0.8rem;
-    word-break: break-all;
+  .where span {
+    color: var(--ink-3);
   }
-  .arch {
-    color: var(--text-3);
+  .where a {
+    min-width: 0;
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
   }
-  .down {
-    font-size: 0.78rem;
-    color: var(--against);
+  .where .down {
+    color: var(--ink);
+    font-weight: 600;
   }
 </style>

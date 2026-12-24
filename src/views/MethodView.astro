@@ -1,24 +1,25 @@
 ---
+import '@fontsource/gentium-book-plus/700.css';
 import Base from '../layouts/Base.astro';
 import type { Lang } from '../lib/data';
-import { allNodes } from '../lib/data';
+import { allNodes, fields, nodeSources, shelves, topicCount } from '../lib/data';
 import { ui, t, url, routes, REPO, suggestUrl } from '../lib/i18n';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const srcCount = allNodes.reduce((s, n) => s + Object.keys(n.sources).length, 0);
+const srcCount = allNodes.reduce((s, n) => s + nodeSources(n).length, 0);
+const names = shelves.map((s) => t(s.title, lang).toLocaleLowerCase(lang));
+const list = new Intl.ListFormat(lang, { type: 'conjunction' }).format(names.map((n) => `“${n}”`));
 ---
 
 <Base lang={lang} title={t(ui.nav.method, lang)} route="method">
-  <main class="wrap prose" id="main-content" data-pagefind-body>
-    <h1>{t(ui.nav.method, lang)}</h1>
-    <p class="principle-box">{t(ui.principle, lang)}</p>
-    <p class="muted small">
-      {allNodes.length}
-      {t(ui.nodes, lang)} · {srcCount}
-      {lang === 'tr' ? 'kaynak' : 'sources'}
+  <main class="page prose" id="main-content" data-pagefind-body>
+    <h1 data-pagefind-meta="title">{t(ui.nav.method, lang)}</h1>
+    <p class="intro">{t(ui.principle, lang)}</p>
+    <p class="holdings">
+      {lang === 'tr' ? `${fields.length} alan, ${topicCount} konu, ${srcCount} kaynak kaydı` : `${fields.length} fields, ${topicCount} topics, ${srcCount} source entries`}
     </p>
 
     {
@@ -26,7 +27,7 @@ const srcCount = allNodes.reduce((s, n) => s + Object.keys(n.sources).length, 0)
         <>
           <h2>1. Karar vermeyiz</h2>
           <p>
-            Athena hiçbir iddiaya “doğru”, “yanlış”, “makul” ya da “çürütülmüş” gibi bir hüküm vermez. Her düğümde yalnızca
+            Athena hiçbir iddiaya “doğru”, “yanlış”, “makul” ya da “çürütülmüş” gibi bir hüküm vermez. Her konuda yalnızca
             şunlar bulunur: <strong>iddialar</strong>, bu iddiaları <strong>destekleyen</strong> kanıtlar,{' '}
             <strong>karşı çıkan veya sorgulayan</strong> kanıtlar, farklı çevrelerin <strong>görüşleri</strong> ve
             hepsinin <strong>kaynakları</strong>. Kararı okuyucu verir.
@@ -41,23 +42,25 @@ const srcCount = allNodes.reduce((s, n) => s + Object.keys(n.sources).length, 0)
             değişebilir.</em>
           </p>
 
-          <h2>2. Ağacın yapısı</h2>
+          <h2>2. Kütüphanenin düzeni</h2>
           <p>
-            Merkezde <strong>insanlık</strong> vardır. Yukarı doğru uzanan <strong>dallar</strong> dünyayı araştıran alanlardır
-            (matematik, fizik, enerji, kimya, biyoloji, tıp, astronomi, psikoloji, parapsikoloji…). Aşağı doğru uzanan{' '}
-            <strong>kökler</strong> düşünce ve inanç gelenekleridir (felsefe, kelam, tasavvuf, dinler, mitoloji, ezoterik
-            gelenekler…). Kök ya da dal olmak bir değer yargısı değildir; bir konunun hangi soruyla ilgilendiğini gösterir.
-            Birçok düğüm iki tarafa da bağlıdır. Örneğin simya hem ezoterik bir gelenektir hem de kimya ve çekirdek fiziğiyle
-            bağlantılıdır.
+            Konular <strong>{fields.length} alana</strong> ayrılır; alanlar da {shelves.length} rafta durur: {list}. Raflar
+            yalnız aramayı kolaylaştırır. Bir alanın hangi rafta ya da kaçıncı sırada durduğu bir değer yargısı değildir.
+            Sayfalardaki renk de yalnız rafı gösterir; bir iddianın ya da kanıtın gücü hakkında bir şey söylemez.
           </p>
           <p>
-            Bir konunun farklı anlatıları, örneğin evrim hakkındaki farklı kuramlar ve görüşler, tek bir düğümde toplanmaz.
-            Her biri ayrı düğüm olarak kendi iddiaları ve kaynaklarıyla gösterilir.
+            Birçok konu başka alanlarla da ilgilidir. Örneğin simya ezoterik gelenekler alanındadır, ama kimya ve çekirdek
+            fiziğiyle de bağlantılıdır. Bu bağlar her konu sayfasında metnin yanında durur; türü biliniyorsa yazılır (üzerine
+            kurulduğu, etkilendiği, eleştirdiği, yerini aldığı).
+          </p>
+          <p>
+            Bir konunun farklı anlatıları, örneğin evrim hakkındaki farklı kuramlar ve görüşler, tek bir sayfada toplanmaz.
+            Her birinin kendi iddiaları ve kaynaklarıyla ayrı bir sayfası vardır.
           </p>
 
           <h2>3. İki anlatım düzeyi</h2>
           <p>
-            Her düğümde iki metin bulunur: <strong>Herkes için</strong> sade bir anlatım ve <strong>Uzmanlar için</strong>{' '}
+            Her konuda iki metin bulunur: <strong>Herkes için</strong> sade bir anlatım ve <strong>Uzmanlar için</strong>{' '}
             alanın terimleriyle yazılmış teknik bir açıklama.
           </p>
 
@@ -76,7 +79,7 @@ const srcCount = allNodes.reduce((s, n) => s + Object.keys(n.sources).length, 0)
           <h2>5. Kaynak politikası</h2>
           <ul>
             <li>
-              Her düğümün en az bir kaynağı olmak zorundadır. Kaynaksız düğüm derleme aşamasında otomatik olarak reddedilir.
+              Her konunun en az bir kaynağı olmak zorundadır. Kaynaksız konu derleme aşamasında otomatik olarak reddedilir.
             </li>
             <li>
               Birincil kaynaklar: hakemli makaleler, kitaplar, klasik eserler, kutsal metinler, kurum raporları. Haber ve
@@ -101,26 +104,26 @@ const srcCount = allNodes.reduce((s, n) => s + Object.keys(n.sources).length, 0)
 
           <h2>7. Güncellik</h2>
           <p>
-            Her ayın 1'inde her dal için yeni araştırmalar otomatik olarak çekilir (
+            Her ayın 1'inde her alan için yeni araştırmalar otomatik olarak çekilir (
             <a href={url(routes.latest[lang])}>Yeni makaleler</a>). Hakemli dergi makaleleri OpenAlex'ten (Crossref,
             PubMed, DOAJ, arXiv, üniversite arşivleri ve yayıncı verilerini birleştiren açık akademik dizin), ön baskılar
             arXiv, bioRxiv, medRxiv, ChemRxiv, PsyArXiv ve SocArXiv'den gelir; ikisi ayrı listelenir. Google Scholar'ın
-            programlama arayüzü olmadığı için her düğüm sayfasında Google Scholar, Semantic Scholar, BASE, CORE, PubMed,
-            PhilPapers, JSTOR ve DergiPark'ta arama bağlantıları verilir. Öne çıkan çalışmalar incelendikten sonra ağaca
-            düğüm olarak eklenir.
+            programlama arayüzü olmadığı için her konu sayfasında Google Scholar, Semantic Scholar, BASE, CORE, PubMed,
+            PhilPapers, JSTOR ve DergiPark'ta arama bağlantıları verilir. Öne çıkan çalışmalar incelendikten sonra yeni
+            konu olarak eklenir.
           </p>
 
           <h2>8. Düzeltme önerme</h2>
           <p>
-            Her sayfanın altında bir <a href={suggestUrl(lang)}>Düzeltme öner</a> düğmesi vardır. Öneriler GitHub'da herkese
-            açık olarak kayıt altına alınır. Eksik kaynak, karşıt görüş, yanlış tarih veya yeni bir düğüm önerebilirsiniz.
+            Her sayfanın altında bir <a href={suggestUrl(lang)}>Düzeltme öner</a> bağlantısı vardır. Öneriler GitHub'da herkese
+            açık olarak kayıt altına alınır. Eksik kaynak, karşıt görüş, yanlış tarih veya yeni bir konu önerebilirsiniz.
           </p>
         </>
       ) : (
         <>
           <h2>1. We do not deliver verdicts</h2>
           <p>
-            Athena never labels a claim “true”, “false”, “reasonable” or “refuted”. Each node contains only{' '}
+            Athena never labels a claim “true”, “false”, “reasonable” or “refuted”. Each topic contains only{' '}
             <strong>claims</strong>, <strong>supporting</strong> evidence, <strong>challenging</strong> evidence, the{' '}
             <strong>positions</strong> of different communities, and <strong>sources</strong> for all of them. The reader
             decides.
@@ -135,23 +138,26 @@ const srcCount = allNodes.reduce((s, n) => s + Object.keys(n.sources).length, 0)
             with new evidence.</em>
           </p>
 
-          <h2>2. Structure of the tree</h2>
+          <h2>2. How the library is arranged</h2>
           <p>
-            <strong>Humanity</strong> sits at the centre. The <strong>branches</strong> growing upward are fields that
-            investigate the world (mathematics, physics, energy, chemistry, biology, medicine, astronomy, psychology,
-            parapsychology…). The <strong>roots</strong> growing downward are traditions of thought and belief (philosophy,
-            kalām, Sufism, religions, mythology, esoteric traditions…). Being a root or a branch is not a value judgement; it
-            describes which kind of question a topic asks. Many nodes connect to both sides. Alchemy, for example, is an
-            esoteric tradition and is also linked to chemistry and nuclear physics.
+            The topics belong to <strong>{fields.length} fields</strong>, and the fields stand on {shelves.length} shelves: {list}.
+            Shelves only make things easier to find. Which shelf a field stands on, or in what order, is not a value
+            judgement. The colour on a page shows its shelf and nothing else; it says nothing about the strength of a claim or
+            a piece of evidence.
           </p>
           <p>
-            Different accounts of a topic are not merged into one node. The various theories and views on evolution, for
-            example, each have their own node with their own claims and sources.
+            Many topics also concern other fields. Alchemy, for example, belongs to the esoteric traditions and is also linked
+            to chemistry and nuclear physics. These links stand beside the text of every topic, with their kind where it is
+            known (builds on, influenced by, argues against, took the place of).
+          </p>
+          <p>
+            Different accounts of a topic are not merged into one page. The various theories and views on evolution, for
+            example, each have a page of their own with their own claims and sources.
           </p>
 
           <h2>3. Two reading levels</h2>
           <p>
-            Every node has two texts: a plain-language account <strong>for everyone</strong> and a technical account{' '}
+            Every topic has two texts: a plain-language account <strong>for everyone</strong> and a technical account{' '}
             <strong>for specialists</strong> that uses the field's own terminology.
           </p>
 
@@ -169,7 +175,7 @@ const srcCount = allNodes.reduce((s, n) => s + Object.keys(n.sources).length, 0)
 
           <h2>5. Source policy</h2>
           <ul>
-            <li>Every node must have at least one source. A node without sources is rejected automatically at build time.</li>
+            <li>Every topic must have at least one source. A topic without sources is rejected automatically at build time.</li>
             <li>
               Primary sources: peer-reviewed papers, books, classical works, scriptures, institutional reports. News and
               encyclopedia articles are used only as further reading.
@@ -193,18 +199,18 @@ const srcCount = allNodes.reduce((s, n) => s + Object.keys(n.sources).length, 0)
 
           <h2>7. Staying current</h2>
           <p>
-            On the 1st of every month new research for each branch is pulled automatically (<a
+            On the 1st of every month new research for each field is pulled automatically (<a
               href={url(routes.latest[lang])}>New papers</a>). Peer-reviewed articles come from OpenAlex (the open scholarly
             index combining Crossref, PubMed, DOAJ, arXiv, university repositories and publisher data), preprints from
             arXiv, bioRxiv, medRxiv, ChemRxiv, PsyArXiv and SocArXiv; the two are listed separately. Google Scholar has no
-            API, so every node page links to searches in Google Scholar, Semantic Scholar, BASE, CORE, PubMed, PhilPapers,
-            JSTOR and DergiPark. Notable work is added to the tree as a node after review.
+            API, so every topic page links to searches in Google Scholar, Semantic Scholar, BASE, CORE, PubMed, PhilPapers,
+            JSTOR and DergiPark. Notable work is added as a topic after review.
           </p>
 
           <h2>8. Suggesting corrections</h2>
           <p>
-            Every page has a <a href={suggestUrl(lang)}>Suggest a correction</a> button at the bottom. Suggestions are
-            recorded publicly on GitHub. You can suggest a missing source, an opposing view, a wrong date or a new node.
+            Every page has a <a href={suggestUrl(lang)}>Suggest a correction</a> link at the bottom. Suggestions are
+            recorded publicly on GitHub. You can suggest a missing source, an opposing view, a wrong date or a new topic.
           </p>
         </>
       )
@@ -213,7 +219,60 @@ const srcCount = allNodes.reduce((s, n) => s + Object.keys(n.sources).length, 0)
 </Base>
 
 <style>
-  .prose li {
-    margin-bottom: 6px;
+  /* the numbered headings stand in the margin, the text beside them */
+  .prose {
+    display: grid;
+    grid-template-columns: var(--margin-col) minmax(0, var(--measure));
+    column-gap: var(--gap);
+    font: 400 1.1875rem/1.6 var(--read);
+  }
+  .prose > * {
+    grid-column: 2;
+  }
+  .prose > h1,
+  .prose > .intro,
+  .prose > .holdings {
+    grid-column: 1 / -1;
+  }
+  .holdings {
+    margin: 12px 0 0;
+    color: var(--ink-3);
+    font: 400 1rem/1.5 var(--ui);
+  }
+  .prose > h2 {
+    grid-column: 1;
+    margin-top: 48px;
+    font: 600 1rem/1.4 var(--ui);
+  }
+  .prose > h2 + * {
+    margin-top: 44px;
+  }
+  .prose > p + p,
+  .prose > p + ul {
+    margin-top: 16px;
+  }
+  li {
+    padding: 8px 0;
+    border-top: 1px solid var(--rule);
+  }
+  strong {
+    font-weight: 700;
+  }
+  @media (max-width: 759px) {
+    .prose {
+      grid-template-columns: minmax(0, 1fr);
+      font-size: 1.125rem;
+    }
+    .prose > *,
+    .prose > h2 {
+      grid-column: 1;
+    }
+    .prose > h2 {
+      margin-top: 36px;
+      font-size: 1.125rem;
+    }
+    .prose > h2 + * {
+      margin-top: 8px;
+    }
   }
 </style>
