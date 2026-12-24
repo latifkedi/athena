@@ -30,9 +30,9 @@ import { get as request } from './lib/http.mjs';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const PER_FEED = 8;
 const PER_KIND = 6; // per branch: up to this many journal articles and this many preprints
-// no new tag is started after this (one can take five minutes when a server is silent), so what was fetched is written
+// no new tag is started after this (one can take over three minutes when servers are silent), so what was fetched is written
 // before the workflow stops the step (15 minutes)
-const DEADLINE = Date.now() + 9 * 60000;
+const DEADLINE = Date.now() + 10 * 60000;
 const UA = 'athena-feed/1.0 (+https://github.com/latifkedi/athena)';
 
 function walk(dir) {

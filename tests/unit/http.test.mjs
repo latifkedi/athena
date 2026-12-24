@@ -8,7 +8,9 @@ test('a server that never answers does not hold up the monthly feed', async () =
   const server = createServer(() => void asked++); // takes the request and stays silent
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const started = Date.now();
-  await assert.rejects(get(`http://127.0.0.1:${server.address().port}/`, 'text', { timeout: 100, pause: 1 }), { name: 'TimeoutError' });
+  const url = `http://127.0.0.1:${server.address().port}/`;
+  await assert.rejects(get(url, 'text', { timeout: 100, pause: 1 }), { name: 'TimeoutError' });
+  await assert.rejects(get(`${url}next`, 'text', { timeout: 100, pause: 1 }), /does not answer/); // and is not asked again
   server.closeAllConnections();
   server.close();
   assert.equal(asked, 3);
