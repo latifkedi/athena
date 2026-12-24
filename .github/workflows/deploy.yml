@@ -44,6 +44,7 @@ jobs:
 
       # each step stands alone: when one fails, its file keeps last month's data and the others still run
       - name: Fetch newest papers
+        id: feed
         continue-on-error: true
         timeout-minutes: 15
         env:
@@ -62,10 +63,11 @@ jobs:
         run: npm run links
       - name: Match new papers with existing nodes
         continue-on-error: true
-        # the file must exist even if the script fails, or the artifact below loses its folder layout
+        # the file must exist even if the script fails, or the artifact below loses its folder layout;
+        # without new papers it stays empty, or last month's list would be opened a second time
         run: |
           : > review.md
-          npm run review
+          if [ "${{ steps.feed.outcome }}" = success ]; then npm run review; fi
 
       - uses: actions/upload-artifact@v7
         with:

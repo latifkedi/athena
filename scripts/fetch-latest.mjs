@@ -25,10 +25,14 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
 import { parseAtom, shortAuthors } from './lib/atom.mjs';
+import { get as request } from './lib/http.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const PER_FEED = 8;
 const PER_KIND = 6; // per branch: up to this many journal articles and this many preprints
+// no new tag is started after this (one can take five minutes when a server is silent), so what was fetched is written
+// before the workflow stops the step (15 minutes)
+const DEADLINE = Date.now() + 9 * 60000;
 const UA = 'athena-feed/1.0 (+https://github.com/latifkedi/athena)';
 
 function walk(dir) {
@@ -45,19 +49,7 @@ function walk(dir) {
 const warn = (m) => console.warn(process.env.GITHUB_ACTIONS ? `::warning title=Feed::${m}` : `  warn  ${m}`);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function get(url, as = 'text') {
-  for (let attempt = 0; attempt < 3; attempt++) {
-    try {
-      const res = await fetch(url, { headers: { 'User-Agent': UA } });
-      if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
-      return as === 'json' ? await res.json() : await res.text();
-    } catch (e) {
-      // a rejected query (4xx other than 429) will not succeed on a retry
-      if (attempt === 2 || (e.status >= 400 && e.status < 500 && e.status !== 429)) throw e;
-      await sleep(2000 * 2 ** attempt);
-    }
-  }
-}
+const get = (url, as) => request(url, as, { userAgent: UA });
 
 const clean = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 
@@ -246,6 +238,7 @@ for (const file of walk(join(ROOT, 'content/nodes'))) {
   const papers = [];
   for (const tag of n.feed) {
     try {
+      if (Date.now() > DEADLINE) throw new Error('time budget used up');
       const got = await fetchTag(tag);
       papers.push(...got.map((p) => ({ kind: 'preprint', via: p.source, ...p })));
       console.log(`  ok    ${n.id} ← ${tag}`);
@@ -272,10 +265,17 @@ for (const file of walk(join(ROOT, 'content/nodes'))) {
   branches[n.id] = [...journals, ...turkish, ...preprints];
 }
 
+if (failures.length) warn(`${failures.length} feeds failed: ${failures.slice(0, 5).join('; ')}`);
+// nothing new: the file keeps its own date, or last month's papers would be shown (and reviewed) as this month's
+if (!Object.values(branches).some((list) => list.length)) {
+  console.error('No feed answered; content/feed/latest.json is left as it is');
+  process.exit(1);
+}
+
 const outFile = join(ROOT, 'content/feed/latest.json');
 const previous = JSON.parse(readFileSync(outFile, 'utf8'));
 // keep the previous list for any branch whose feeds all failed this time
 for (const [id, list] of Object.entries(previous.branches ?? {})) if (!branches[id]?.length) branches[id] = list;
 
 writeFileSync(outFile, JSON.stringify({ generated: new Date().toISOString(), branches }, null, 2) + '\n');
-console.log(`\nwrote ${outFile}: ${Object.keys(branches).length} branches, ${failures.length} failed feeds`);
+console.log(`\nwrote ${outFile}: ${Object.keys(branches).length} branches`);
