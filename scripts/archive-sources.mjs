@@ -5,7 +5,7 @@
 //   node scripts/archive-sources.mjs [--max 60] [--minutes 20]
 //
 // 1. Lookup: for every source the snapshot the Wayback Machine already holds is recorded.
-//    DOI links are also resolved to the publisher's page, whose snapshot counts too.
+//    DOI links come last and are also resolved to the publisher's page, whose snapshot counts too.
 // 2. Capture: plain links still without a snapshot are sent to Save Page Now (anonymous use
 //    allows only a few captures per minute, so at most --max). DOI links are not sent: most
 //    publishers refuse it, and a DOI is already a persistent link.
@@ -31,7 +31,9 @@ const IA_AUTH =
     : null;
 const MAX_SAVES = arg('--max', IA_AUTH ? 250 : 60);
 const SAVE_PAUSE = IA_AUTH ? 4000 : 12000; // anonymous Save Page Now allows only a few captures per minute
-const DEADLINE = Date.now() + arg('--minutes', 20) * 60000;
+const BUDGET = arg('--minutes', 20) * 60000;
+const DEADLINE = Date.now() + BUDGET;
+const DOI_DEADLINE = DEADLINE - BUDGET / 2; // the other half is kept for captures, if there is anything to capture
 const MAX_STREAK = 5;
 const RECHECK_DAYS = 365;
 const UA = 'athena-archiver/1.0 (+https://github.com/latifkedi/athena)';
@@ -82,7 +84,12 @@ const todo = [...all.values()]
   .filter(({ url }) => {
     const r = db.urls[url];
     return !r || now - Date.parse(r.checked) > RECHECK_DAYS * 86400000;
-  });
+  })
+  // Plain links first: only they can disappear. Otherwise in a new order every time, or the links that the Archive
+  // refuses month after month would take the turn of those behind them.
+  .map((item) => ({ item, at: (item.doi ? 1 : 0) + Math.random() }))
+  .sort((a, b) => a.at - b.at)
+  .map(({ item }) => item);
 console.log(`${all.size} source URLs, ${todo.length} without a recent snapshot`);
 
 async function request(url, init = {}) {
@@ -159,6 +166,7 @@ for (const item of todo) {
     stopped = 'time budget used up';
     break;
   }
+  if (item.doi && toSave.length && Date.now() > DOI_DEADLINE) break; // the other DOIs wait for the next run
   try {
     let snap = await snapshotOf(item.url);
     if (!snap && item.doi) {
