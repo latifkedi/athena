@@ -1,5 +1,6 @@
 // Instant results under the search boxes (src/components/Finder.astro).
 import { find, near, prepare, type Entry, type Prepared } from '../lib/find';
+import { fill } from '../lib/text';
 
 const lang = document.documentElement.lang;
 let index: Promise<Prepared[]> | undefined;
@@ -78,18 +79,19 @@ function setUp(form: HTMLFormElement) {
       failed = true;
     }
     if (box.value.trim() !== q) return; // the reader has typed on
+    if (document.activeElement !== box) return; // or has left the box while the index was loading
     const hits = find(entries, q, lang);
     const alike = hits.length || failed ? [] : near(entries, q, lang);
     list.replaceChildren();
     for (const e of hits.length ? hits.slice(0, SHOWN) : alike) option(base + e.u, e.t, e.k);
-    option(`${form.action}?q=${encodeURIComponent(q)}`, strings.all.replace('{q}', q)).classList.add('all');
+    option(`${form.action}?q=${encodeURIComponent(q)}`, fill(strings.all, { q })).classList.add('all');
     note.textContent = failed
       ? strings.failed
       : hits.length
         ? ''
-        : strings.none.replace('{q}', q) + (alike.length ? ` ${strings.near}` : '');
+        : fill(strings.none, { q }) + (alike.length ? ` ${strings.near}` : '');
     note.hidden = !note.textContent;
-    status.textContent = note.textContent || strings.count.replace('{n}', String(hits.length));
+    status.textContent = note.textContent || fill(strings.count, { n: hits.length });
     select(-1);
     panel.hidden = false;
     box.setAttribute('aria-expanded', 'true');

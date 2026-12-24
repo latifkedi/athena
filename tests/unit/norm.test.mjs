@@ -13,7 +13,7 @@ test('fold ignores case, accents and the dotless ı in both languages', () => {
 
 const words = wordList(
   "Işık hızı, ışık, ısı ve kararlılık; kadınların katkısı, ilk adım, kısa bir atıf, avcı, insanlık. LIGO dedektörü, Einstein'ın " +
-    'yapay zekâ (AI) sorusu, Artemis I, in vitro, ılıman iklim, Irak, ağır İslam İmâm-ı',
+    'Gazzâlî, yapay zekâ (AI) sorusu, Artemis I, in vitro, ılıman iklim, Irak, ağır İslam İmâm-ı',
 );
 const term = (s) => turkishTerm(s, words);
 
@@ -38,6 +38,22 @@ test('a capital I is read the way the words of the site have it', () => {
     'İBN SİNA': 'ibn sina',
     EVRİM: 'evrim',
     kuantum: 'kuantum',
+  }))
+    assert.equal(term(q), want);
+});
+
+test('a word typed with other letters than on the site is found too', () => {
+  for (const [q, want] of Object.entries({
+    isik: 'ısık',
+    Isik: 'ısık',
+    'ışik': 'ısık',
+    gazali: 'gazzali',
+    GAZALİ: 'gazzali',
+    kararlilik: 'kararlılık',
+    'isik hizi': 'ısık hızı',
+    ilk: 'ilk', // a word of the site stays as it is
+    'in vitro': 'in vitro',
+    bilinmeyen: 'bilinmeyen', // neither spelling is there
   }))
     assert.equal(term(q), want);
 });

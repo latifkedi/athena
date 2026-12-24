@@ -21,6 +21,9 @@ const strings = {
   searching: tr ? 'Metinlerde aranıyor…' : 'Searching the texts…',
   hits: tr ? '“{q}” için metinlerde {n} sayfa bulundu.' : 'Pages whose text matches “{q}”: {n}',
   noHits: tr ? '“{q}” hiçbir sayfanın metninde geçmiyor.' : '“{q}” does not appear in the text of any page.',
+  hidden: tr
+    ? '“{q}” için metinlerde {n} sayfa var, ama süzgeç hepsini gizliyor.'
+    : 'Pages whose text matches “{q}”: {n}, all hidden by the filter.',
   failed: tr ? 'Metin araması şu anda yüklenemiyor.' : 'The text search cannot be loaded right now.',
 };
 ---
@@ -100,7 +103,8 @@ const strings = {
     <section class="row texts" id="texts" hidden>
       <h2 class="margin">{tr ? 'Metinlerin içinde' : 'Inside the texts'}</h2>
       <div class="body">
-        <p role="status" id="text-count"></p>
+        <p role="status" id="text-count" tabindex="-1"></p>
+        <button class="btn" id="unfilter" type="button" hidden>{tr ? 'Süzgeci kaldır' : 'Remove the filter'}</button>
         <ol class="entries" id="text-hits"></ol>
         <button class="btn" id="more" type="button" hidden>{tr ? 'Daha fazla göster' : 'Show more'}</button>
       </div>
@@ -157,6 +161,9 @@ const strings = {
   }
   #text-hits {
     margin: 16px 0;
+  }
+  #unfilter {
+    margin-top: 12px;
   }
   @media (max-width: 1023px) {
     .filters {

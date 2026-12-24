@@ -1,6 +1,7 @@
 // Filters the list of topics and searches the full texts (src/views/ListView.astro).
 import { find, near, type Prepared } from '../lib/find';
 import { hasWords, turkishTerm } from '../lib/norm';
+import { fill } from '../lib/text';
 import { loadIndex } from './finder';
 
 const lang = document.documentElement.lang;
@@ -15,6 +16,7 @@ const texts = el('texts');
 const textCount = el('text-count');
 const textHits = el('text-hits');
 const more = el<HTMLButtonElement>('more');
+const unfilter = el<HTMLButtonElement>('unfilter');
 const strings = JSON.parse(root.dataset.strings!) as Record<string, string>;
 const base = root.dataset.base!;
 const sections = [...root.querySelectorAll<HTMLElement>('section')];
@@ -67,13 +69,14 @@ async function apply() {
   const chosen = !!(q || field.value || type.value);
   form.classList.toggle('chosen', chosen);
   el('outcome').hidden = !chosen;
-  el('count').textContent = shown ? strings.count.replace('{n}', String(shown)) : strings.none;
+  el('count').textContent = shown ? fill(strings.count, { n: shown }) : strings.none;
   others.replaceChildren();
   if (q) {
     links(strings.people, hits.filter((e) => e.c === 'p' || e.c === 'j').slice(0, 6));
     if (!hits.length) links(strings.near, near(index, q, lang));
   }
-  el('propose').hidden = !q || shown > 0;
+  // a topic that only the filters hide need not be suggested
+  el('propose').hidden = !q || shown > 0 || hits.some((e) => rowOf.has(e.i));
   searchTexts(q, mine);
 }
 
@@ -117,6 +120,7 @@ function searchTexts(q: string, mine: number) {
   texts.hidden = q.length < 2;
   if (texts.hidden) return;
   textCount.textContent = strings.searching;
+  unfilter.hidden = true;
   delete textCount.dataset.total;
   timer = window.setTimeout(async () => {
     try {
@@ -126,6 +130,7 @@ function searchTexts(q: string, mine: number) {
       if (mine !== turn) return;
       let hits = (await Promise.all(results.map((r) => r.data()))).filter((h) => hasWords(`${h.meta.title} ${h.content}`, term, lang));
       if (mine !== turn) return;
+      const found = hits.length;
       if (field.value || type.value)
         hits = hits.filter((h) => {
           const id = h.url.match(/\/d\/([^/]+)\/$/)?.[1];
@@ -135,7 +140,8 @@ function searchTexts(q: string, mine: number) {
       textHits.replaceChildren();
       rest = [...hits]; // showMore takes from it
       showMore();
-      textCount.textContent = (hits.length ? strings.hits : strings.noHits).replace('{q}', q).replace('{n}', String(hits.length));
+      unfilter.hidden = !found || hits.length > 0;
+      textCount.textContent = fill(hits.length ? strings.hits : found ? strings.hidden : strings.noHits, { q, n: hits.length || found });
       textCount.dataset.total = String(hits.length);
     } catch {
       if (mine !== turn) return;
@@ -164,6 +170,11 @@ more.addEventListener('click', () => {
   const from = textHits.children.length;
   showMore();
   textHits.children[from]?.querySelector('a')?.focus();
+});
+unfilter.addEventListener('click', () => {
+  field.value = type.value = '';
+  changed();
+  textCount.focus(); // the button goes away
 });
 
 function changed() {

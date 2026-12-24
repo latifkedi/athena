@@ -148,6 +148,84 @@ test('the list is filtered by field, type and name, and the address keeps the ch
   await expect(rows).toHaveCount(all);
 });
 
+test('when the filters hide every text the list says so and can remove them', async ({ page }) => {
+  await page.goto('liste/?q=gazali&field=kimya');
+  const status = page.locator('#text-count');
+  await expect(status).toContainText('süzgeç hepsini gizliyor', { timeout: 20_000 });
+  await expect(page.locator('#text-hits li')).toHaveCount(0);
+  await expect(page.locator('#propose')).toBeHidden(); // the topic is there, only hidden
+  const n = (await status.textContent()).match(/(\d+) sayfa/)[1];
+  await page.click('#unfilter');
+  await expect(status).toHaveAttribute('data-total', n);
+  await expect(status).toBeFocused();
+  await expect(page.locator('#unfilter')).toBeHidden();
+  await expect(page).toHaveURL(/\?q=gazali$/);
+  // without any text there is nothing the filters could hide
+  await page.goto('liste/?q=zzzzqqq&field=kimya');
+  await expect(status).toContainText('hiçbir sayfanın metninde geçmiyor', { timeout: 20_000 });
+  await expect(page.locator('#unfilter')).toBeHidden();
+});
+
+test('texts are found with a plainer spelling', async ({ page }) => {
+  const status = page.locator('#text-count');
+  for (const [typed, written] of [['isik', 'ışık'], ['gazali', 'gazzâlî']]) {
+    await page.goto(`liste/?q=${typed}`);
+    await expect(status).toHaveAttribute('data-total', /[1-9]/, { timeout: 20_000 });
+    const n = await status.getAttribute('data-total');
+    await page.goto(`liste/?q=${written}`);
+    await expect(status).toHaveAttribute('data-total', n, { timeout: 20_000 });
+  }
+});
+
+test('results do not open after the reader has left the box', async ({ page }) => {
+  let release;
+  const held = new Promise((r) => (release = r));
+  await page.route('**/dizin/*.json', async (r) => (await held, r.continue()));
+  await page.goto('');
+  const box = page.locator('#home-search');
+  for (const leave of [() => box.press('Tab'), () => page.locator('h1').click()]) {
+    await box.fill('kuantum');
+    await leave();
+    await expect(box).not.toBeFocused();
+  }
+  const answer = page.waitForResponse('**/dizin/*.json');
+  release();
+  await (await answer).finished();
+  await page.waitForTimeout(300);
+  await expect(box).toHaveAttribute('aria-expanded', 'false');
+  await expect(options(page)).toHaveCount(0);
+  await box.focus(); // coming back shows them
+  await expect(options(page).first()).toBeVisible();
+});
+
+test('signs with a meaning in replacements are shown as typed', async ({ page }) => {
+  const q = "$& $' {n} zzzzqqq";
+  await page.goto('');
+  await page.locator('#home-search').fill(q);
+  await expect(page.locator('[data-note]:visible')).toContainText(q);
+  await expect(options(page).last()).toContainText(q);
+  await page.goto(`liste/?q=${encodeURIComponent(q)}`);
+  await expect(page.locator('#text-count')).toContainText(q, { timeout: 20_000 });
+});
+
+test('without scripts no button is dead and every page can be reached', async ({ browser, baseURL }, info) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: info.project.use.viewport });
+  const page = await context.newPage();
+  await page.goto(`${baseURL}d/kelam/`);
+  await expect(page.locator('#theme-btn, #menu-btn')).toHaveCount(2);
+  for (const b of await page.locator('#theme-btn, #menu-btn').all()) await expect(b).toBeHidden();
+  await page.locator('.cite summary').click();
+  await expect(page.locator('#cite-apa')).toBeVisible();
+  await expect(page.locator('.copy').first()).toBeHidden();
+  const links = page.locator(phone(info) ? '#menu a' : '.nav a');
+  await expect(links).toHaveCount(phone(info) ? 7 : 5);
+  for (const a of await links.all()) await expect(a).toBeVisible();
+  if (phone(info)) expect((await links.first().boundingBox()).x).toBe((await page.locator('.brand').boundingBox()).x);
+  await links.first().click();
+  await expect(page).toHaveURL(/\/liste\/$/);
+  await context.close();
+});
+
 test('long results of the text search come in parts', async ({ page }) => {
   await page.goto('liste/?q=bilim');
   const hits = page.locator('#text-hits li');

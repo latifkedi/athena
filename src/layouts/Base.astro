@@ -104,6 +104,27 @@ const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER;
         if (th === 'light' || th === 'dark') document.documentElement.dataset.theme = th;
       } catch (e) {}
     </script>
+    {/* without scripts: no buttons that do nothing, and the menu of small screens stands open under the header */}
+    <noscript>
+      <style is:inline>
+        #theme-btn,
+        #menu-btn,
+        .copy {
+          display: none !important;
+        }
+        @media (max-width: 1023px) {
+          #site-header {
+            position: static;
+          }
+          #menu[hidden] {
+            display: grid !important;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            position: static;
+            padding: 0 var(--pad) 12px;
+          }
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <a class="skip-link" href="#main-content">{lang === 'tr' ? 'İçeriğe atla' : 'Skip to content'}</a>

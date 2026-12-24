@@ -1,4 +1,9 @@
-// Small text helpers for page heads. No imports, so they can be tested.
+// Small text helpers for page heads and scripts. No imports, so they can be tested.
+
+/** Puts values into a sentence: fill('{n} topics', { n: 3 }). A value is taken as it is, even when it has "$&" or "{n}" in it. */
+export function fill(sentence: string, values: Record<string, string | number>): string {
+  return sentence.replace(/\{(\w+)\}/g, (all, name) => String(values[name] ?? all));
+}
 
 /** Shortens a description for search results: whole words, at most `max` characters, a sentence end if one is near. */
 export function clipDescription(s: string, max = 160): string {
