@@ -16,6 +16,7 @@ import { readFileSync, readdirSync, statSync, writeFileSync, existsSync } from '
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
+import { jsonOf, Later } from './lib/http.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const arg = (name, fallback) => {
@@ -84,13 +85,6 @@ const todo = [...all.values()]
   });
 console.log(`${all.size} source URLs, ${todo.length} without a recent snapshot`);
 
-class Later extends Error {
-  constructor(message, wait = 15) {
-    super(message);
-    this.wait = wait;
-  }
-}
-
 async function request(url, init = {}) {
   let res;
   try {
@@ -105,7 +99,7 @@ async function request(url, init = {}) {
 async function snapshotOf(u) {
   const res = await request(`https://archive.org/wayback/available?url=${encodeURIComponent(u)}`);
   if (!res.ok) throw new Later(`lookup HTTP ${res.status}`);
-  const j = await res.json();
+  const j = await jsonOf(res);
   const c = j?.archived_snapshots?.closest;
   return c?.available ? c.url.replace(/^http:/, 'https:') : null;
 }
@@ -113,7 +107,7 @@ async function snapshotOf(u) {
 async function resolveDoi(doi) {
   const res = await request(`https://doi.org/api/handles/${encodeURI(doi)}`);
   if (!res.ok) return null;
-  const j = await res.json();
+  const j = await jsonOf(res);
   return j?.values?.find((v) => v.type === 'URL')?.data?.value ?? null;
 }
 
@@ -125,14 +119,14 @@ async function saveWithAccount(u) {
     body: new URLSearchParams({ url: u, if_not_archived_within: '30d' }),
   });
   if (!res.ok) return null;
-  const job = await res.json();
+  const job = await jsonOf(res);
   if (job.timestamp) return `https://web.archive.org/web/${job.timestamp}/${u}`;
   if (!job.job_id) return null;
   for (let i = 0; i < 20; i++) {
     await sleep(6000);
     const st = await request(`https://web.archive.org/save/status/${job.job_id}`, { headers });
     if (!st.ok) continue;
-    const s = await st.json();
+    const s = await jsonOf(st);
     if (s.status === 'success') return `https://web.archive.org/web/${s.timestamp}/${s.original_url ?? u}`;
     if (s.status === 'error') return null;
   }

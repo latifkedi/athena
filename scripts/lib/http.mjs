@@ -18,3 +18,20 @@ export async function get(url, as = 'text', { userAgent = 'athena', timeout = 30
     }
   }
 }
+
+/** A request that should be repeated later: rate limit, unreachable host or an answer that cannot be read. */
+export class Later extends Error {
+  constructor(message, wait = 15) {
+    super(message);
+    this.wait = wait; // seconds
+  }
+}
+
+/** The JSON of an answer. An error page sent with status 200, or an answer cut off midway, is a reason to try later. */
+export async function jsonOf(res) {
+  try {
+    return await res.json();
+  } catch (e) {
+    throw new Later(`unreadable answer: ${e.name}`);
+  }
+}

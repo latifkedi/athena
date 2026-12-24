@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { get } from '../../scripts/lib/http.mjs';
+import { get, jsonOf, Later } from '../../scripts/lib/http.mjs';
 
 test('a server that never answers does not hold up the monthly feed', async () => {
   let asked = 0;
@@ -25,4 +25,10 @@ test('get repeats a failed request but not a rejected one', async () => {
   assert.deepEqual(await run(503, 429, 200), [3, { a: 1 }]);
   assert.deepEqual(await run(500, 500, 500), [3, 'HTTP 500']);
   assert.deepEqual(await run(403), [1, 'HTTP 403']);
+});
+
+test('an unreadable answer is a reason to try later, not a crash', async () => {
+  assert.deepEqual(await jsonOf(new Response('{"a":1}')), { a: 1 });
+  await assert.rejects(jsonOf(new Response('<html>Temporarily offline</html>')), Later);
+  await assert.rejects(jsonOf(new Response('')), (e) => e instanceof Later && e.wait > 0);
 });
