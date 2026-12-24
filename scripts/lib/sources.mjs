@@ -21,6 +21,27 @@ export function missingIdentifier(s) {
   return y !== undefined && y < ID_SINCE ? 'old' : 'recent';
 }
 
+/**
+ * What is wrong with the way the identifiers of a source are written; such a link would lead nowhere. An unquoted
+ * arXiv id is a number to YAML, which drops a zero at its end (2612.10000 → 2612.1).
+ */
+export function malformedIdentifiers(s) {
+  const out = [];
+  if (s.doi !== undefined && !/^10\.\d{4,9}\/\S+$/.test(s.doi)) out.push(`doi "${s.doi}" must be bare (10.xxxx/...)`);
+  if (s.arxiv !== undefined && !/^(\d{4}\.\d{4,5}|[a-z-]+(\.[A-Z]{2})?\/\d{7})(v\d+)?$/.test(s.arxiv))
+    out.push(`arxiv "${s.arxiv}" must be an id in quotes ("2612.01230")`);
+  if (s.url !== undefined && !(/^https?:\/\/\S+$/.test(s.url) && URL.canParse(s.url))) out.push(`url "${s.url}" is not a web address`);
+  return out;
+}
+
+/** Whether the check digit of an ISBN fits; a mistyped digit or a zero lost at the beginning is found this way. */
+export function isIsbn(value) {
+  const d = String(value).replace(/[-\s]/g, '').toUpperCase();
+  const sum = (weight) => [...d].reduce((n, c, i) => n + (c === 'X' ? 10 : Number(c)) * weight(i), 0);
+  if (/^\d{13}$/.test(d)) return sum((i) => (i % 2 ? 3 : 1)) % 10 === 0;
+  return /^\d{9}[\dX]$/.test(d) && sum((i) => 10 - i) % 11 === 0;
+}
+
 /** The year the registry should give for the DOI: `doi_year` when the DOI leads to a reprint, else `year`. */
 export const expectedYear = (s) => yearOf(s.doi_year ?? s.year);
 

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { yearOf, missingIdentifier, expectedYear, uncitedMentions, checkDoi } from '../../scripts/lib/sources.mjs';
+import { yearOf, malformedIdentifiers, isIsbn, missingIdentifier, expectedYear, uncitedMentions, checkDoi } from '../../scripts/lib/sources.mjs';
 
 test('yearOf reads numbers, ranges and years before the common era', () => {
   assert.equal(yearOf(1965), 1965);
@@ -20,6 +20,24 @@ test('works from 1970 on need an identifier, older ones are only counted', () =>
   for (const id of [{ doi: '10.1/x' }, { arxiv: '2504.1' }, { isbn: '978' }, { url: 'https://x' }])
     assert.equal(missingIdentifier({ type: 'article', year: 2020, ...id }), null);
   assert.equal(missingIdentifier({ type: 'manuscript', year: 1500 }), null);
+});
+
+test('an identifier that would make a dead link is named', () => {
+  const wrong = (s) => malformedIdentifiers(s).length;
+  for (const s of [{}, { doi: '10.1002/(SICI)1097-0258' }, { arxiv: '2612.01230' }, { arxiv: 'math.AG/0601001v2' }, { url: 'https://x.org/a' }])
+    assert.equal(wrong(s), 0, JSON.stringify(s));
+  // 2612.1 is what YAML makes of an unquoted 2612.10000
+  for (const s of [{ doi: 'https://doi.org/10.1/x' }, { doi: 'doi:10.1000/x' }, { arxiv: 2612.1 }, { arxiv: 'arXiv:2612.01230' }, { url: 'x.org/a' }, { url: 'https://x.org/a b' }])
+    assert.equal(wrong(s), 1, JSON.stringify(s));
+});
+
+test('isIsbn checks the last digit', () => {
+  assert.ok(isIsbn('978-0-306-40615-7'));
+  assert.ok(isIsbn('0-306-40615-2'));
+  assert.ok(isIsbn('080442957X'));
+  assert.ok(isIsbn(9780306406157));
+  assert.ok(!isIsbn('978-0-306-40615-8'));
+  assert.ok(!isIsbn(306406152)); // unquoted: YAML has dropped the 0 at the beginning
 });
 
 test('doi_year replaces year only for the registry check', () => {

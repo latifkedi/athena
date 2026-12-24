@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, basename, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
-import { missingIdentifier, uncitedMentions, ID_SINCE } from './lib/sources.mjs';
+import { malformedIdentifiers, isIsbn, missingIdentifier, uncitedMentions, ID_SINCE } from './lib/sources.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const NODES = join(ROOT, 'content/nodes');
@@ -49,7 +49,8 @@ function checkSource(f, key, s) {
   if (!s.title) err(f, `source "${key}" has no title`);
   if (!SOURCE_TYPES.includes(s.type)) err(f, `source "${key}" has unknown type "${s.type}"`);
   if (!s.doi && !s.arxiv && !s.isbn && !s.url && !s.in) warn(f, `source "${key}" has no locator (doi/arxiv/isbn/url/in)`);
-  if (s.doi && /^https?:/.test(s.doi)) err(f, `source "${key}": doi must be bare (10.xxxx/...), not a URL`);
+  for (const m of malformedIdentifiers(s)) err(f, `source "${key}": ${m}`);
+  if (s.isbn !== undefined && !isIsbn(s.isbn)) warn(f, `source "${key}": the check digit of ISBN ${s.isbn} does not fit; is a digit wrong?`);
   if (s.doi_year !== undefined) {
     if (!Number.isInteger(s.doi_year)) err(f, `source "${key}": doi_year must be a year`);
     if (!s.doi) err(f, `source "${key}" has doi_year but no doi`);
@@ -85,6 +86,7 @@ for (const file of files) {
     err(f, 'empty file');
     continue;
   }
+  if (!/^[a-z0-9-]+$/.test(d.id)) err(f, `id "${d.id}" must be lowercase letters, digits and dashes (it is the address of the page)`);
   if (d.id !== basename(file, '.yaml')) err(f, `id "${d.id}" must match the file name`);
   if (nodes.has(d.id)) err(f, `duplicate id "${d.id}" (also in ${nodes.get(d.id).f})`);
   nodes.set(d.id, { ...d, f });
@@ -154,7 +156,13 @@ for (const n of nodes.values()) {
   if (n.keywords !== undefined && !(Array.isArray(n.keywords) && n.keywords.every((k) => typeof k === 'string')))
     err(f, 'keywords must be a list of words');
   if (n.date) {
-    if (typeof n.date.year !== 'number') err(f, 'date.year must be a number (negative = BCE)');
+    const { year, month, day, end } = n.date;
+    if (typeof year !== 'number') err(f, 'date.year must be a number (negative = BCE)');
+    if (month !== undefined && !(Number.isInteger(month) && month >= 1 && month <= 12)) err(f, `date.month "${month}" must be 1-12`);
+    // day 0 of the next month is the last day of this one; 2000 stands in for an unknown leap year
+    if (day !== undefined && !(Number.isInteger(day) && day >= 1 && day <= new Date(Date.UTC(year > 99 ? year : 2000, month, 0)).getUTCDate()))
+      err(f, `date.day "${day}" does not exist in month "${month}"`);
+    if (end !== undefined && !(end > year)) err(f, 'date.end must be later than date.year');
   }
   if (n.parent && nodes.get(n.parent)?.parent == null && !['canopy', 'roots'].includes(n.side))
     err(f, 'top-level nodes need side: canopy | roots');
@@ -231,12 +239,16 @@ const dashFile = join(ROOT, 'content/dashboard.yaml');
 if (existsSync(dashFile)) {
   const d = yaml.load(readFileSync(dashFile, 'utf8'));
   for (const [k, s] of Object.entries(d.sources ?? {})) checkSource('dashboard.yaml', k, s);
-  for (const s of d.sections ?? [])
+  l10n('dashboard.yaml', 'intro', d.intro);
+  for (const s of d.sections ?? []) {
+    l10n('dashboard.yaml', 'title of a section', s.title);
     for (const it of s.items ?? []) {
+      for (const field of ['title', 'value', 'text']) l10n('dashboard.yaml', `item "${it.title?.tr}": ${field}`, it[field]);
       for (const k of it.src ?? []) if (!d.sources?.[k]) err('dashboard.yaml', `unknown source "${k}"`);
       if (!it.src?.length) err('dashboard.yaml', `item "${it.title?.tr}" has no source`);
       if (it.node && !nodes.has(it.node)) err('dashboard.yaml', `node "${it.node}" does not exist`);
     }
+  }
 }
 
 // one line per file: a work from 1970 on should have a DOI, arXiv id, ISBN or URL
