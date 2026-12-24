@@ -1,5 +1,11 @@
 // Matches new papers with existing nodes by the words of their titles. Kept apart from review-queue.mjs
 // so it can be tested.
+const norm = (s) =>
+  String(s ?? '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036F]/g, '')
+    .replace(/ı/g, 'i');
 const STOP = new Set(
   (
     'the and for with from into over under about between among through during without within their there these those ' +
@@ -7,14 +13,10 @@ const STOP = new Set(
     'study studies analysis new novel approach approaches effect effects case evidence review role model models data ' +
     'results result high low large small first second two three toward towards across after before via its our can ' +
     've ile bir bu için olan olarak gibi daha çok üzerine üzerinde ilk yeni açık soru görüşler kuramı kuram'
-  ).split(/\s+/),
+  )
+    .split(/\s+/)
+    .map(norm), // compared with words that have lost their accents: "için" is "icin" there
 );
-const norm = (s) =>
-  String(s ?? '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036F]/g, '')
-    .replace(/ı/g, 'i');
 // "-ing" and "-ed" are endings only when a word is left without them ("Turing" stays whole)
 const stem = (w) => w.replace(/(ies)$/, 'y').replace(/(es|s)$/, '').replace(/(\w{4,})(ing|ed)$/, '$1');
 export const tokens = (s) =>

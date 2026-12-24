@@ -27,6 +27,15 @@ test('a surname in either language or a keyword is enough', () => {
   assert.equal(match('kelam', 'Gazzâlî’de bilgi'), 'gazali');
   assert.equal(match('kelam', 'Felâsife’nin Kelâm Algısı'), 'felasife');
 });
+test('Turkish filler words are left out like the English ones', () => {
+  const views = new Map([
+    node('biyoloji', 'insanlik', 'Biology', { type: 'field' }),
+    ['koken', { id: 'koken', parent: 'biyoloji', type: 'question', title: { en: '', tr: 'Canlıların kökeni üzerine görüşler' } }],
+  ]);
+  const titles = (title) => [...matchPapers(views, { biyoloji: [{ title, url: 'https://x.org/1' }] }).keys()];
+  assert.deepEqual(titles('Arıcılık üzerine görüşler'), []);
+  assert.deepEqual(titles('Canlıların kökeni için yeni bir öneri'), ['koken']);
+});
 test('papers are matched within their own branch only', () => {
   assert.equal(match('bilisim', 'Near-death experiences'), undefined);
 });
