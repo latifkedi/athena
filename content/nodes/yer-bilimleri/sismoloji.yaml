@@ -42,7 +42,33 @@ evidence:
     tr: Uzun vadeli olasılıksal sismik tehlike modelleri ve tarihsel paleosismoloji kayıtları, aktif fay zonlarındaki tekrarlanma aralıklarını anlamlı biçimde tahmin etmektedir.
     en: Long-term probabilistic seismic hazard models and palaeoseismic records meaningfully constrain recurrence intervals on active fault zones.
     src: [usgs-eq]
+positions:
+  - who:
+      tr: Petrillo ve Zhuang (2022)
+      en: Petrillo and Zhuang (2022)
+    tr: Bir depremin büyüklüğünün önceki depremlerin büyüklüğüyle ilişkili olup olmadığı tartışmalıdır. 29 makaleyi değerlendiren yazarlara göre, deprem kataloglarındaki eksik kayıtlar sonucu yanıltabilir ve güvenilir bir yanıt için daha iyi veri ile daha gerçekçi modeller gerekir.
+    en: Whether an earthquake's magnitude is related to the magnitudes of earlier earthquakes is debated. According to the authors, who assessed 29 papers, events missing from earthquake catalogues may bias the result, and a reliable answer needs better data and more realistic models.
+    src: [petrillo2022]
+  - who:
+      tr: Sornette ve Petrillo (2026, ön baskı)
+      en: Sornette and Petrillo (2026, preprint)
+    tr: Bir depremin büyüklüğü, onu tetikleyen depremin büyüklüğüne bağlıdır. Güney Kaliforniya kayıtlarında bu bağı içeren model, 2019–2025 depremlerinin büyüklüklerini karşılaştırılan modelden daha iyi tahmin etti. Büyüklüğü 2,5 ve üzeri olan depremlerde ise veri, modelleri ayırt etmeye yetmedi. Sınamada depremlerin zamanı ve yeri bilinen veri olarak alındı; çalışma ne zaman ve nerede deprem olacağını öngörmez.
+    en: An earthquake's magnitude depends on the magnitude of the earthquake that triggered it. In Southern California records, a model with this link forecast the magnitudes of 2019–2025 earthquakes better than the model it was compared with. For earthquakes of magnitude 2.5 and above, the data were too sparse to tell the models apart. The test took the times and places of the earthquakes as given; the study does not predict when or where an earthquake will occur.
+    src: [sornette2026]
 sources:
+  petrillo2022:
+    type: article
+    authors: Petrillo, G.; Zhuang, J.
+    title: 'The debate on the earthquake magnitude correlations: a meta-analysis'
+    year: 2022
+    in: Scientific Reports 12, 20683
+    doi: 10.1038/s41598-022-25276-1
+  sornette2026:
+    type: preprint
+    authors: Sornette, D.; Petrillo, G.
+    title: 'Earthquake magnitude dependence: Scale invariance through local broken scaling'
+    year: 2026
+    arxiv: '2611.41350'
   geller1997:
     type: article
     authors: Geller, R. J.; Jackson, D. D.; Kagan, Y. Y.; Mulargia, F.

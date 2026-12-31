@@ -60,7 +60,20 @@ positions:
     tr: "Mâtürîdî kelâmcı Lâmişî, ahiret ahvâlinde (rü'yetullah, ecel, kabir hayatı, şefaat) büyük ölçüde Mâtürîdî–Nesefî çizgiyi sürdürür; bu alanda nassı merkeze alır, aklı ise haberlerin imkânını temellendiren ikincil bir araç sayar."
     en: "In matters of the afterlife (vision of God, appointed term, life in the grave, intercession), the Māturīdī theologian al-Lāmishī largely continues the Māturīdī–Nasafī line; he puts the scriptural text at the centre and treats reason as a secondary tool that establishes the possibility of reports."
     src: [turan2026]
+  - who:
+      tr: Karagöz ve çalışma arkadaşları (2025)
+      en: Karagöz and colleagues (2025)
+    tr: Mâtürîdî ile Kutadgu Bilig'in yazarı Yûsuf Has Hâcib'in akla dair sözlerini karşılaştıran çalışma, iki yaklaşımı büyük oranda benzer bulur. Yazarlar bu benzerliği, Mâtürîdî'nin düşüncesinin Kutadgu Bilig'e yansıması olarak yorumlar.
+    en: A study comparing what al-Māturīdī and Yūsuf Khāṣṣ Ḥājib, author of the Kutadgu Bilig, say about reason finds the two approaches largely similar. The authors read this similarity as a reflection of al-Māturīdī's thought in the Kutadgu Bilig.
+    src: [karagoz2025]
 sources:
+  karagoz2025:
+    type: article
+    authors: Karagöz, N.; Sotvoldiev, K.; Taşmatov, S.
+    title: İslam Sonrası Türk Düşüncesinin Mimarlarından Mâtürîdî ve Yûsuf Has Hâcib’te Aklın Konumu
+    year: 2025
+    in: Türk Kültürü ve Hacı Bektaş Veli Araştırma Dergisi 116, 365–383
+    doi: 10.60163/tkhcbva.1721246
   turan2026:
     type: article
     authors: "Turan, H. S."

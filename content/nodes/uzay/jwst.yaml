@@ -51,6 +51,13 @@ sources:
     year: 2025
     in: The Open Journal of Astrophysics
     arxiv: '2505.11263'
+  perezgonzalez2026:
+    type: article
+    authors: Pérez-González, P. G.; Barro, G.; Carniani, S. et al.
+    title: 'Little Red Dots: One Photometric Tag Concealing Diverse Spectroscopic Flavors of Massive Star Formation and Black Hole Activity'
+    year: 2026
+    in: The Astrophysical Journal 1012(2), 226
+    doi: 10.3847/1538-4357/aeb37e
 positions:
   - who:
       tr: JWST ekibi
@@ -58,4 +65,10 @@ positions:
     tr: Teleskop, evrenin ilk galaksilerini, yıldız ve gezegen oluşumunu ve öte gezegen atmosferlerini incelemek için tasarlandı.
     en: The telescope was designed to study the first galaxies, star and planet formation and exoplanet atmospheres.
     src: [gardner2023]
+  - who:
+      tr: Pérez-González ve çalışma arkadaşları (2026)
+      en: Pérez-González and colleagues (2026)
+    tr: Teleskobun erken evrende bulduğu küçük ve kırmızı kaynakların ("küçük kırmızı noktalar") ne olduğu tartışılıyor. 249 kaynağın tayfını inceleyen ekip, bunların tek tip olmadığını savunur. Ekibe göre ışık, yoğun gaz içinde büyüyen bir kara delik ile çevresindeki genç ve büyük kütleli yıldızlardan gelir; ikisinin payı kaynaktan kaynağa değişir. Kara delik kütleleri, bu kaynakların merkezinde kara delik bulunduğu varsayımıyla hesaplandı.
+    en: The nature of the small red sources the telescope found in the early universe ("little red dots") is debated. A team that examined the spectra of 249 of them argues that they are not all of one kind. In its view the light comes from a black hole growing inside dense gas and from young, massive stars around it, in proportions that differ from source to source. The black hole masses were calculated on the assumption that these sources host black holes.
+    src: [perezgonzalez2026]
 related: [buyuk-patlama, k2-18b]
