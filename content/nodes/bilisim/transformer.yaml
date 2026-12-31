@@ -48,6 +48,13 @@ evidence:
     tr: Büyük dil modellerinin anlamı kavramadan dilsel biçimi taklit eden "stokastik papağanlar" olduğu ve bunun riskler doğurduğu savunuldu.
     en: It was argued that large language models are "stochastic parrots" imitating linguistic form without grasping meaning, and that this carries risks.
     src: [bender2021]
+positions:
+  - who:
+      tr: Hagendorff ve çalışma arkadaşları (2026)
+      en: Hagendorff and colleagues (2026)
+    tr: Dil modelleri, insan davranışını incelemek için geliştirilmiş psikoloji deneyleriyle de araştırılabilir. "Makine psikolojisi" adı verilen bu yaklaşım, başarı puanlarının ötesine geçip modellerin davranış örüntülerini anlamayı amaçlar. Yazarlar, insanlar için tasarlanmış yöntemleri makinelere uygularken dikkatli olunması gerektiğini de belirtir.
+    en: Language models can also be studied with psychology experiments developed to understand human behaviour. This approach, called "machine psychology", aims to go beyond performance scores and understand the models' behavioural patterns. The authors also note that methods designed for humans need care when applied to machines.
+    src: [hagendorff2026]
 sources:
   vaswani2017:
     type: preprint
@@ -75,13 +82,6 @@ sources:
     year: 2026
     in: Science Advances 12(44), eaec1912
     doi: 10.1126/sciadv.aec1912
-positions:
-  - who:
-      tr: Hagendorff ve çalışma arkadaşları (2026)
-      en: Hagendorff and colleagues (2026)
-    tr: Dil modelleri, insan davranışını incelemek için geliştirilmiş psikoloji deneyleriyle de araştırılabilir. "Makine psikolojisi" adı verilen bu yaklaşım, başarı puanlarının ötesine geçip modellerin davranış örüntülerini anlamayı amaçlar. Yazarlar, insanlar için tasarlanmış yöntemleri makinelere uygularken dikkatli olunması gerektiğini de belirtir.
-    en: Language models can also be studied with psychology experiments developed to understand human behaviour. This approach, called "machine psychology", aims to go beyond performance scores and understand the models' behavioural patterns. The authors also note that methods designed for humans need care when applied to machines.
-    src: [hagendorff2026]
 related: [yapay-zeka-imo]
 links:
   - { to: derin-ogrenme, rel: builds-on }
