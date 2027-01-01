@@ -1,33 +1,40 @@
 {
-  "checked": "2026-12-22",
+  "checked": "2027-01-01",
   "urls": {
+    "https://gml.noaa.gov/ccgg/trends/": {
+      "code": "ECONNREFUSED",
+      "since": "2027-01-01",
+      "seen": "2027-01-01",
+      "count": 1,
+      "show": false
+    },
     "https://irfm.cea.fr/en/2025/02/west-sets-a-new-plasma-duration-record/": {
       "code": "UND_ERR_CONNECT_TIMEOUT",
       "since": "2026-12-22",
-      "seen": "2026-12-22",
-      "count": 1,
-      "show": false
-    },
-    "https://islamansiklopedisi.org.tr/cevher": {
-      "code": 502,
-      "since": "2026-12-22",
-      "seen": "2026-12-22",
-      "count": 1,
-      "show": false
-    },
-    "https://islamansiklopedisi.org.tr/maturidiyye": {
-      "code": 502,
-      "since": "2026-12-22",
-      "seen": "2026-12-22",
-      "count": 1,
-      "show": false
-    },
-    "https://paleoanthropology.org/ojs/index.php/paleo/article/view/742/703": {
-      "code": "UND_ERR_CONNECT_TIMEOUT",
-      "since": "2026-11-29",
-      "seen": "2026-12-22",
-      "count": 3,
+      "seen": "2027-01-01",
+      "count": 2,
       "show": true
+    },
+    "https://ntrs.nasa.gov/citations/20000088626": {
+      "code": "UND_ERR_CONNECT_TIMEOUT",
+      "since": "2027-01-01",
+      "seen": "2027-01-01",
+      "count": 1,
+      "show": false
+    },
+    "https://web.archive.org/web/20160101032919/https://www.nhmrc.gov.au/_files_nhmrc/publications/attachments/cam02a_information_paper.pdf": {
+      "code": "UND_ERR_CONNECT_TIMEOUT",
+      "since": "2027-01-01",
+      "seen": "2027-01-01",
+      "count": 1,
+      "show": false
+    },
+    "https://web.archive.org/web/20250524041637/https://www.pamd.uscourts.gov/sites/pamd/files/kitzmiller_342.pdf": {
+      "code": "UND_ERR_CONNECT_TIMEOUT",
+      "since": "2027-01-01",
+      "seen": "2027-01-01",
+      "count": 1,
+      "show": false
     }
   }
 }
